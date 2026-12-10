@@ -2063,6 +2063,20 @@ html.spell .bw.grad-wave{animation:slideUp .85s cubic-bezier(.22,.61,.21,1) forw
     var u = (typeof VR_CRED_SERVER_URL === 'string') ? VR_CRED_SERVER_URL.trim() : '';
     return u.replace(/\/+$/, '');
   }
+  /* Contador de uso do site (visitas e cliques). So conta, nao salva
+     nenhum dado do cliente e nunca trava a consulta se o servidor falhar. */
+  function statsPing(ev){
+    try{
+      var base = pixServerBase();
+      if(!base) return;
+      var payload = JSON.stringify({ event: ev });
+      if(navigator.sendBeacon){
+        navigator.sendBeacon(base + '/api/stats', payload);
+      } else {
+        fetch(base + '/api/stats', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload, keepalive: true }).catch(function(){});
+      }
+    }catch(e){}
+  }
   function stopPixPolling(){
     if(pixPollTimer){ clearInterval(pixPollTimer); pixPollTimer = null; }
   }
@@ -2271,6 +2285,7 @@ html.spell .bw.grad-wave{animation:slideUp .85s cubic-bezier(.22,.61,.21,1) forw
       return;
     }
     isConsulting = true;
+    statsPing('click_consultar');
     mode = digits.length===14 ? 'cnpj' : 'cpf';
     currentStage = 'pix';
     loadingStep = 0;
@@ -2308,6 +2323,14 @@ html.spell .bw.grad-wave{animation:slideUp .85s cubic-bezier(.22,.61,.21,1) forw
   }
 
   btnConsultar.addEventListener('click', consultar);
+
+  /* Contador: uma visita por sessao do navegador. */
+  try{
+    if(!sessionStorage.getItem('vr_visit')){
+      sessionStorage.setItem('vr_visit', '1');
+      statsPing('visit');
+    }
+  }catch(e){}
 
   document.getElementById('btnNova').addEventListener('click', function(){
     hidePixPanel();

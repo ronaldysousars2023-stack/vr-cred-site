@@ -589,8 +589,9 @@ html.anim [data-reveal].in{opacity:1;transform:translate(0,0);filter:blur(0)}
 /* Aumentar limite */
 .limit-viz{position:relative;z-index:2;width:100%;max-width:380px;color:#fff}
 .limit-viz .lv-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
-.limit-viz .lv-row span{font-size:11px;letter-spacing:1.4px;font-weight:800;color:#a9c2e6}
+.limit-viz .lv-row>span{font-size:11px;letter-spacing:1.4px;font-weight:800;color:#a9c2e6}
 .limit-viz .lv-row output{font-family:'Montserrat';font-weight:900;font-size:30px;font-variant-numeric:tabular-nums}
+.limit-viz .lv-row output small{font-size:14px;font-weight:600;color:#9db9dd;letter-spacing:.5px}
 .limit-viz .lv-track{height:16px;background:rgba(255,255,255,.15);border-radius:99px;overflow:hidden}
 .limit-viz .lv-track i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#2f7de1,#4ade80);transition:width 1.5s cubic-bezier(.22,.61,.21,1)}
 .in .limit-viz .lv-track i,.limit-viz.in .lv-track i{width:84%}
@@ -1094,7 +1095,7 @@ body{background-color:#020409!important}
 .ph-btn{background-color:#1d5fc4!important;border:1px solid #2f7de1!important;border-radius:8px!important}
 .mock-card,.phone,.pc-card3d{border-radius:8px!important}
 .marquee{border-radius:0!important}
-.clean-item{background:#ffffff!important}
+.clean-item{background:#ffffff!important;color:#14263f!important}
 
 /* Reveal sem blur/glow */
 html.anim [data-reveal]{filter:none!important;transform:translateY(16px)!important}
@@ -1511,7 +1512,7 @@ html.spell .bw.grad-wave{animation:slideUp .85s cubic-bezier(.22,.61,.21,1) forw
       </div>
       <div class="b-visual" data-benefit-visual>
         <div class="limit-viz fill-group">
-          <div class="lv-row"><span>LIMITE SUGERIDO • EXEMPLO</span><output>R$ <span data-count="45000">0</span></output></div>
+          <div class="lv-row"><span>LIMITE SUGERIDO • EXEMPLO</span><output><small>R$</small> <span data-count="45000">0</span></output></div>
           <div class="lv-track"><i></i></div>
           <div class="lv-scale"><span>Sem rating</span><span>Rating regular</span><span>Rating forte</span></div>
           <p>Valor ilustrativo. No seu relatório, o limite sugerido é calculado a partir da sua renda presumida e da sua capacidade mensal.</p>

@@ -119,6 +119,8 @@ header.site{position:sticky;top:0;z-index:40;background:var(--surface);border-bo
 .pix-copy:hover{background:#14335f}
 .pix-error{display:none;margin-top:14px;background:#3a1414;color:#fca5a5;border:1px solid rgba(252,165,165,.35);border-radius:8px;padding:13px 14px;font-size:14.5px;font-weight:600;line-height:1.55}
 .pix-error.show{display:block}
+.btn-whatsapp{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;background:#22c55e;color:#fff;font-weight:700;font-size:15px;border-radius:10px;padding:13px 16px;text-decoration:none}
+.btn-whatsapp[hidden]{display:none}
 .pix-actions{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px}
 .pix-cancel{border:1px solid #263c61;background:transparent;color:#b7c8de;font-weight:700;border-radius:8px;padding:11px 16px;cursor:pointer;min-height:48px;font-size:14px}
 .pix-cancel:hover{background:rgba(255,255,255,.06)}
@@ -1337,6 +1339,7 @@ html.spell .bw.grad-wave{animation:slideUp .85s cubic-bezier(.22,.61,.21,1) forw
       </div>
       <div class="save-hint" id="saveHint" aria-live="polite"></div>
       <div class="error-msg" id="errorMsg" role="alert"></div>
+      <a class="btn-whatsapp" id="btnWhatsappErro" href="#" target="_blank" rel="noopener" hidden>Falar no WhatsApp</a>
       <button type="button" class="btn-primary" id="btnRetryReport" hidden>Tentar gerar novamente</button>
       <div class="progress" id="progress" hidden><div class="progress-bar" id="progressBar"></div></div>
       <div class="mini-steps" id="miniSteps" hidden>
@@ -1361,6 +1364,7 @@ html.spell .bw.grad-wave{animation:slideUp .85s cubic-bezier(.22,.61,.21,1) forw
           </div>
         </div>
         <div class="pix-error" id="pixError" role="alert"></div>
+        <a class="btn-whatsapp" id="btnWhatsappPix" href="#" target="_blank" rel="noopener" hidden>Falar no WhatsApp</a>
         <div class="pix-actions"><button type="button" class="pix-cancel" id="btnPixCancel">Cancelar e voltar</button></div>
         <p class="pix-note">Pagamento processado pelo Mercado Pago através do servidor seguro da VR CRED. Nenhuma chave de pagamento fica no site.</p>
       </div>
@@ -1639,6 +1643,10 @@ html.spell .bw.grad-wave{animation:slideUp .85s cubic-bezier(.22,.61,.21,1) forw
      Nenhuma chave, token ou credencial do Mercado Pago fica neste site —
      quem fala com o Mercado Pago é só o servidor. */
   var VR_CRED_SERVER_URL = "https://vr-cred-pix-server.onrender.com";
+  /* WhatsApp da VR CRED (so digitos, DDI+DDD). Vazio = sem botao,
+     so a mensagem. O servidor tambem pode devolver o numero
+     (env VR_CRED_WHATSAPP) nas respostas de indisponibilidade. */
+  var VR_CRED_WHATSAPP = "";
   var PIX_AMOUNT = 79.90;
   var docInput = document.getElementById('docInput');
   var btnConsultar = document.getElementById('btnConsultar');
@@ -2004,12 +2012,46 @@ html.spell .bw.grad-wave{animation:slideUp .85s cubic-bezier(.22,.61,.21,1) forw
     try{ saveState(); }catch(e){}
     resetConsultarButton();
   }
+  function whatsappLink(numero, mensagem){
+    var n = String(numero || VR_CRED_WHATSAPP || '').replace(/\D/g, '');
+    if(!n) return null;
+    return 'https://wa.me/' + n + '?text=' + encodeURIComponent(mensagem);
+  }
+  function mostrarBotaoWhatsapp(id, numero, mensagem){
+    var el = document.getElementById(id);
+    if(!el) return;
+    var link = whatsappLink(numero, mensagem);
+    if(link){ el.href = link; el.hidden = false; }
+    else { el.hidden = true; el.removeAttribute('href'); }
+  }
+  /* Trava de saldo (2026-12-12): servidor recusou o Pix porque nao ha
+     saldo de consulta. Cliente nao pagou nada; mensagem clara e, se
+     houver numero configurado, botao de WhatsApp com texto pronto. */
+  function showConsultasIndisponiveis(numero){
+    stopPixPolling();
+    if(pixQrWrap) pixQrWrap.hidden = true;
+    if(pixQrImg) pixQrImg.removeAttribute('src');
+    if(pixCodeBlock) pixCodeBlock.hidden = true;
+    if(pixCodeEl) pixCodeEl.textContent = '';
+    if(pixStatusText) pixStatusText.textContent = 'Consultas temporariamente indisponíveis.';
+    if(pixErrorEl){
+      pixErrorEl.textContent = 'Consultas temporariamente indisponíveis no momento. Nenhum pagamento foi gerado. Tente novamente em instantes' + (whatsappLink(numero, 'x') ? ' ou fale com a gente no WhatsApp.' : '.');
+      pixErrorEl.classList.add('show');
+    }
+    mostrarBotaoWhatsapp('btnWhatsappPix', numero,
+      'Olá! Tentei fazer minha consulta de rating no site da VR CRED e apareceu que as consultas estão temporariamente indisponíveis. Podem me ajudar?');
+    isConsulting = false;
+    currentStage = 'idle';
+    try{ saveState(); }catch(e){}
+    resetConsultarButton();
+  }
   function hidePixPanel(){
     stopPixPolling();
     pixPaymentId = null;
     pixDigits = null;
     if(pixPanel) pixPanel.hidden = true;
     if(pixErrorEl){ pixErrorEl.classList.remove('show'); pixErrorEl.textContent = ''; }
+    mostrarBotaoWhatsapp('btnWhatsappPix', '', '');
     if(pixQrWrap) pixQrWrap.hidden = true;
     if(pixCodeBlock) pixCodeBlock.hidden = true;
   }
@@ -2069,8 +2111,20 @@ html.spell .bw.grad-wave{animation:slideUp .85s cubic-bezier(.22,.61,.21,1) forw
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify({ documento: digits, document: digits, doc: digits, amount: PIX_AMOUNT, value: PIX_AMOUNT })
     })
-    .then(function(res){ if(!res.ok) throw new Error('status ' + res.status); return res.json(); })
+    .then(function(res){
+      return res.json().catch(function(){ return null; }).then(function(data){
+        if(!res.ok){
+          if(data && data.error === 'consultas_indisponiveis'){
+            showConsultasIndisponiveis(data.whatsapp);
+            return null;
+          }
+          throw new Error('status ' + res.status);
+        }
+        return data;
+      });
+    })
     .then(function(data){
+      if(!data) return;
       var paymentId = data && (data.payment_id || data.paymentId || data.id);
       var qrBase64 = data && (data.qr_code_base64 || data.qrCodeBase64 || data.qr_code_image || data.qr_image_base64 || data.qr_base64 || data.qrCodeImage);
       var copyPaste = data && (data.qr_code || data.copy_paste || data.copia_e_cola || data.qr_code_text || data.pix_code || data.emv);
@@ -2191,6 +2245,8 @@ html.spell .bw.grad-wave{animation:slideUp .85s cubic-bezier(.22,.61,.21,1) forw
           currentStage = 'pix';
           saveState();
           showError('Pagamento confirmado, mas o relatório real ainda não ficou pronto. Toque em "Tentar gerar novamente" — você não precisa pagar de novo.');
+          mostrarBotaoWhatsapp('btnWhatsappErro', '',
+            'Olá! Paguei minha consulta de rating no site da VR CRED e o relatório não ficou pronto. Podem me ajudar?');
           if(btnRetryReport) btnRetryReport.hidden = false;
           document.getElementById('consulta').scrollIntoView({behavior:'smooth', block:'center'});
         }
@@ -2200,6 +2256,7 @@ html.spell .bw.grad-wave{animation:slideUp .85s cubic-bezier(.22,.61,.21,1) forw
   }
   function consultar(){
     if(isConsulting) return;
+    mostrarBotaoWhatsapp('btnWhatsappErro', '', '');
     var digits = docInput.value.replace(/\D/g,'');
     hideError();
     var lgpdAuth = document.getElementById('lgpdAuth');

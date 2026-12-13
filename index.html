@@ -1337,6 +1337,7 @@ html.spell .bw.grad-wave{animation:slideUp .85s cubic-bezier(.22,.61,.21,1) forw
         <svg viewBox="0 0 24 24"><path d="M12 2l7 3v6c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V5l7-3z"/><path d="M9 12l2 2 4-4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
         Consulta 100% segura
       </div>
+      <a class="btn-whatsapp" id="btnWhatsappConsultor" href="https://wa.me/5585981177870?text=Ol%C3%A1%2C%20quero%20falar%20com%20um%20consultor%20sobre%20meu%20rating" target="_blank" rel="noopener">Falar com um consultor no WhatsApp</a>
       <div class="save-hint" id="saveHint" aria-live="polite"></div>
       <div class="error-msg" id="errorMsg" role="alert"></div>
       <a class="btn-whatsapp" id="btnWhatsappErro" href="#" target="_blank" rel="noopener" hidden>Falar no WhatsApp</a>
@@ -1646,7 +1647,7 @@ html.spell .bw.grad-wave{animation:slideUp .85s cubic-bezier(.22,.61,.21,1) forw
   /* WhatsApp da VR CRED (so digitos, DDI+DDD). Vazio = sem botao,
      so a mensagem. O servidor tambem pode devolver o numero
      (env VR_CRED_WHATSAPP) nas respostas de indisponibilidade. */
-  var VR_CRED_WHATSAPP = "";
+  var VR_CRED_WHATSAPP = "5585981177870";
   var PIX_AMOUNT = 79.90;
   var docInput = document.getElementById('docInput');
   var btnConsultar = document.getElementById('btnConsultar');
@@ -2087,6 +2088,9 @@ html.spell .bw.grad-wave{animation:slideUp .85s cubic-bezier(.22,.61,.21,1) forw
   }
   function startPixPayment(digits){
     var base = pixServerBase();
+    hideError();
+    if(btnRetryReport) btnRetryReport.hidden = true;
+    mostrarBotaoWhatsapp('btnWhatsappErro', '', '');
     reportWrap.classList.remove('show');
     progress.hidden = true;
     miniSteps.hidden = true;
@@ -2256,6 +2260,7 @@ html.spell .bw.grad-wave{animation:slideUp .85s cubic-bezier(.22,.61,.21,1) forw
   }
   function consultar(){
     if(isConsulting) return;
+    if(btnRetryReport) btnRetryReport.hidden = true;
     mostrarBotaoWhatsapp('btnWhatsappErro', '', '');
     var digits = docInput.value.replace(/\D/g,'');
     hideError();
@@ -2378,6 +2383,7 @@ html.spell .bw.grad-wave{animation:slideUp .85s cubic-bezier(.22,.61,.21,1) forw
     try {
       var digits = docInput.value.replace(/\D/g, '');
       if(!digits && currentStage === 'idle'){ store.removeItem(STORAGE_KEY); return; }
+      if(!digits){ return; } /* campo limpo no meio do fluxo nao apaga a sessao salva */
       /* Recuperação do relatório real: guarda o pagamento e, quando o
          relatório real já foi gerado, os próprios dados (só neste
          aparelho; nada vai para o servidor). O comp vira número aqui
@@ -2435,6 +2441,16 @@ html.spell .bw.grad-wave{animation:slideUp .85s cubic-bezier(.22,.61,.21,1) forw
       sbMsg.textContent = 'Você saiu no meio da consulta de ' + fmtDoc(saved.doc) + '. Retomamos das etapas já concluídas, sem começar do zero.';
       sbPrimary.textContent = 'Retomar consulta';
       sbPrimaryAction = function(){ document.getElementById('consulta').scrollIntoView({behavior:'smooth', block:'center'}); };
+    } else if(kind === 'pendingReport'){
+      sbTitle.textContent = 'Você tem um relatório pendente';
+      sbMsg.textContent = 'O pagamento da consulta de ' + fmtDoc(saved.doc) + ' já foi feito neste aparelho e o relatório ainda não foi gerado. Toque para gerar agora — sem pagar de novo. Se preferir, faça uma nova consulta no formulário abaixo.';
+      sbPrimary.textContent = 'Gerar meu relatório';
+      sbPrimaryAction = function(){ hideSessionBanner(); if(!isConsulting){ isConsulting = true; proceedToReport(saved.doc); } };
+    } else if(kind === 'pendingPix'){
+      sbTitle.textContent = 'Você tem um Pix em aberto';
+      sbMsg.textContent = 'Há um Pix gerado para a consulta de ' + fmtDoc(saved.doc) + ' neste aparelho. Toque para verificar se já foi pago e liberar o relatório. Se preferir, faça uma nova consulta no formulário abaixo.';
+      sbPrimary.textContent = 'Verificar meu Pix';
+      sbPrimaryAction = function(){ hideSessionBanner(); document.getElementById('consulta').scrollIntoView({behavior:'smooth', block:'center'}); if(saved.paymentId) startPixPolling(saved.paymentId, saved.doc); };
     } else if(kind === 'expired'){
       sbTitle.textContent = 'Sua sessão expirou';
       sbMsg.textContent = 'Faz mais de 3 dias desde a última visita. O que você digitou (' + fmtDoc(saved.doc) + ') foi mantido — refaça a consulta em 1 toque, sem redigitar.';
@@ -2526,8 +2542,7 @@ html.spell .bw.grad-wave{animation:slideUp .85s cubic-bezier(.22,.61,.21,1) forw
         if(saved.paymentId){
           pixPaymentId = saved.paymentId;
           currentStage = 'idle';
-          showSessionBanner('interrupted', saved);
-          setTimeout(function(){ if(!isConsulting){ isConsulting = true; proceedToReport(saved.doc); } }, 700);
+          showSessionBanner('pendingReport', saved);
         } else {
           currentStage = 'idle';
           showSessionBanner('draft', saved);
@@ -2551,8 +2566,7 @@ html.spell .bw.grad-wave{animation:slideUp .85s cubic-bezier(.22,.61,.21,1) forw
       resumeStep = Math.max(0, Math.min(4, saved.step || 0));
       currentStage = 'idle';
       if(saved.paymentId){ pixPaymentId = saved.paymentId; }
-      showSessionBanner('interrupted', saved);
-      setTimeout(function(){ if(!isConsulting){ isConsulting = true; proceedToReport(saved.doc); } }, 700);
+      showSessionBanner('pendingReport', saved);
     } else if(saved.stage === 'pix'){
       currentStage = 'idle';
       if(saved.paymentId){
@@ -2560,8 +2574,7 @@ html.spell .bw.grad-wave{animation:slideUp .85s cubic-bezier(.22,.61,.21,1) forw
            se já foi pago, o relatório real é gerado; se o Pix expirou,
            a checagem para sozinha no status final. */
         pixPaymentId = saved.paymentId;
-        showSessionBanner('interrupted', saved);
-        startPixPolling(saved.paymentId, saved.doc);
+        showSessionBanner('pendingPix', saved);
       } else {
         showSessionBanner('interrupted', saved);
       }

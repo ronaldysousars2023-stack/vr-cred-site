@@ -1174,17 +1174,18 @@ html.spell .bw{transform:translateY(140%)}
    definida pela limpeza. As demais palavras não são afetadas. */
 html.spell .bw.grad-wave{animation:slideUp .85s cubic-bezier(.22,.61,.21,1) forwards!important;animation-delay:var(--d,0s)!important}
 
-/* ===== "rating" em gradiente azul escuro → azul claro (como estava antes) =====
-   Só a palavra "rating" do título do hero (.grad-wave). Restaura o
-   gradiente que a limpeza anti-vibe tinha trocado por cor sólida,
-   mantendo o slideUp de entrada (slideUp + gradWave juntos, como na
-   regra original) para a palavra continuar visível e animando.
-   Azul escuro #1d5fc4 → azul claro #7dd3fc, legível sobre o fundo
-   escuro do hero. Nenhuma outra palavra ou elemento é afetado. */
-.grad-wave{background:linear-gradient(90deg,#1d5fc4 0%,#2f7de1 32%,#38bdf8 68%,#7dd3fc 100%)!important;background-size:300% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important}
-html.spell .bw.grad-wave{animation:slideUp .85s cubic-bezier(.22,.61,.21,1) forwards,gradWave 5.5s ease-in-out infinite!important;animation-delay:var(--d,0s),0s!important}
+/* ===== "rating" no gradiente da logo oficial vrcred (v2 sombreado) =====
+   Só a palavra "rating" do título do hero (.grad-wave). Mesmas
+   paradas da logo oficial (vr-cred-logo/oficial v2): azul profundo
+   #1E3BFF → azul elétrico #246FFC/#1D98FC → ciano #0CBDF8 →
+   teal #1AC1C4/#18C8B3 → verde-azulado #10C99B. background-size
+   100% para o gradiente inteiro aparecer na palavra (antes, com
+   300% + animação, só a faixa azul ficava visível). Mantém o
+   slideUp de entrada; nenhuma outra palavra é afetada. */
+.grad-wave{background:linear-gradient(100deg,#1E3BFF 0%,#246FFC 14%,#1D98FC 30%,#0CBDF8 46%,#11BDE8 58%,#15BED6 70%,#1AC1C4 82%,#18C8B3 92%,#10C99B 100%)!important;background-size:100% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important}
+html.spell .bw.grad-wave{animation:slideUp .85s cubic-bezier(.22,.61,.21,1) forwards!important;animation-delay:var(--d,0s)!important}
 @media (prefers-reduced-motion: reduce){
-  .grad-wave{background:linear-gradient(90deg,#1d5fc4 0%,#2f7de1 32%,#38bdf8 68%,#7dd3fc 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important}
+  .grad-wave{background:linear-gradient(100deg,#1E3BFF 0%,#246FFC 14%,#1D98FC 30%,#0CBDF8 46%,#11BDE8 58%,#15BED6 70%,#1AC1C4 82%,#18C8B3 92%,#10C99B 100%)!important;background-size:100% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important}
   html.spell .bw.grad-wave{animation:none!important}
 }
 

@@ -2146,6 +2146,16 @@ body.vr-low-power .vr-phone{transform:rotateY(-8deg)}
   var pixPollTimer = null;
   var pixPaymentId = null;
   var pixDigits = null;
+  /* Link assinado (2026-12-13): codigo secreto do relatorio, entregue
+     pelo servidor na criacao do Pix e guardado so neste aparelho
+     junto da sessao. O cliente nao digita nada; sem o codigo, o
+     servidor nao abre o relatorio de ninguem. */
+  var pixReportToken = null;
+  function reportHeaders(){
+    var h = { 'Accept': 'application/json' };
+    if(pixReportToken) h['X-Report-Token'] = pixReportToken;
+    return h;
+  }
 
   function pixServerBase(){
     var u = (typeof VR_CRED_SERVER_URL === 'string') ? VR_CRED_SERVER_URL.trim() : '';
@@ -2226,6 +2236,7 @@ body.vr-low-power .vr-phone{transform:rotateY(-8deg)}
     stopPixPolling();
     pixPaymentId = null;
     pixDigits = null;
+    pixReportToken = null;
     if(pixPanel) pixPanel.hidden = true;
     if(pixErrorEl){ pixErrorEl.classList.remove('show'); pixErrorEl.textContent = ''; }
     mostrarBotaoWhatsapp('btnWhatsappPix', '', '');
@@ -2286,6 +2297,7 @@ body.vr-low-power .vr-phone{transform:rotateY(-8deg)}
       return;
     }
     pixDigits = digits;
+    pixReportToken = null;
     fetchTimeout(base + '/api/pix', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
@@ -2319,6 +2331,7 @@ body.vr-low-power .vr-phone{transform:rotateY(-8deg)}
         return;
       }
       pixPaymentId = paymentId;
+      pixReportToken = (data && data.report_token) || null;
       if(qrBase64){
         var src = String(qrBase64);
         if(src.indexOf('data:') !== 0) src = 'data:image/png;base64,' + src;
@@ -2355,7 +2368,7 @@ body.vr-low-power .vr-phone{transform:rotateY(-8deg)}
     var realFetchStart = Date.now();
     function tryRealReport(){
       if(!realPaymentId || !realBase){ realFetchPending = false; return; }
-      fetchTimeout(realBase + '/api/report/' + encodeURIComponent(realPaymentId), { method: 'GET', headers: { 'Accept': 'application/json' } }, 240000)
+      fetchTimeout(realBase + '/api/report/' + encodeURIComponent(realPaymentId), { method: 'GET', headers: reportHeaders() }, 240000)
         .then(function(res){ if(!res.ok) throw new Error('status ' + res.status); return res.json(); })
         .then(function(payload){
           if(payload && payload.real === true && payload.data){ realData = payload.data; realFetchPending = false; }
@@ -2593,6 +2606,7 @@ body.vr-low-power .vr-phone{transform:rotateY(-8deg)}
         scrollY: Math.round(window.scrollY || window.pageYOffset || 0),
         savedAt: Date.now(),
         paymentId: pixPaymentId || null,
+        reportToken: pixReportToken || null,
         realData: rd,
         v: 1
       }));
@@ -2706,6 +2720,7 @@ body.vr-low-power .vr-phone{transform:rotateY(-8deg)}
   (function restore(){
     var saved = loadSaved();
     if(!saved) return;
+    pixReportToken = saved.reportToken || null;
     var expired = saved.savedAt && (Date.now() - saved.savedAt > SESSION_TTL);
     try {
       docInput.value = maskAuto(saved.doc);
@@ -2744,7 +2759,7 @@ body.vr-low-power .vr-phone{transform:rotateY(-8deg)}
         try { showSavedReport(saved.realData, saved); return; } catch(e){}
       }
       if(saved.paymentId && pixServerBase()){
-        fetchTimeout(pixServerBase() + '/api/report/' + encodeURIComponent(saved.paymentId), { method: 'GET', headers: { 'Accept': 'application/json' } }, 60000)
+        fetchTimeout(pixServerBase() + '/api/report/' + encodeURIComponent(saved.paymentId), { method: 'GET', headers: reportHeaders() }, 60000)
           .then(function(res){ if(!res.ok) throw new Error('status ' + res.status); return res.json(); })
           .then(function(payload){
             if(payload && payload.real === true && payload.data){ try { showSavedReport(payload.data, saved); } catch(e){ retrySavedReport(); } }

@@ -170,6 +170,10 @@ h2{font-size:clamp(22px,6vw,27px);line-height:1.24;font-weight:800;letter-spacin
 .premium .marca.lock{background:#dde3ec;color:#71809a}
 .premium .marca svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .premium .cab{padding:15px 0 4px;font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:#6d84a5}
+.mentoria{margin-top:14px;background:linear-gradient(120deg,var(--pastel-azul),var(--pastel-teal));color:var(--ink);border-radius:27px;padding:20px 19px}
+.mentoria .cab{font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:#4d6a8a}
+.mentoria h3{margin-top:8px;font-size:17px;font-weight:800;line-height:1.35}
+.mentoria p{margin-top:8px;font-size:13.5px;line-height:1.62;color:#3d5069;font-weight:500}
 label{display:block;margin-top:24px;font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
 input{width:100%;margin-top:9px;background:rgba(8,15,29,.55);border:1.5px solid var(--line);border-radius:17px;
   padding:15px 16px;color:var(--text);font-family:inherit;font-size:16px;font-weight:600}
@@ -379,7 +383,7 @@ function listaPremium(){
 
 function linkConsultor(nome){
   const linhas = [
-    "Oi! Fiz o diagnóstico rápido da VR CRED e quero falar com o consultor.",
+    "Oi! Fiz o diagnóstico rápido da VR CRED e quero entender como funciona a mentoria pra atualizar meu rating.",
     nome ? ("Meu nome é " + nome + ".") : "",
     "",
     "Minhas respostas:",
@@ -401,6 +405,11 @@ function telaResultado(direcao){
       ${d.insights.map(i => `<div class="insight"><h3>${i.h}</h3><p>${i.p}</p></div>`).join("")}
     </div>
     ${listaPremium()}
+    <div class="mentoria">
+      <p class="cab">Mentoria VR CRED</p>
+      <h3>O diagnóstico mostra onde tu tá. A mentoria te leva pra cima.</h3>
+      <p>Quem conduz é ex-gerente de banco: conhece as escadas que atualizam teu rating — e te mostra o que fazer, na ordem certa.</p>
+    </div>
     <label for="nome">Teu nome (opcional)</label>
     <input id="nome" type="text" autocomplete="name" placeholder="Ex.: Carlos">
     <a class="btn btn-zap" id="zap" href="${linkConsultor("")}" target="_blank" rel="noopener">

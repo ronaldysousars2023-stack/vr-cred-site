@@ -1356,6 +1356,44 @@ header.site{background:rgba(4,7,15,.82)!important;backdrop-filter:blur(16px);-we
 }
 body.vr-low-power .vr-phone{transform:rotateY(-8deg)}
 @media print{.vr-phone{transform:none!important;box-shadow:none}}
+/* ===== Margem interna dos cards no mobile (2026-12-13) =====
+   A limpeza anti-vibe antiga zerava o padding lateral de .benefit
+   (padding-left/right:0!important) e a pele do app devolveu fundo+borda
+   sem devolver o respiro: texto encostado na borda do card.
+   Aqui todo card mobile ganha margem interna confortável e consistente. */
+@media (max-width:899px){
+  .benefit{padding:28px 22px!important}
+  .b-visual{padding:4px 0!important}
+  .search-card{padding:22px 20px!important}
+  .mock-card{padding:24px 22px!important}
+  .pc-item{padding:24px 22px!important}
+  .protect .pc-item{padding:20px 22px!important}
+  .step,#como-funciona .step{padding:26px 22px!important}
+  .check{padding:18px 20px!important}
+  .stat{padding:20px 20px!important}
+  .chart-card{padding:26px 22px 22px!important}
+  .card-note{padding:28px 22px!important}
+  .ajuda-cta{padding:28px 22px!important}
+  .banner{padding:26px 22px!important}
+  .session-banner{padding:20px!important}
+  .score-sim{padding:24px 22px!important}
+  .band-head{padding:16px 42px 14px 20px!important}
+  .band-crit p{padding-left:20px!important;padding-right:20px!important}
+  .faq-q{padding:18px 20px!important}
+  .faq-a p{padding:0 20px 20px!important}
+  .clean-item{padding:14px 16px!important}
+  .credit-line{padding:16px 2px!important}
+  .mock-chips div{padding:12px 14px!important}
+  /* rótulos das barras: nunca cortar à direita */
+  .lv-scale,.sr-scale,.score-sim-scale,.mock-scale{display:flex;justify-content:space-between;gap:8px}
+  .lv-scale span,.sr-scale span,.score-sim-scale span,.mock-scale span{min-width:0;white-space:nowrap}
+  .lv-scale span:last-child,.sr-scale span:last-child,.score-sim-scale span:last-child,.mock-scale span:last-child{text-align:right}
+  .lv-scale span:nth-child(2),.sr-scale span:nth-child(2){text-align:center}
+  .limit-viz .lv-row{gap:12px}
+  .limit-viz .lv-row output{flex:none;white-space:nowrap}
+  .b-points li{gap:10px}
+}
+
 </style>
 </head>
 <body>

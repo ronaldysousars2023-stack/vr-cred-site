@@ -5,7 +5,7 @@
    sem internet, cai na tela offline da VR. */
 'use strict';
 
-var CACHE = 'vrcred-offline-v1';
+var CACHE = 'vrcred-offline-v2';
 var OFFLINE_URL = '/offline.html';
 var PRECACHE = [
   OFFLINE_URL,

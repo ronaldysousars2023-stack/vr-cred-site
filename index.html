@@ -1271,6 +1271,34 @@ html.spell .bw.grad-wave{animation:slideUp .85s cubic-bezier(.22,.61,.21,1) forw
 .splash-wordmark{width:min(300px,72vw);height:auto;display:block}
 @media (max-width:640px){.logo-wordmark{height:30px}.logo .logo-text{display:none}}
 </style>
+
+<style id="vr-app-skin">
+/* ===== Pele do app web + estrutura de vendas =====
+   Base = site oficial atual (fluxo Pix/relatório, validação CPF/CNPJ,
+   garantia, tela offline, SEO/OG/favicon intactos).
+   Só muda a pele: padrão visual do app web. Sem abas, sem cadastro. */
+:root{--radius:20px}
+body{background:#04070f}
+header.site{background:rgba(4,7,15,.82)!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(96,150,255,.16)!important}
+
+/* cards arredondados estilo app (relatório/PDF fora da pele) */
+.search-card,.mock-card,.pc-item,.step,.check,.stat,.faq-item,.band,.banner,.ajuda-cta,.protect,.card-note,.chart-card,.benefit,.session-banner{border-radius:22px!important}
+.mock-chips div,.trust>div,.field,details.faq{border-radius:16px!important}
+.search-card{background:linear-gradient(160deg,#0e1b36,#0b1528)!important;border:1px solid rgba(96,150,255,.16)!important;box-shadow:0 18px 44px rgba(0,0,0,.45)!important}
+.mock-card{background:linear-gradient(160deg,#0e1b36,#0b1528)!important;border:1px solid rgba(96,150,255,.16)!important;box-shadow:0 18px 44px rgba(0,0,0,.45)!important}
+.pc-item,.step,.check,.stat,.faq-item,.band,.banner,.protect,.card-note,.benefit{background:linear-gradient(160deg,#0e1b36,#0b1528)!important;border:1px solid rgba(96,150,255,.16)!important}
+.field{background:rgba(255,255,255,.05)!important;border:1.5px solid rgba(96,150,255,.22)!important}
+.field input{background:transparent!important;color:#f2f6ff!important}
+.field input::placeholder{color:#93a7c9!important}
+.trust{gap:10px}
+.trust>div{background:rgba(255,255,255,.04);border:1px solid rgba(96,150,255,.16);padding:14px 8px;text-align:center!important}.trust>div svg{margin:0 auto}.trust p{text-align:center!important;font-size:13px}
+/* botões estilo app: gradiente da logo nova */
+.btn-primary,.btn-primary.pop-btn{background-image:linear-gradient(90deg,#1E3BFF,#1D98FC 45%,#0CBDF8 75%,#18C8B3)!important;background-color:transparent!important;border-color:transparent!important;background:linear-gradient(90deg,#1E3BFF,#1D98FC 45%,#0CBDF8 75%,#18C8B3)!important;border-radius:16px!important;box-shadow:0 12px 30px rgba(29,152,252,.35)}
+.btn-primary:hover{filter:brightness(1.07)}
+.btn-whatsapp{background:linear-gradient(90deg,#0da35c,#22d07a)!important;border-radius:16px!important;box-shadow:0 12px 30px rgba(34,208,122,.28)}
+.btn{border-radius:16px!important}
+.offer-line strong{color:#fff}
+</style>
 </head>
 <body>
 
@@ -1324,7 +1352,6 @@ html.spell .bw.grad-wave{animation:slideUp .85s cubic-bezier(.22,.61,.21,1) forw
   <div class="hero-glow" aria-hidden="true"></div>
   <div class="aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3" id="auroraCursor"></i></div>
   <div class="wrap hero-in">
-
     <h1>O rating que acompanha seu <strong>negócio</strong></h1>
     <p class="lead">Score, SCR, protestos e limite. Um diagnóstico claro, em minutos.</p>
     <div class="hero-rule"></div>

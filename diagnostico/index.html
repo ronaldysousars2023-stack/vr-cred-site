@@ -501,5 +501,19 @@ function telaResultado(direcao){
 
 telaPergunta(0, "dir");
 </script>
+<script>
+/* Contador de uso do site: uma visita por sessao, mesma chave da home. */
+try{
+  if(!sessionStorage.getItem('vr_visit')){
+    sessionStorage.setItem('vr_visit','1');
+    var payload=JSON.stringify({event:'visit'});
+    if(navigator.sendBeacon){
+      navigator.sendBeacon('https://vr-cred-pix-server.onrender.com/api/stats',payload);
+    }else{
+      fetch('https://vr-cred-pix-server.onrender.com/api/stats',{method:'POST',headers:{'Content-Type':'application/json'},body:payload,keepalive:true}).catch(function(){});
+    }
+  }
+}catch(e){}
+</script>
 </body>
 </html>

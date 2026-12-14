@@ -1335,13 +1335,12 @@ header.site{background:rgba(4,7,15,.82)!important;backdrop-filter:blur(16px);-we
     </button>
   </div>
   <nav class="drawer" id="drawer">
-    <a href="#beneficios-pc">Benefícios</a>
-    <a href="#bolso">Rating no bolso</a>
-    <a href="#protecao">Proteção</a>
-    <a href="#ajuda">Como a VR CRED ajuda</a>
     <a href="#como-funciona">Como funciona</a>
-    <a href="#relatorio">O que o relatório analisa</a>
+    <a href="#bolso">Exemplo do relatório</a>
     <a href="#escala">Escala de rating</a>
+    <a href="#relatorio">O que o relatório analisa</a>
+    <a href="#beneficios-pc">Benefícios</a>
+    <a href="#ajuda">Como a VR CRED ajuda</a>
     <a href="#faq">Dúvidas frequentes</a>
     <a href="#cartao-no-ruim">E se o rating vier ruim?</a>
   </nav>
@@ -1388,7 +1387,8 @@ header.site{background:rgba(4,7,15,.82)!important;backdrop-filter:blur(16px);-we
       </label>
       <div class="field-status" id="fieldStatus" aria-live="polite"><span id="fieldStatusText">Digite os 14 números do CNPJ — ou um CPF com 11 números</span><span class="count" id="docCount">0/14</span></div>
       <label class="lgpd-check" for="lgpdAuth"><input type="checkbox" id="lgpdAuth" /> <span>Autorizo a consulta dos meus dados de crédito — SCR/Banco Central e bureaus — para esta análise, conforme a LGPD (Lei 13.709/2018).</span></label>
-      <p class="offer-line"><strong>R$ 79,90</strong> — relatório completo em minutos, sem cadastro</p>
+      <p class="offer-sub" style="margin-top:12px">É a nota que o banco usa pra decidir seu crédito — descubra a sua agora.</p>
+      <p class="offer-line"><strong>R$ 79,90</strong> — relatório completo em minutos, pagamento único, sem cadastro</p>
       <p class="offer-sub">Rating + score + SCR Bacen + protestos + plano de melhoria, em PDF</p>
       <button class="btn-primary pop-btn" id="btnConsultar" type="button">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5L16.6 16.6"/></svg>
@@ -1465,16 +1465,13 @@ header.site{background:rgba(4,7,15,.82)!important;backdrop-filter:blur(16px);-we
   </div>
 
 
-  <section class="block" id="beneficios-pc">
-    <h2 data-reveal>Tudo que um rating faz. Menos o que te atrapalha.</h2>
-    <p class="sub" data-reveal>Sem juridiquês. Sem relatório impossível de ler. Só o que decide a sua nota.</p>
-    <div class="pc-grid">
-      <div class="pc-item" data-reveal><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-8M21 19H3"/></svg></div><h3>Rating de C- a AAA</h3><p>A nota que o banco lê antes de aprovar crédito.</p></div>
-      <div class="pc-item" data-reveal><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 20a8 8 0 1 1 8-8"/><path d="M12 12l5-5"/><circle cx="12" cy="12" r="1.4"/></svg></div><h3>Score de 0 a 1000</h3><p>A pontuação por trás da nota.</p></div>
-      <div class="pc-item" data-reveal><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></div><h3>SCR, protestos e bureaus</h3><p>Bureaus, cartórios e Banco Central em um raio-x só.</p></div>
-      <div class="pc-item" data-reveal><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div><h3>Limite com fundamento</h3><p>Limite sugerido em números claros.</p></div>
-      <div class="pc-item" data-reveal><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 5h14M5 12h14M5 19h9"/></svg></div><h3>Ordem de tratamento</h3><p>O que resolver primeiro pra destravar o crédito.</p></div>
-      <div class="pc-item" data-reveal><div class="ic"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M12 12v6M9.5 15.5L12 18l2.5-2.5"/></svg></div><h3>PDF pronto pro gerente</h3><p>PDF pronto pra apresentar no banco.</p></div>
+  <section class="block" id="como-funciona">
+    <h2>Como funciona</h2>
+    <p class="sub">Três passos até o relatório completo.</p>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h3>Coleta</h3><p>Informe o CNPJ ou o CPF da empresa.</p></div>
+      <div class="step"><div class="num">2</div><h3>Indicadores</h3><p>Dados organizados nos blocos do relatório.</p></div>
+      <div class="step"><div class="num">3</div><h3>Nota final</h3><p>Rating, score e limite — com PDF pra baixar.</p></div>
     </div>
   </section>
 
@@ -1510,15 +1507,50 @@ header.site{background:rgba(4,7,15,.82)!important;backdrop-filter:blur(16px);-we
     </div>
   </section>
 
-  <section class="block" id="protecao">
-    <div class="protect">
-      <h2 data-reveal>Proteção que não dorme.</h2>
-      <p class="sub" data-reveal>O que os bancos enxergam da sua empresa, monitorado e explicado — antes de virar problema.</p>
-      <div class="pc-grid">
-        <div class="pc-item" data-reveal><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l7 2.5V11c0 4.4-2.9 7.7-7 9.5C7.9 18.7 5 15.4 5 11V5.5L12 3z"/><path d="M9 11.5l2.2 2.2L15.5 9.5"/></svg></div><h3>SCR sob vigilância</h3><p>Carteira do Banco Central lida como o banco lê.</p></div>
-        <div class="pc-item" data-reveal><div class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5L16.6 16.6"/></svg></div><h3>Protestos mapeados</h3><p>Base nacional de cartórios consultada à parte.</p></div>
-        <div class="pc-item" data-reveal><div class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><h3>Dados protegidos</h3><p>Dados tratados conforme a LGPD.</p></div>
-      </div>
+  <section class="block" id="escala">
+    <h2>Escala de rating</h2>
+    <p class="sub">A nota resume o risco da empresa em uma letra. Quanto mais perto do AAA, menor o risco percebido; quanto mais perto do C, maior o cuidado antes de conceder crédito.</p>
+    <div class="scale">
+      <div class="band g1"><button class="band-head" type="button" aria-expanded="false"><span class="band-g">AAA</span><small>Risco mínimo</small><span class="band-score">952–1000 pontos</span></button><div class="band-crit"><div><p>Nome limpo em todos os bureaus, SCR sem vencidos, comprometimento de até 5% da renda e histórico consistente de pagamentos em dia.</p></div></div></div>
+      <div class="band g1"><button class="band-head" type="button" aria-expanded="false"><span class="band-g">AA</span><small>Risco muito baixo</small><span class="band-score">882–951 pontos</span></button><div class="band-crit"><div><p>Sem negativações nem protestos, SCR em dia e comprometimento baixo, de até 8% da renda. Quase no topo da escala.</p></div></div></div>
+      <div class="band g2"><button class="band-head" type="button" aria-expanded="false"><span class="band-g">A</span><small>Risco baixo</small><span class="band-score">802–881 pontos</span></button><div class="band-crit"><div><p>Boa capacidade de pagamento e histórico consistente, com comprometimento de até 12%. Aprovação recomendada na análise padrão.</p></div></div></div>
+      <div class="band g2"><button class="band-head" type="button" aria-expanded="false"><span class="band-g">BBB</span><small>Risco moderado</small><span class="band-score">702–801 pontos</span></button><div class="band-crit"><div><p>Capacidade de pagamento presente, mas merece acompanhamento: comprometimento de até 16% e atenção ao histórico de consultas.</p></div></div></div>
+      <div class="band g3"><button class="band-head" type="button" aria-expanded="false"><span class="band-g">BB</span><small>Risco elevado</small><span class="band-score">602–701 pontos</span></button><div class="band-crit"><div><p>Capacidade existe, mas com ressalvas: comprometimento entre 15% e 24%. A aprovação costuma pedir cautela, garantias ou limite reduzido.</p></div></div></div>
+      <div class="band g3"><button class="band-head" type="button" aria-expanded="false"><span class="band-g">B</span><small>Risco alto</small><span class="band-score">502–601 pontos</span></button><div class="band-crit"><div><p>Margem estreita e sinais de aperto, com comprometimento entre 22% e 32%. O recomendado é análise manual antes de novo crédito.</p></div></div></div>
+      <div class="band g4"><button class="band-head" type="button" aria-expanded="false"><span class="band-g">C</span><small>Risco muito alto</small><span class="band-score">352–501 pontos</span></button><div class="band-crit"><div><p>Pendências pesando forte na nota e comprometimento entre 30% e 42%. Antes de pedir crédito, regularize na ordem do diagnóstico.</p></div></div></div>
+      <div class="band g4"><button class="band-head" type="button" aria-expanded="false"><span class="band-g">C-</span><small>Risco crítico</small><span class="band-score">148–351 pontos</span></button><div class="band-crit"><div><p>Crédito travado: vencidos ou prejuízo no SCR, protestos e comprometimento acima de 38%. A recuperação começa pelos bloqueios mais graves.</p></div></div></div>
+    </div>
+    <div class="score-sim" id="scoreSim">
+      <div class="score-sim-head"><span>Simule um score</span><output id="simVal">650 <small>/ 1000</small></output></div>
+      <div class="score-sim-mid"><div class="score-sim-grade" id="simGrade">BB</div><p><strong id="simRisk">Risco elevado</strong><span id="simText">Capacidade de pagamento existe, mas com ressalvas: aprovação costuma pedir cautela, garantias ou limite reduzido.</span></p></div>
+      <input type="range" id="simRange" min="0" max="1000" step="1" value="650" aria-label="Simular score de crédito de 0 a 1000" />
+      <div class="score-sim-scale"><span>0 • Crítico</span><span>350</span><span>600</span><span>800</span><span>1000 • Excelente</span></div>
+    </div>
+  </section>
+
+  <section class="block" id="relatorio">
+    <h2>O que o relatório analisa</h2>
+    <p class="sub">Os blocos do relatório, preenchidos com os dados reais da sua consulta.</p>
+    <div class="checks">
+      <div class="check"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><div><strong>Capa de diagnóstico — Rating + Score</strong><span>Rating, score e leitura rápida.</span></div></div>
+      <div class="check"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><div><strong>Diagnóstico e ordem de tratamento</strong><span>O que pesa na nota e como regularizar.</span></div></div>
+      <div class="check"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><div><strong>Resumo executivo</strong><span>Renda, capacidade e limite sugerido.</span></div></div>
+      <div class="check"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><div><strong>Ocorrências e restrições</strong><span>Pendências nos bureaus e cheques.</span></div></div>
+      <div class="check"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><div><strong>Protestos em cartório</strong><span>Base nacional de cartórios.</span></div></div>
+      <div class="check"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><div><strong>SCR — Banco Central</strong><span>Carteira a vencer, vencida e prejuízo.</span></div></div>
+    </div>
+  </section>
+
+  <section class="block" id="beneficios-pc">
+    <h2 data-reveal>Tudo que um rating faz. Menos o que te atrapalha.</h2>
+    <p class="sub" data-reveal>Sem juridiquês. Sem relatório impossível de ler. Só o que decide a sua nota.</p>
+    <div class="pc-grid">
+      <div class="pc-item" data-reveal><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-8M21 19H3"/></svg></div><h3>Rating de C- a AAA</h3><p>A nota que o banco lê antes de aprovar crédito.</p></div>
+      <div class="pc-item" data-reveal><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 20a8 8 0 1 1 8-8"/><path d="M12 12l5-5"/><circle cx="12" cy="12" r="1.4"/></svg></div><h3>Score de 0 a 1000</h3><p>A pontuação por trás da nota.</p></div>
+      <div class="pc-item" data-reveal><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></div><h3>SCR, protestos e bureaus</h3><p>Bureaus, cartórios e Banco Central em um raio-x só.</p></div>
+      <div class="pc-item" data-reveal><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div><h3>Limite com fundamento</h3><p>Limite sugerido em números claros.</p></div>
+      <div class="pc-item" data-reveal><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 5h14M5 12h14M5 19h9"/></svg></div><h3>Ordem de tratamento</h3><p>O que resolver primeiro pra destravar o crédito.</p></div>
+      <div class="pc-item" data-reveal><div class="ic"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M12 12v6M9.5 15.5L12 18l2.5-2.5"/></svg></div><h3>PDF pronto pro gerente</h3><p>PDF pronto pra apresentar no banco.</p></div>
     </div>
   </section>
 
@@ -1617,49 +1649,6 @@ header.site{background:rgba(4,7,15,.82)!important;backdrop-filter:blur(16px);-we
         <a class="pop-btn" href="#consulta">Consultar Rating <span class="btn-arrow" aria-hidden="true">→</span></a>
         <a class="pop-btn alt" href="#consulta">Falar com um consultor</a>
       </div>
-    </div>
-  </section>
-<section class="block" id="como-funciona">
-    <h2>Como funciona</h2>
-    <p class="sub">Três passos até o relatório completo.</p>
-    <div class="steps">
-      <div class="step"><div class="num">1</div><h3>Coleta</h3><p>Informe o CNPJ ou o CPF da empresa.</p></div>
-      <div class="step"><div class="num">2</div><h3>Indicadores</h3><p>Dados organizados nos blocos do relatório.</p></div>
-      <div class="step"><div class="num">3</div><h3>Nota final</h3><p>Rating, score e limite — com PDF pra baixar.</p></div>
-    </div>
-  </section>
-
-  <section class="block" id="relatorio">
-    <h2>O que o relatório analisa</h2>
-    <p class="sub">Os blocos do relatório, preenchidos com os dados reais da sua consulta.</p>
-    <div class="checks">
-      <div class="check"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><div><strong>Capa de diagnóstico — Rating + Score</strong><span>Rating, score e leitura rápida.</span></div></div>
-      <div class="check"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><div><strong>Diagnóstico e ordem de tratamento</strong><span>O que pesa na nota e como regularizar.</span></div></div>
-      <div class="check"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><div><strong>Resumo executivo</strong><span>Renda, capacidade e limite sugerido.</span></div></div>
-      <div class="check"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><div><strong>Ocorrências e restrições</strong><span>Pendências nos bureaus e cheques.</span></div></div>
-      <div class="check"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><div><strong>Protestos em cartório</strong><span>Base nacional de cartórios.</span></div></div>
-      <div class="check"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><div><strong>SCR — Banco Central</strong><span>Carteira a vencer, vencida e prejuízo.</span></div></div>
-    </div>
-  </section>
-
-  <section class="block" id="escala">
-    <h2>Escala de rating</h2>
-    <p class="sub">A nota resume o risco da empresa em uma letra. Quanto mais perto do AAA, menor o risco percebido; quanto mais perto do C, maior o cuidado antes de conceder crédito.</p>
-    <div class="scale">
-      <div class="band g1"><button class="band-head" type="button" aria-expanded="false"><span class="band-g">AAA</span><small>Risco mínimo</small><span class="band-score">952–1000 pontos</span></button><div class="band-crit"><div><p>Nome limpo em todos os bureaus, SCR sem vencidos, comprometimento de até 5% da renda e histórico consistente de pagamentos em dia.</p></div></div></div>
-      <div class="band g1"><button class="band-head" type="button" aria-expanded="false"><span class="band-g">AA</span><small>Risco muito baixo</small><span class="band-score">882–951 pontos</span></button><div class="band-crit"><div><p>Sem negativações nem protestos, SCR em dia e comprometimento baixo, de até 8% da renda. Quase no topo da escala.</p></div></div></div>
-      <div class="band g2"><button class="band-head" type="button" aria-expanded="false"><span class="band-g">A</span><small>Risco baixo</small><span class="band-score">802–881 pontos</span></button><div class="band-crit"><div><p>Boa capacidade de pagamento e histórico consistente, com comprometimento de até 12%. Aprovação recomendada na análise padrão.</p></div></div></div>
-      <div class="band g2"><button class="band-head" type="button" aria-expanded="false"><span class="band-g">BBB</span><small>Risco moderado</small><span class="band-score">702–801 pontos</span></button><div class="band-crit"><div><p>Capacidade de pagamento presente, mas merece acompanhamento: comprometimento de até 16% e atenção ao histórico de consultas.</p></div></div></div>
-      <div class="band g3"><button class="band-head" type="button" aria-expanded="false"><span class="band-g">BB</span><small>Risco elevado</small><span class="band-score">602–701 pontos</span></button><div class="band-crit"><div><p>Capacidade existe, mas com ressalvas: comprometimento entre 15% e 24%. A aprovação costuma pedir cautela, garantias ou limite reduzido.</p></div></div></div>
-      <div class="band g3"><button class="band-head" type="button" aria-expanded="false"><span class="band-g">B</span><small>Risco alto</small><span class="band-score">502–601 pontos</span></button><div class="band-crit"><div><p>Margem estreita e sinais de aperto, com comprometimento entre 22% e 32%. O recomendado é análise manual antes de novo crédito.</p></div></div></div>
-      <div class="band g4"><button class="band-head" type="button" aria-expanded="false"><span class="band-g">C</span><small>Risco muito alto</small><span class="band-score">352–501 pontos</span></button><div class="band-crit"><div><p>Pendências pesando forte na nota e comprometimento entre 30% e 42%. Antes de pedir crédito, regularize na ordem do diagnóstico.</p></div></div></div>
-      <div class="band g4"><button class="band-head" type="button" aria-expanded="false"><span class="band-g">C-</span><small>Risco crítico</small><span class="band-score">148–351 pontos</span></button><div class="band-crit"><div><p>Crédito travado: vencidos ou prejuízo no SCR, protestos e comprometimento acima de 38%. A recuperação começa pelos bloqueios mais graves.</p></div></div></div>
-    </div>
-    <div class="score-sim" id="scoreSim">
-      <div class="score-sim-head"><span>Simule um score</span><output id="simVal">650 <small>/ 1000</small></output></div>
-      <div class="score-sim-mid"><div class="score-sim-grade" id="simGrade">BB</div><p><strong id="simRisk">Risco elevado</strong><span id="simText">Capacidade de pagamento existe, mas com ressalvas: aprovação costuma pedir cautela, garantias ou limite reduzido.</span></p></div>
-      <input type="range" id="simRange" min="0" max="1000" step="1" value="650" aria-label="Simular score de crédito de 0 a 1000" />
-      <div class="score-sim-scale"><span>0 • Crítico</span><span>350</span><span>600</span><span>800</span><span>1000 • Excelente</span></div>
     </div>
   </section>
 
@@ -2676,7 +2665,37 @@ header.site{background:rgba(4,7,15,.82)!important;backdrop-filter:blur(16px);-we
     setTimeout(function(){ document.body.removeChild(a); URL.revokeObjectURL(url); }, 800);
   }
   function fallbackHtmlDownload(reason){
-    var html = '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>VR CRED — Rating ' + 'Bancário' + '</title><style>body{font-family:Montserrat,sans-serif;margin:24px;color:#14243c}.report{max-width:794px;margin:0 auto}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #ddd;padding:8px;text-align:left}</style></head><body><p style="font-family:Montserrat,sans-serif;background:#fdf3d7;border:1px solid #f0dd9a;border-radius:8px;padding:12px 14px;max-width:794px;margin:0 auto 16px">Para salvar como PDF: use o menu do navegador e escolha “Imprimir” → “Salvar como PDF”.</p><div class="report">' + reportEl.innerHTML + '</div></body></html>';
+    var html = '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>VR CRED — Rating ' + 'Bancário' + '</title><style>body{font-family:Montserrat,sans-serif;margin:24px;color:#14243c}.report{max-width:794px;margin:0 auto}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #ddd;padding:8px;text-align:left}
+/* ===== 3D leve em CSS puro (2026-12-13): profundidade sem biblioteca/WebGL ===== */
+/* Card de consulta: camadas de sombra + brilho de borda (sem transform no formulário) */
+.search-card{box-shadow:inset 0 1px 0 rgba(125,211,252,.28),inset 0 -22px 34px rgba(0,0,0,.28),0 26px 54px rgba(0,0,0,.52),0 6px 18px rgba(29,152,252,.14)!important}
+.trust>div{box-shadow:inset 0 1px 0 rgba(125,211,252,.16),0 14px 28px rgba(0,0,0,.38)}
+/* Como funciona: passos empilhados com perspectiva sutil */
+#como-funciona .steps{perspective:1100px}
+#como-funciona .step{transform:rotateX(1.6deg);transform-origin:center top;box-shadow:inset 0 1px 0 rgba(125,211,252,.22),0 30px 56px rgba(0,0,0,.55)}
+#como-funciona .step .num{background:linear-gradient(145deg,#1D98FC,#18C8B3);box-shadow:0 10px 22px rgba(29,152,252,.38),inset 0 1px 0 rgba(255,255,255,.45)}
+/* Exemplo do relatório: celular com tilt 3D suave + brilho varrendo a tela */
+.phone{animation:vrPhoneTilt 9s ease-in-out infinite;will-change:transform;border-radius:36px!important}
+@keyframes vrPhoneTilt{0%,100%{transform:perspective(1100px) rotateY(-11deg) rotateX(2.5deg) translateY(0)}50%{transform:perspective(1100px) rotateY(8deg) rotateX(1deg) translateY(-10px)}}
+.phone::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(115deg,transparent 32%,rgba(125,211,252,.14) 48%,rgba(255,255,255,.20) 52%,transparent 68%);background-size:260% 100%;animation:vrSheen 7s ease-in-out infinite}
+@keyframes vrSheen{0%,55%{background-position:120% 0}85%,100%{background-position:-60% 0}}
+.ph-grade{box-shadow:0 8px 18px rgba(56,189,248,.28),inset 0 1px 0 rgba(255,255,255,.25)}
+.ph-rows div{box-shadow:inset 0 1px 0 rgba(125,211,252,.14),0 10px 20px rgba(0,0,0,.34)}
+.ph-btn{box-shadow:0 14px 28px rgba(29,152,252,.38),inset 0 1px 0 rgba(255,255,255,.35)}
+/* Cards de benefícios: tilt no hover (só mouse/trackpad) */
+@media(pointer:fine){
+  .pc-grid{perspective:1100px}
+  .pc-item:hover{transform:perspective(900px) rotateX(3deg) rotateY(-3deg) translateY(-5px)}
+  .pc-item .ic{box-shadow:0 10px 22px rgba(29,152,252,.26),inset 0 1px 0 rgba(255,255,255,.22)}
+}
+/* Movimento reduzido / economia: sem animação 3D, layout intacto */
+@media (prefers-reduced-motion: reduce){
+  .phone,.phone::after{animation:none!important}
+  #como-funciona .step{transform:none}
+}
+body.vr-low-power .phone,body.vr-low-power .phone::after{animation:none!important}
+@media print{.phone,#como-funciona .step{transform:none!important;animation:none!important}}
+</style></head><body><p style="font-family:Montserrat,sans-serif;background:#fdf3d7;border:1px solid #f0dd9a;border-radius:8px;padding:12px 14px;max-width:794px;margin:0 auto 16px">Para salvar como PDF: use o menu do navegador e escolha “Imprimir” → “Salvar como PDF”.</p><div class="report">' + reportEl.innerHTML + '</div></body></html>';
     downloadBlob(new Blob([html], {type:'text/html;charset=utf-8'}), reportFilePrefix() + lastData.digits + '.html');
     setPdfStatus('Não foi possível gerar o PDF direto (' + reason + '). Baixei a versão HTML do relatório — abra o arquivo e use “Imprimir → Salvar como PDF”.', 'err');
   }

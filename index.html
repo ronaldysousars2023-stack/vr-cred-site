@@ -3321,5 +3321,12 @@ html.spell .bw.grad-wave{animation:slideUp .85s cubic-bezier(.22,.61,.21,1) forw
   scrollFx();
 })();
 </script>
+<script>
+/* Tela offline da VR: registra o service worker (só guarda a página
+   offline e ícones; nunca cacheia API, Pix ou relatório). */
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/sw.js').catch(function () {});
+}
+</script>
 </body>
 </html>

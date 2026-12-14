@@ -130,5 +130,19 @@ footer{margin-top:44px;border-top:1px solid rgba(110,160,255,.16);padding:26px 0
 <p><a href="https://vrcredacessoria.com.br/">Início</a> · <a href="https://vrcredacessoria.com.br/diagnostico/">Diagnóstico gratuito</a> · <a href="https://wa.me/5585981177870?text=Ol%C3%A1%21%20Quero%20falar%20com%20o%20consultor%20da%20VR%20CRED." target="_blank" rel="noopener">WhatsApp do consultor</a></p>
 </footer>
 </div>
+<script>
+/* Contador de uso do site: uma visita por sessao, mesma chave da home. */
+try{
+  if(!sessionStorage.getItem('vr_visit')){
+    sessionStorage.setItem('vr_visit','1');
+    var payload=JSON.stringify({event:'visit'});
+    if(navigator.sendBeacon){
+      navigator.sendBeacon('https://vr-cred-pix-server.onrender.com/api/stats',payload);
+    }else{
+      fetch('https://vr-cred-pix-server.onrender.com/api/stats',{method:'POST',headers:{'Content-Type':'application/json'},body:payload,keepalive:true}).catch(function(){});
+    }
+  }
+}catch(e){}
+</script>
 </body>
 </html>

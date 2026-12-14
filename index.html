@@ -4,6 +4,8 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://vr-cred-pix-server.onrender.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me" />
 <meta name="description" content="Descubra como o banco enxerga sua empresa: rating bancário, score, SCR, protestos e plano de melhoria em PDF. Consulta por R$ 79,90, sem cadastro, em minutos.">
 <link rel="canonical" href="https://vrcredacessoria.com.br/">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -1798,6 +1800,20 @@ body.vr-low-power .vr-phone{transform:rotateY(-8deg)}
   var PIX_AMOUNT = 79.90;
   var docInput = document.getElementById('docInput');
   var btnConsultar = document.getElementById('btnConsultar');
+
+  /* Timeout de rede (auditoria 2026-12-13): toda chamada a API tem
+     prazo; estourado o prazo, cai no tratamento de erro que ja existe
+     (mensagem + tentar de novo / WhatsApp), sem travar a tela. */
+  function fetchTimeout(url, opts, ms){
+    opts = opts || {};
+    if(typeof AbortController==='undefined') return fetch(url, opts);
+    var ctl = new AbortController();
+    var timer = setTimeout(function(){ ctl.abort(); }, ms || 20000);
+    opts.signal = ctl.signal;
+    return fetch(url, opts).then(function(r){ clearTimeout(timer); return r; },
+                                  function(e){ clearTimeout(timer); throw e; });
+  }
+
   var btnConsultarHtml = btnConsultar.innerHTML;
   var errorMsg = document.getElementById('errorMsg');
   var fieldBox = document.getElementById('fieldBox');
@@ -1884,11 +1900,24 @@ body.vr-low-power .vr-phone{transform:rotateY(-8deg)}
   function fmtDoc(d){ if(d.length===14) return d.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/,'$1.$2.$3/$4-$5'); return d.replace(/^(\d{3})(\d{3})(\d{3})(\d{2})$/,'$1.$2.$3-$4'); }
   function pad2(n){ return String(n).padStart(2,'0'); }
 
+
+  /* Seguranca (auditoria 2026-12-13): todo texto vindo de fora
+     (bureau/servidor) e escapado antes de entrar no innerHTML do
+     relatorio — nome de empresa/socio com <script> vira texto, nao codigo. */
+  function esc(v){ return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+  function escDeep(v){
+    if(typeof v==='string') return esc(v);
+    if(Array.isArray(v)) return v.map(escDeep);
+    if(v && typeof v==='object'){ var o={}; for(var k in v){ if(Object.prototype.hasOwnProperty.call(v,k)) o[k]=escDeep(v[k]); } return o; }
+    return v;
+  }
+
   function ratingColor(g){ if(g==='AAA'||g==='AA') return '#0e7a4a'; if(g==='A'||g==='BBB') return '#1d5fc4'; if(g==='BB'||g==='B') return '#b07d00'; return '#b42318'; }
 
   /* ---------- Render do relatório (estrutura do PDF de referência) ---------- */
   function statusCell(qtd){ return qtd===0 ? '<span class="status-ok">Nada consta</span>' : '<span class="status-warn">'+qtd+' registro(s)</span>'; }
-  function render(d){
+  function render(d0){
+    var d = escDeep(d0);
     var FOOT_REAL = 'Este é um <strong>relatório de dados reais da VR CRED, gerado a partir de consulta a bases oficiais (Receita Federal, bureaus de crédito, cartórios e SCR/Banco Central)</strong>, com autorização do titular do documento, conforme a Lei Geral de Proteção de Dados (Lei 13.709/18 — LGPD). As informações refletem os dados disponíveis na data e hora da consulta e destinam-se exclusivamente à análise de crédito do titular.';
     var compVal = (typeof d.comp === 'function') ? d.comp() : d.comp;
     var scale = ['AAA','AA','A','BBB','BB','B','C','C-'].map(function(g){
@@ -2207,7 +2236,7 @@ body.vr-low-power .vr-phone{transform:rotateY(-8deg)}
     stopPixPolling();
     var base = pixServerBase();
     pixPollTimer = setInterval(function(){
-      fetch(base + '/api/pix/' + encodeURIComponent(paymentId), { method: 'GET', headers: { 'Accept': 'application/json' } })
+      fetchTimeout(base + '/api/pix/' + encodeURIComponent(paymentId), { method: 'GET', headers: { 'Accept': 'application/json' } }, 15000)
         .then(function(res){ if(!res.ok) throw new Error('status ' + res.status); return res.json(); })
         .then(function(data){
           var st = String((data && (data.status || data.payment_status)) || '').toLowerCase();
@@ -2257,11 +2286,11 @@ body.vr-low-power .vr-phone{transform:rotateY(-8deg)}
       return;
     }
     pixDigits = digits;
-    fetch(base + '/api/pix', {
+    fetchTimeout(base + '/api/pix', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify({ documento: digits, document: digits, doc: digits, amount: PIX_AMOUNT, value: PIX_AMOUNT })
-    })
+    }, 30000)
     .then(function(res){
       return res.json().catch(function(){ return null; }).then(function(data){
         if(!res.ok){
@@ -2326,7 +2355,7 @@ body.vr-low-power .vr-phone{transform:rotateY(-8deg)}
     var realFetchStart = Date.now();
     function tryRealReport(){
       if(!realPaymentId || !realBase){ realFetchPending = false; return; }
-      fetch(realBase + '/api/report/' + encodeURIComponent(realPaymentId), { method: 'GET', headers: { 'Accept': 'application/json' } })
+      fetchTimeout(realBase + '/api/report/' + encodeURIComponent(realPaymentId), { method: 'GET', headers: { 'Accept': 'application/json' } }, 240000)
         .then(function(res){ if(!res.ok) throw new Error('status ' + res.status); return res.json(); })
         .then(function(payload){
           if(payload && payload.real === true && payload.data){ realData = payload.data; realFetchPending = false; }
@@ -2715,7 +2744,7 @@ body.vr-low-power .vr-phone{transform:rotateY(-8deg)}
         try { showSavedReport(saved.realData, saved); return; } catch(e){}
       }
       if(saved.paymentId && pixServerBase()){
-        fetch(pixServerBase() + '/api/report/' + encodeURIComponent(saved.paymentId), { method: 'GET', headers: { 'Accept': 'application/json' } })
+        fetchTimeout(pixServerBase() + '/api/report/' + encodeURIComponent(saved.paymentId), { method: 'GET', headers: { 'Accept': 'application/json' } }, 60000)
           .then(function(res){ if(!res.ok) throw new Error('status ' + res.status); return res.json(); })
           .then(function(payload){
             if(payload && payload.real === true && payload.data){ try { showSavedReport(payload.data, saved); } catch(e){ retrySavedReport(); } }

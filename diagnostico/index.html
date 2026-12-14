@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Diagnóstico rápido — O que pode estar travando teu crédito? | VR CRED</title>
-<meta name="description" content="Quiz gratuito da VR CRED: 4 perguntas pra descobrir o que pode estar travando o crédito da tua empresa. Sem CPF, sem CNPJ, sem cadastro.">
+<meta name="description" content="Quiz gratuito da VR CRED: descubra o que pode estar travando o crédito da tua empresa. Sem CPF, sem CNPJ, sem cadastro.">
 <link rel="canonical" href="https://vrcredacessoria.com.br/diagnostico/">
-<meta name="description" content="Diagnóstico gratuito: 4 perguntas pra descobrir o que pode estar travando o crédito da tua empresa. Sem CPF, sem cadastro.">
+<meta name="description" content="Diagnóstico gratuito: descubra o que pode estar travando o crédito da tua empresa. Sem CPF, sem cadastro.">
 <meta property="og:title" content="Diagnóstico gratuito de crédito — VR CRED">
-<meta property="og:description" content="Score alto e o banco negou? Responde 4 perguntas e descobre o que pode estar travando teu crédito.">
+<meta property="og:description" content="Score alto e o banco negou? Responde o diagnóstico rápido e descobre o que pode estar travando teu crédito.">
 <meta property="og:image" content="https://vrcredacessoria.com.br/og-image.jpg">
 <meta property="og:url" content="https://vrcredacessoria.com.br/diagnostico/">
 <link rel="icon" type="image/png" href="favicon.png">
@@ -174,6 +174,14 @@ h2{font-size:clamp(22px,6vw,27px);line-height:1.24;font-weight:800;letter-spacin
 .mentoria .cab{font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:#4d6a8a}
 .mentoria h3{margin-top:8px;font-size:17px;font-weight:800;line-height:1.35}
 .mentoria p{margin-top:8px;font-size:13.5px;line-height:1.62;color:#3d5069;font-weight:500}
+.mentoria .caminhos{display:grid;gap:8px;margin-top:14px}
+.mentoria .caminho{background:rgba(255,255,255,.62);border:1px solid rgba(77,106,138,.18);border-radius:16px;padding:11px 13px;text-align:left}
+.mentoria .caminho b{display:block;font-size:13px;font-weight:800;color:var(--ink)}
+.mentoria .caminho span{display:block;margin-top:2px;font-size:12.5px;line-height:1.55;color:#3d5069;font-weight:500}
+.mentoria .preco{display:flex;align-items:baseline;gap:8px;margin-top:14px;text-align:left}
+.mentoria .preco strong{flex:none;white-space:nowrap;font-size:26px;font-weight:900;letter-spacing:-.02em;color:var(--ink)}
+.mentoria .preco span{font-size:12.5px;line-height:1.45;color:#3d5069;font-weight:600}
+.mentoria .honesto{margin-top:12px;padding-top:12px;border-top:1px solid rgba(77,106,138,.22);font-size:12.5px}
 label{display:block;margin-top:24px;font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
 input{width:100%;margin-top:9px;background:rgba(8,15,29,.55);border:1.5px solid var(--line);border-radius:17px;
   padding:15px 16px;color:var(--text);font-family:inherit;font-size:16px;font-weight:600}
@@ -190,7 +198,7 @@ footer{padding:15px 0 4px;text-align:center;font-size:11.5px;line-height:1.65;co
   </header>
 
   <p class="gancho">Score alto e o banco negou? <span class="grad">Não é o score que manda.</span></p>
-  <p class="gancho-sub">4 perguntas · menos de 1 minuto · sem CPF nem CNPJ</p>
+  <p class="gancho-sub">Diagnóstico rápido · menos de 1 minuto · sem CPF nem CNPJ</p>
   <div class="segmentado segmentado-topo"><span class="on" aria-current="true">Diagnóstico grátis</span><a href="https://vrcredacessoria.com.br/" target="_blank" rel="noopener">Relatório completo →</a></div>
 
   <div class="dots" id="dots" aria-hidden="true"></div>
@@ -205,17 +213,20 @@ footer{padding:15px 0 4px;text-align:center;font-size:11.5px;line-height:1.65;co
 
 <script>
 const WA = "5585981177870";
+const SITE = "https://vrcredacessoria.com.br/";
 
 const ICONES = {
   negado:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.5 5.5l13 13"/></svg>',
   rating:'<svg viewBox="0 0 24 24"><path d="M4 14a8 8 0 1 1 16 0"/><path d="M12 14l4.5-4.5"/><circle cx="12" cy="14" r="1.6"/></svg>',
-  limite:'<svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/></svg>',
+  ratingValor:'<svg viewBox="0 0 24 24"><path d="M5 20V9"/><path d="M12 20V4"/><path d="M19 20v-7"/><path d="M3 20h18"/></svg>',
   socio:'<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17.5" cy="9" r="2.6"/><path d="M17 14.7c2.4.3 4 2.1 4 4.8"/></svg>',
-  faturamento:'<svg viewBox="0 0 24 24"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-8"/><path d="M21 20H3"/></svg>',
-  tempo:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>',
   objetivo:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4"/></svg>'
 };
 
+// Fluxo do Ronaldy:
+// sabe o rating? SIM -> informa a nota: A/AA/AAA = linhas de crédito direto;
+// B ou abaixo = consultoria/mentoria atualização de rating.
+// NÃO sabe -> diagnóstico gratuito + link pra consulta do rating.
 const PERGUNTAS = [
   { id:"negado", rotulo:"Crédito negado",
     titulo:"Já teve crédito ou limite <span class='grad'>negado</span> pelo banco?",
@@ -227,9 +238,17 @@ const PERGUNTAS = [
   { id:"rating", rotulo:"Rating bancário",
     titulo:"Tu sabe qual é o <span class='grad'>rating bancário</span> da tua empresa?",
     opcoes:[
-      {t:"Sei meu rating", s:"Já consultei a nota que o banco usa", pontos:0},
-      {t:"Só conheço meu score", s:"Score e rating não são a mesma coisa", pontos:1},
-      {t:"Nunca ouvi falar de rating", pontos:2} ] },
+      {t:"Sim, sei meu rating", s:"Já consultei a nota que o banco usa", pontos:0, sabe:true},
+      {t:"Não sei meu rating", s:"Só conheço o score, ou nunca consultei", pontos:2, sabe:false} ] },
+  { id:"ratingValor", rotulo:"Teu rating", bento:true, condicional:true,
+    titulo:"Qual é o <span class='grad'>rating</span> da tua empresa?",
+    opcoes:[
+      {t:"AAA", s:"Faixa máxima", pontos:0, faixa:"alto"},
+      {t:"AA", pontos:0, faixa:"alto"},
+      {t:"A", pontos:0, faixa:"alto"},
+      {t:"B", pontos:2, faixa:"baixo"},
+      {t:"C ou abaixo", pontos:3, faixa:"baixo"},
+      {t:"Não lembro exato", s:"Sei que já vi, mas não lembro a letra", pontos:1, faixa:"incerto"} ] },
   { id:"socio", rotulo:"Sócios",
     titulo:"Algum sócio está com o <span class='grad'>nome sujo</span> ou restrição no CPF?",
     opcoes:[
@@ -247,15 +266,29 @@ const PERGUNTAS = [
 ];
 
 const respostas = {};
-let etapa = -1;
+let etapa = -1; // índice dentro da fila ativa
 
 const card = document.getElementById("card");
 const dots = document.getElementById("dots");
 const passoTxt = document.getElementById("passoTxt");
-const LETRAS = ["A","B","C","D","E"];
+const LETRAS = ["A","B","C","D","E","F"];
+
+// Fila ativa: card de informar rating só entra se a pessoa disse que sabe.
+function fila(){
+  const sabe = respostas.rating && respostas.rating.sabe;
+  return PERGUNTAS.filter(p => !p.condicional || sabe);
+}
+
+function caminho(){
+  if(!respostas.rating || !respostas.rating.sabe) return "naoSabe";
+  const faixa = respostas.ratingValor ? respostas.ratingValor.faixa : "incerto";
+  if(faixa === "alto") return "alto";
+  if(faixa === "baixo") return "baixo";
+  return "naoSabe"; // não lembra exato: precisa confirmar a nota
+}
 
 function atualizarProgresso(){
-  const total = PERGUNTAS.length;
+  const total = fila().length;
   let html = "";
   for(let i = 0; i < total; i++){
     const cls = etapa > i ? "feito" : (etapa === i ? "ativo" : "");
@@ -278,7 +311,7 @@ function mostrar(html, direcao){
 
 function telaPergunta(i, direcao){
   etapa = i;
-  const p = PERGUNTAS[i];
+  const p = fila()[i];
   const atual = respostas[p.id];
   const impar = p.bento && p.opcoes.length % 2 === 1;
   mostrar(`
@@ -302,11 +335,13 @@ function telaPergunta(i, direcao){
   card.querySelectorAll(".opcao").forEach(btn => {
     btn.addEventListener("click", () => {
       const o = p.opcoes[Number(btn.dataset.idx)];
-      respostas[p.id] = { texto: o.t, pontos: o.pontos };
+      respostas[p.id] = { texto: o.t, pontos: o.pontos, sabe: o.sabe, faixa: o.faixa };
+      // trocou pra "não sei": limpa nota informada antes
+      if(p.id === "rating" && !o.sabe) delete respostas.ratingValor;
       card.querySelectorAll(".opcao").forEach(b => b.classList.remove("selecionada"));
       btn.classList.add("selecionada");
       setTimeout(() => {
-        if(i + 1 < PERGUNTAS.length) telaPergunta(i + 1, "dir");
+        if(i + 1 < fila().length) telaPergunta(i + 1, "dir");
         else telaResultado("dir");
       }, 280);
     });
@@ -315,58 +350,35 @@ function telaPergunta(i, direcao){
   if(voltar) voltar.addEventListener("click", () => telaPergunta(i - 1, "esq"));
 }
 
-function diagnostico(){
-  const pontos = PERGUNTAS.reduce((s, p) => s + (respostas[p.id] ? respostas[p.id].pontos : 0), 0);
-  let nivel, classe, titulo, resumo;
-  if(pontos <= 1){
-    nivel = "Base boa"; classe = "bom";
-    titulo = "Tua base parece <span class='grad'>boa</span> — falta confirmar a nota.";
-    resumo = "Pelas tuas respostas, não aparece trava óbvia. O que decide limite e taxa agora é o rating que o banco já tem de ti — e ele pode estar diferente do que tu imagina.";
-  } else if(pontos <= 3){
-    nivel = "Pontos de atenção"; classe = "atencao";
-    titulo = "Tem <span class='grad'>ponto de atenção</span> travando teu crédito.";
-    resumo = "Pelas tuas respostas, já aparece pelo menos um motivo clássico de negativa ou limite baixo. A boa notícia: ponto identificado é ponto que dá pra trabalhar antes de pedir de novo.";
-  } else {
-    nivel = "Provável trava"; classe = "trava";
-    titulo = "Provável <span class='grad'>trava</span> no teu crédito hoje.";
-    resumo = "Pelas tuas respostas, vários sinais clássicos de negativa aparecem juntos. Pedir crédito agora, sem saber tua nota, tende a render outro não — e cada negativa também pesa.";
-  }
+const SVG_CHECK = '<svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>';
+const SVG_LOCK = '<svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>';
+const SVG_ZAP = '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.480-8.413"/></svg>';
 
+function insightsComuns(){
   const insights = [];
-  if(respostas.rating && respostas.rating.pontos > 0)
-    insights.push({h:"Tu ainda não conhece teu rating", p:"Score é só um dos pontos. O rating bancário é a nota que o banco usa pra decidir limite, taxa e aprovação — sem ver essa nota, tu pede no escuro."});
   if(respostas.socio && respostas.socio.pontos === 2)
     insights.push({h:"Sócio com restrição trava a empresa", p:"Mesmo com CNPJ limpo, CPF de sócio sujo derruba análise PJ em praticamente todo banco. É um dos motivos de negativa mais comuns — e dos mais corrigíveis."});
   if(respostas.socio && respostas.socio.pontos === 1)
     insights.push({h:"Sócio sem conferir é risco escondido", p:"Restrição antiga de sócio, que ninguém lembra, aparece na análise do banco. Vale conferir todos os CPFs antes de qualquer pedido."});
   if(respostas.negado && respostas.negado.pontos === 2)
     insights.push({h:"Negativa recente pede diagnóstico, não insistência", p:"Pedir de novo em outro banco sem saber o motivo costuma repetir o não. Primeiro descobre a nota e o que pesou, depois pede do jeito certo."});
-  if(respostas.limite && respostas.limite.pontos === 2)
-    insights.push({h:"Limite apertado é sintoma, não azar", p:"Limite que não acompanha o faturamento geralmente reflete rating baixo ou comprometimento alto no SCR do Banco Central. Dá pra ver os dois no relatório."});
-  if(respostas.tempo && respostas.tempo.pontos === 1)
-    insights.push({h:"Empresa nova precisa construir histórico", p:"CNPJ com menos de 6 meses tem pouca leitura pro banco. Movimentação e relacionamento contam — e saber tua nota atual mostra por onde começar."});
-  if(respostas.faturamento && respostas.faturamento.pontos === 1)
-    insights.push({h:"Faturamento precisa comprovar a parcela", p:"O banco cruza o que entra com o que tu pede. Regularidade da movimentação pesa tanto quanto o valor — isso aparece na tua leitura de rating."});
-  if(insights.length === 0)
-    insights.push({h:"O próximo passo é ver a nota real", p:"Sem trava óbvia nas respostas, o que falta é a leitura que o banco faz de ti: rating, SCR, protestos e comprometimento, num relatório só."});
-
-  return { pontos, nivel, classe, titulo, resumo, insights: insights.slice(0, 3) };
+  return insights;
 }
-
-const SVG_CHECK = '<svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>';
-const SVG_LOCK = '<svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>';
 
 function listaPremium(){
   const sabe = [];
+  if(respostas.ratingValor && respostas.ratingValor.faixa !== "incerto")
+    sabe.push({h:"Teu rating informado: " + respostas.ratingValor.texto, p:"É a partir dessa nota que o consultor monta teu caminho."});
   if(respostas.objetivo) sabe.push({h:"Teu objetivo: " + respostas.objetivo.texto.toLowerCase(), p:"É por onde o consultor começa a conversa."});
   if(respostas.negado) sabe.push({h:"Histórico de negativa mapeado", p:respostas.negado.texto + " — já sabemos de onde partir."});
   if(respostas.socio) sabe.push({h:"Situação dos sócios", p:respostas.socio.texto + "."});
   const travado = [
-    {h:"Teu rating bancário exato", p:"A nota (AAA a C-) que o banco usa pra decidir limite e taxa."},
     {h:"SCR do Banco Central", p:"Dívidas, limites e comprometimento que todo banco enxerga."},
     {h:"Protestos e negativações", p:"Inclusive os antigos, que ninguém lembra — mas o banco vê."},
     {h:"Plano de melhoria da nota", p:"O que atacar primeiro pra subir de faixa de rating."}
   ];
+  if(caminho() === "naoSabe")
+    travado.unshift({h:"Teu rating bancário exato", p:"A nota (AAA a C-) que o banco usa pra decidir limite e taxa."});
   const item = (i, tipo) => `
     <div class="item">
       <div class="txt"><h4>${i.h}</h4><p>${i.p}</p></div>
@@ -381,43 +393,100 @@ function listaPremium(){
     </div>`;
 }
 
+function resumoRespostas(){
+  return fila().map(p => "• " + p.rotulo + ": " + (respostas[p.id] ? respostas[p.id].texto : "—"));
+}
+
 function linkConsultor(nome){
+  const c = caminho();
+  const nota = respostas.ratingValor ? respostas.ratingValor.texto : "";
+  let abertura;
+  if(c === "alto")
+    abertura = "Oi! Fiz o diagnóstico rápido da VR CRED. Meu rating é " + nota + " e quero ver as linhas de crédito que combinam com meu perfil (PRONAMP ou empresa privada). Pode me mostrar as opções?";
+  else if(c === "baixo")
+    abertura = "Oi! Fiz o diagnóstico rápido da VR CRED. Meu rating é " + nota + " e quero entender a consultoria de ATUALIZAÇÃO de rating (mentoria) pra subir minha nota antes de pedir crédito. Pode me mostrar meu caminho?";
+  else
+    abertura = "Oi! Fiz o diagnóstico rápido da VR CRED e ainda não sei meu rating. Quero descobrir minha nota e o próximo passo. Pode me ajudar?";
   const linhas = [
-    "Oi! Fiz o diagnóstico rápido da VR CRED e quero entender como funciona a mentoria pra atualizar meu rating.",
+    abertura,
     nome ? ("Meu nome é " + nome + ".") : "",
     "",
     "Minhas respostas:",
-    ...PERGUNTAS.map(p => "• " + p.rotulo + ": " + (respostas[p.id] ? respostas[p.id].texto : "—")),
+    ...resumoRespostas(),
     "",
     "Pode me mostrar o próximo passo?"
   ].filter(l => l !== "");
   return "https://wa.me/" + WA + "?text=" + encodeURIComponent(linhas.join("\n"));
 }
 
-function telaResultado(direcao){
-  etapa = PERGUNTAS.length;
-  const d = diagnostico();
-  mostrar(`
-    <span class="nivel ${d.classe}">● ${d.nivel}</span>
-    <h2>${d.titulo}</h2>
-    <p class="sub">${d.resumo}</p>
-    <div class="insights">
-      ${d.insights.map(i => `<div class="insight"><h3>${i.h}</h3><p>${i.p}</p></div>`).join("")}
-    </div>
-    ${listaPremium()}
+function blocoCaminho(){
+  const c = caminho();
+  const nota = respostas.ratingValor ? respostas.ratingValor.texto : "";
+  if(c === "alto") return {
+    nivel:"Perfil forte · rating " + nota, classe:"bom",
+    titulo:"Rating <span class='grad'>" + nota + "</span>: teu caminho é crédito, não mentoria.",
+    resumo:"Com nota nessa faixa, tua empresa já está no perfil que o banco respeita. Não faz sentido pagar mentoria pra subir o que já está alto — o próximo passo é ver as linhas de crédito certas pro teu objetivo.",
+    card:`
     <div class="mentoria">
-      <p class="cab">Mentoria VR CRED</p>
+      <p class="cab">Linhas de crédito · VR CRED</p>
+      <h3>Direto pra oferta, sem rodeio.</h3>
+      <p>Quem conduz a conversa é <b>ex-gerente de banco, +5 anos de experiência</b>: ele olha teu objetivo e te mostra as linhas que combinam com teu perfil — <b>PRONAMP ou empresa de crédito privada</b> — antes de tu pedir no lugar errado.</p>
+      <div class="caminhos">
+        <div class="caminho"><b>PRONAMP</b><span>Linha com condição diferenciada pra quem está no perfil. Nossa remuneração, combinada antes: 4% do valor liberado.</span></div>
+        <div class="caminho"><b>Crédito privado</b><span>Alternativa quando o PRONAMP não encaixa. Remuneração combinada antes: 3% do valor liberado.</span></div>
+      </div>
+      <p class="honesto"><b>Sem mentira:</b> quem aprova é a instituição, na análise dela. A gente te coloca na linha certa, do jeito certo — não prometemos aprovação nem valor.</p>
+    </div>`
+  };
+  if(c === "baixo") return {
+    nivel:"Atualização de rating · rating " + nota, classe:"atencao",
+    titulo:"Rating <span class='grad'>" + nota + "</span>: primeiro sobe a nota, depois pede.",
+    resumo:"Nessa faixa, pedir crédito agora tende a render negativa ou juro alto — o banco já decidiu pela nota. O caminho é atualizar o rating antes, com as ações certas, na ordem certa.",
+    card:`
+    <div class="mentoria">
+      <p class="cab">Atualização de rating · Mentoria VR CRED</p>
       <h3>O diagnóstico mostra onde tu tá. A mentoria te leva pra cima.</h3>
-      <p>Quem conduz é ex-gerente de banco: conhece as escadas que atualizam teu rating — e te mostra o que fazer, na ordem certa.</p>
-    </div>
+      <p>Quem conduz é <b>ex-gerente de banco, +5 anos de experiência</b>: conhece as escadas que atualizam teu rating — e te mostra o que fazer, na ordem certa, até tua empresa entrar no perfil do crédito e buscar a faixa 8–9.</p>
+      <div class="preco"><strong>R$ 497</strong><span>consultoria/mentoria de atualização de rating.<br>Perto do crédito que uma nota melhor destrava, é o passo barato.</span></div>
+      <p class="honesto"><b>Sem mentira:</b> a mentoria é dica e direção — quem executa as ações é tu, e o resultado depende disso. Não prometemos aprovação. Se o crédito liberar depois, nossa remuneração é combinada antes: 4% do valor liberado no PRONAMP (5% no crédito privado).</p>
+    </div>`
+  };
+  return {
+    nivel:"Diagnóstico gratuito", classe:"atencao",
+    titulo:"Sem saber tua nota, tu pede crédito <span class='grad'>no escuro</span>.",
+    resumo:"Score não é rating: a nota que o banco usa pra decidir limite, taxa e aprovação é outra — e ela já existe, tu só não viu ainda. O diagnóstico gratuito te mostrou os sinais; agora falta a nota real pra saber teu caminho: mentoria pra subir, ou direto pra oferta.",
+    card:`
+    <div class="mentoria">
+      <p class="cab">Próximo passo · Consulta do rating</p>
+      <h3>Descobre tua nota antes do banco decidir por ti.</h3>
+      <p>Na consulta tu recebe o <b>relatório completo em minutos</b>: rating bancário, score, SCR do Banco Central, protestos e plano de melhoria. Com a nota na mão, o caminho fica claro — e quem lê contigo é <b>ex-gerente de banco, +5 anos de experiência</b>.</p>
+      <div class="preco"><strong>R$ 79,90</strong><span>consulta completa, pagamento único via Pix.<br>Sem cadastro. Se não gerar, devolvemos o Pix.</span></div>
+      <p class="honesto"><b>Sem mentira:</b> a consulta mostra tua nota real, não promete aprovação. O que fazer com ela — subir com a mentoria ou ir direto pra oferta — a gente decide contigo, com a nota na mesa.</p>
+    </div>`
+  };
+}
+
+function telaResultado(direcao){
+  etapa = fila().length;
+  const c = caminho();
+  const b = blocoCaminho();
+  const insights = insightsComuns().slice(0, 2);
+  mostrar(`
+    <span class="nivel ${b.classe}">● ${b.nivel}</span>
+    <h2>${b.titulo}</h2>
+    <p class="sub">${b.resumo}</p>
+    ${insights.length ? `<div class="insights">${insights.map(i => `<div class="insight"><h3>${i.h}</h3><p>${i.p}</p></div>`).join("")}</div>` : ""}
+    ${listaPremium()}
+    ${b.card}
+    ${c === "naoSabe" ? `<a class="btn btn-grad" href="${SITE}" target="_blank" rel="noopener">Consultar meu rating — R$ 79,90</a>` : ""}
     <label for="nome">Teu nome (opcional)</label>
     <input id="nome" type="text" autocomplete="name" placeholder="Ex.: Carlos">
     <a class="btn btn-zap" id="zap" href="${linkConsultor("")}" target="_blank" rel="noopener">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413"/></svg>
+      ${SVG_ZAP}
       <span>Falar com o consultor</span>
     </a>
     <p class="nota">Tuas respostas vão junto na mensagem, pra conversa já começar no ponto. Sem cadastro e sem spam.</p>
-    <a class="btn btn-sec" href="https://vrcredacessoria.com.br/" target="_blank" rel="noopener">Já quero consultar meu rating — <b>R$ 79,90</b></a>
+    ${c !== "naoSabe" ? `<a class="btn btn-sec" href="${SITE}" target="_blank" rel="noopener">Quero o relatório completo — <b>R$ 79,90</b></a>` : ""}
     <button class="voltar" id="refazer">← Refazer o diagnóstico</button>
   `, direcao);
 

@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Diagnóstico rápido — O que pode estar travando teu crédito? | VR CRED</title>
-<meta name="description" content="Quiz gratuito da VR CRED: 7 perguntas pra descobrir o que pode estar travando o crédito da tua empresa. Sem CPF, sem CNPJ, sem cadastro.">
+<meta name="description" content="Quiz gratuito da VR CRED: 4 perguntas pra descobrir o que pode estar travando o crédito da tua empresa. Sem CPF, sem CNPJ, sem cadastro.">
 <link rel="canonical" href="https://vrcredacessoria.com.br/diagnostico/">
-<meta name="description" content="Diagnóstico gratuito: descubra em menos de 1 minuto o que pode estar travando o crédito da tua empresa. Sem CPF, sem cadastro.">
+<meta name="description" content="Diagnóstico gratuito: 4 perguntas pra descobrir o que pode estar travando o crédito da tua empresa. Sem CPF, sem cadastro.">
 <meta property="og:title" content="Diagnóstico gratuito de crédito — VR CRED">
-<meta property="og:description" content="Score alto e o banco negou? Responde 7 perguntas e descobre o que pode estar travando teu crédito.">
+<meta property="og:description" content="Score alto e o banco negou? Responde 4 perguntas e descobre o que pode estar travando teu crédito.">
 <meta property="og:image" content="https://vrcredacessoria.com.br/og-image.jpg">
 <meta property="og:url" content="https://vrcredacessoria.com.br/diagnostico/">
 <link rel="icon" type="image/png" href="favicon.png">
@@ -17,148 +17,165 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#04070f; --card:#0a1122; --card2:#0d1730; --line:rgba(120,170,255,.16);
-  --text:#f2f6ff; --muted:#9db2d6; --green:#25d366;
-  --grad:linear-gradient(100deg,#1e3bff 0%,#1d98fc 32%,#11bde8 58%,#15bed6 76%,#10c99b 100%);
+  --bg:#0e1628; --card:#16223c; --line:rgba(226,235,248,.10);
+  --text:#eef2f8; --muted:#a9b7cb; --ink:#1a2942; --ink-mut:#5b6b82;
+  --azul:#8fb8e8; --teal:#7fc9b8;
+  --grad:linear-gradient(100deg,#6f9fd8 0%,#74b3c6 55%,#71bfa4 100%);
+  --pastel-azul:#c7dbf1; --pastel-teal:#c2e2d6; --pastel-cinza:#d9dfe9; --offwhite:#eef1f6;
 }
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{background:var(--bg);color:var(--text);font-family:'Montserrat',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;min-height:100dvh}
-/* brilho azul difuso no topo (ref finance app) + luzes VR */
+body{background:linear-gradient(180deg,#101b31 0%,var(--bg) 340px,#0c1424 100%);color:var(--text);font-family:'Montserrat',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;min-height:100dvh}
+/* brilho azul difuso e macio no topo (ref finance app), sem neon */
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
   background:
-    radial-gradient(620px 460px at 50% -190px,rgba(120,190,255,.55),rgba(29,152,252,.28) 42%,transparent 72%),
-    radial-gradient(520px 380px at 92% 6%,rgba(30,59,255,.30),transparent 65%),
-    radial-gradient(520px 360px at -12% 46%,rgba(16,201,155,.13),transparent 65%),
-    radial-gradient(600px 420px at 112% 92%,rgba(30,59,255,.18),transparent 65%)}
+    radial-gradient(560px 420px at 50% -180px,rgba(139,178,224,.34),rgba(111,159,216,.14) 48%,transparent 74%),
+    radial-gradient(480px 340px at 96% 12%,rgba(127,201,184,.10),transparent 68%),
+    radial-gradient(520px 380px at -14% 58%,rgba(111,159,216,.08),transparent 68%)}
 .wrap{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:0 20px 40px;min-height:100dvh;display:flex;flex-direction:column}
-header{display:flex;align-items:center;justify-content:space-between;padding:20px 0 4px}
-header img.logo{height:30px;width:auto;display:block;filter:drop-shadow(0 4px 14px rgba(29,152,252,.45))}
-.selo{font-size:10px;font-weight:800;letter-spacing:.14em;color:#04121f;background:var(--grad);padding:6px 10px;border-radius:999px;white-space:nowrap;box-shadow:0 8px 20px rgba(29,152,252,.35)}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 0 2px}
+.gancho{margin-top:12px;text-align:center;font-size:19px;line-height:1.28;font-weight:800;letter-spacing:-.01em}
+.gancho .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gancho-sub{margin-top:5px;text-align:center;font-size:12px;font-weight:600;color:var(--muted)}
+header img.logo{height:29px;width:auto;display:block;opacity:.96}
+.selo{font-size:10px;font-weight:700;letter-spacing:.13em;color:var(--ink);background:var(--pastel-azul);padding:7px 12px;border-radius:999px;white-space:nowrap}
 
 /* pontinhos de progresso estilo onboarding */
-.dots{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:20px;min-height:8px}
-.dots i{width:8px;height:8px;border-radius:999px;background:rgba(157,178,214,.28);transition:all .4s cubic-bezier(.22,1,.36,1)}
-.dots i.feito{background:#39c6f3}
-.dots i.ativo{width:30px;background:var(--grad);box-shadow:0 4px 14px rgba(29,152,252,.55)}
-.passo-txt{margin-top:10px;text-align:center;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.passo-txt b{color:#39c6f3}
+.dots{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:14px;min-height:8px}
+.dots i{width:8px;height:8px;border-radius:999px;background:rgba(200,214,235,.22);transition:all .4s cubic-bezier(.22,1,.36,1)}
+.dots i.feito{background:#7fa8d4}
+.dots i.ativo{width:30px;background:var(--grad)}
+.passo-txt{margin-top:11px;text-align:center;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.passo-txt b{color:var(--azul)}
 
-.palco{flex:1;display:flex;align-items:flex-start;padding:20px 0 10px}
-.card{width:100%;position:relative;background:linear-gradient(168deg,rgba(20,36,74,.92),rgba(8,16,32,.96));border:1px solid rgba(57,198,243,.30);border-radius:32px;padding:30px 24px 26px;box-shadow:0 30px 70px rgba(0,0,0,.55),inset 0 1px 0 rgba(160,210,255,.18);overflow:hidden}
+.palco{flex:1;display:flex;align-items:flex-start;padding:14px 0 10px}
+.card{width:100%;position:relative;background:linear-gradient(170deg,#18263f 0%,#131f36 60%,#111c30 100%);border:1px solid var(--line);border-radius:34px;padding:26px 22px 24px;box-shadow:0 24px 55px rgba(4,9,20,.45);overflow:hidden}
 .card::before{content:"";position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(420px 240px at 50% -90px,rgba(140,205,255,.30),transparent 70%)}
+  background:radial-gradient(400px 220px at 50% -90px,rgba(165,196,232,.16),transparent 72%)}
 .card>*{position:relative}
 .card.entra-dir{animation:entraDir .45s cubic-bezier(.22,1,.36,1) both}
 .card.entra-esq{animation:entraEsq .45s cubic-bezier(.22,1,.36,1) both}
-@keyframes entraDir{from{opacity:0;transform:translateX(48px) scale(.982)}to{opacity:1;transform:none}}
-@keyframes entraEsq{from{opacity:0;transform:translateX(-48px) scale(.982)}to{opacity:1;transform:none}}
+@keyframes entraDir{from{opacity:0;transform:translateX(44px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes entraEsq{from{opacity:0;transform:translateX(-44px) scale(.985)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.card.entra-dir,.card.entra-esq{animation:none}.flutua{animation:none!important}.dots i{transition:none}}
 
-.kicker{font-size:11.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#39c6f3;margin-bottom:12px}
-h1{font-size:clamp(31px,8.4vw,42px);line-height:1.12;font-weight:900;letter-spacing:-.015em}
+.kicker{font-size:11.5px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--azul);margin-bottom:13px}
+h1{font-size:clamp(30px,8.2vw,40px);line-height:1.16;font-weight:800;letter-spacing:-.015em}
 h1 .grad,h2 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-h2{font-size:clamp(23px,6.2vw,28px);line-height:1.2;font-weight:900;letter-spacing:-.01em}
-.sub{margin-top:14px;font-size:15.5px;line-height:1.55;color:var(--muted);font-weight:500}
+h2{font-size:clamp(22px,6vw,27px);line-height:1.24;font-weight:800;letter-spacing:-.01em}
+.sub{margin-top:15px;font-size:15.5px;line-height:1.62;color:var(--muted);font-weight:500}
 .sub strong{color:var(--text)}
 
-/* elementos 3D suaves flutuantes (ref app fitness, traduzido pra VR) */
-.cena{position:relative;height:118px;margin:6px 0 2px}
+/* elementos 3D foscos e suaves (ref app fitness, tons pastel VR) */
+.cena{position:relative;height:120px;margin:4px 0 4px}
 .anel{position:absolute;border-radius:50%;border:16px solid transparent;
-  background:linear-gradient(145deg,#1d98fc,#10c99b) border-box;
+  background:linear-gradient(145deg,#a9c6e6,#9fd2c0) border-box;
   -webkit-mask:linear-gradient(#fff 0 0) padding-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
-  filter:drop-shadow(0 16px 22px rgba(0,0,0,.5))}
+  filter:drop-shadow(0 14px 18px rgba(4,9,20,.35))}
 .anel.a1{width:80px;height:80px;right:6px;top:14px;transform:rotateX(58deg) rotateZ(-18deg)}
-.anel.a2{width:46px;height:46px;right:74px;top:58px;border-width:11px;opacity:.85;transform:rotateX(62deg) rotateZ(24deg)}
-.esfera{position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 28%,#bfe9ff,#1d98fc 45%,#0a2a7a 100%);box-shadow:0 18px 28px rgba(0,0,0,.55),inset -6px -8px 16px rgba(0,0,40,.45)}
+.anel.a2{width:46px;height:46px;right:76px;top:60px;border-width:11px;opacity:.9;transform:rotateX(62deg) rotateZ(24deg)}
+.esfera{position:absolute;border-radius:50%;background:radial-gradient(circle at 34% 30%,#d7e5f4,#9dbfdd 52%,#6f92bb 100%);box-shadow:0 15px 24px rgba(4,9,20,.38)}
 .esfera.e1{width:50px;height:50px;right:44px;top:0}
-.esfera.e2{width:26px;height:26px;right:2px;top:84px;background:radial-gradient(circle at 32% 28%,#d2fff0,#10c99b 48%,#065f46 100%)}
-.chip-flutua{position:absolute;z-index:2;display:flex;align-items:center;gap:8px;background:rgba(10,20,44,.88);border:1px solid rgba(120,190,255,.35);border-radius:16px;padding:9px 13px;font-size:12.5px;font-weight:800;box-shadow:0 16px 32px rgba(0,0,0,.45);backdrop-filter:blur(6px)}
-.chip-flutua small{display:block;font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
-.chip-flutua .dot{width:9px;height:9px;border-radius:50%;background:var(--grad);flex:none;box-shadow:0 0 12px rgba(57,198,243,.9)}
+.esfera.e2{width:26px;height:26px;right:2px;top:86px;background:radial-gradient(circle at 34% 30%,#ddf0e7,#a8d4c2 52%,#74a98f 100%)}
+.chip-flutua{position:absolute;z-index:2;display:flex;align-items:center;gap:9px;background:rgba(238,242,248,.95);color:var(--ink);border-radius:17px;padding:10px 14px;font-size:12.5px;font-weight:700;box-shadow:0 14px 28px rgba(4,9,20,.32)}
+.chip-flutua small{display:block;font-size:10px;font-weight:600;color:var(--ink-mut);letter-spacing:.07em;text-transform:uppercase}
+.chip-flutua .dot{width:9px;height:9px;border-radius:50%;background:var(--grad);flex:none}
 .chip-flutua.c1{left:0;top:8px}
-.chip-flutua.c2{left:26px;top:64px}
-.flutua{animation:flutua 5.5s ease-in-out infinite}
-.flutua.d2{animation-delay:-1.8s}.flutua.d3{animation-delay:-3.4s}
-@keyframes flutua{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.chip-flutua.c2{left:26px;top:66px}
+.flutua{animation:flutua 6s ease-in-out infinite}
+.flutua.d2{animation-delay:-2s}.flutua.d3{animation-delay:-3.8s}
+@keyframes flutua{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 .anel.a1.flutua{animation-name:flutuaA1}
-@keyframes flutuaA1{0%,100%{transform:rotateX(58deg) rotateZ(-18deg) translateY(0)}50%{transform:rotateX(58deg) rotateZ(-18deg) translateY(-8px)}}
+@keyframes flutuaA1{0%,100%{transform:rotateX(58deg) rotateZ(-18deg) translateY(0)}50%{transform:rotateX(58deg) rotateZ(-18deg) translateY(-7px)}}
 
-/* bento de dores (ref fitness: card grande + dois menores) */
-.bento{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:11px}
-.bento .tile{border-radius:24px;padding:17px 17px 15px;background:linear-gradient(160deg,rgba(29,152,252,.16),rgba(10,17,34,.9));border:1px solid rgba(120,170,255,.22);box-shadow:inset 0 1px 0 rgba(160,210,255,.14)}
-.bento .tile.largo{grid-column:1/-1;background:linear-gradient(120deg,rgba(30,59,255,.34),rgba(16,201,155,.16));border-color:rgba(57,198,243,.38)}
-.bento .x{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:9px;background:rgba(255,92,92,.14);border:1px solid rgba(255,92,92,.4);color:#ff9a9a;font-weight:900;font-size:13px;margin-bottom:10px}
-.bento p{font-size:14px;font-weight:700;line-height:1.45}
+/* bento de dores em pastel dessaturado (ref fitness) */
+.bento{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.bento .tile{border-radius:25px;padding:18px;color:var(--ink);background:var(--pastel-teal)}
+.bento .tile:nth-child(3){background:var(--pastel-cinza)}
+.bento .tile.largo{grid-column:1/-1;background:var(--pastel-azul)}
+.bento .x{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:9px;background:rgba(255,255,255,.65);color:#b0564f;font-weight:800;font-size:13px;margin-bottom:11px}
+.bento p{font-size:14px;font-weight:700;line-height:1.48}
 .bento .tile.largo p{font-size:15.5px}
-.meta{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
-.meta span{font-size:12px;font-weight:700;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:7px 12px;background:rgba(13,23,48,.6)}
+.meta{margin-top:17px;display:flex;flex-wrap:wrap;gap:8px}
+.meta span{font-size:12px;font-weight:600;color:#c3d0e2;border:1px solid var(--line);border-radius:999px;padding:7px 12px;background:rgba(238,242,248,.05)}
 
 /* pergunta estilo app */
-.q-topo{display:flex;align-items:flex-start;gap:14px}
-.q-icone{flex:none;width:52px;height:52px;border-radius:17px;background:var(--grad);display:flex;align-items:center;justify-content:center;box-shadow:0 14px 28px rgba(29,152,252,.42),inset 0 1px 0 rgba(255,255,255,.4)}
-.q-icone svg{width:26px;height:26px;stroke:#04121f;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.q-topo .kicker{margin:4px 0 5px}
-.opcoes{margin-top:24px;display:grid;gap:11px}
+.q-topo{display:flex;align-items:flex-start;gap:15px}
+.q-icone{flex:none;width:52px;height:52px;border-radius:17px;background:var(--pastel-azul);display:flex;align-items:center;justify-content:center}
+.q-icone svg{width:26px;height:26px;stroke:var(--ink);fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.q-topo .kicker{margin:4px 0 6px}
+.opcoes{margin-top:20px;display:grid;gap:10px}
 .opcoes.bento2{grid-template-columns:1fr 1fr}
 .opcao{display:flex;align-items:center;gap:13px;width:100%;text-align:left;cursor:pointer;
-  background:linear-gradient(160deg,rgba(24,42,84,.85),rgba(10,17,34,.95));border:1.5px solid var(--line);border-radius:22px;
-  padding:18px;color:var(--text);font-family:inherit;font-size:16px;font-weight:700;line-height:1.35;
-  box-shadow:inset 0 1px 0 rgba(160,210,255,.12);
+  background:rgba(238,242,248,.055);border:1.5px solid var(--line);border-radius:23px;
+  padding:16px;color:var(--text);font-family:inherit;font-size:16px;font-weight:700;line-height:1.38;
   transition:border-color .18s,background .18s,transform .12s}
-.opcoes.bento2 .opcao{flex-direction:column;align-items:flex-start;gap:11px;min-height:104px;justify-content:flex-end;font-size:15px}
-.opcoes.bento2 .opcao.larga{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:flex-start;min-height:0}
+.opcoes.bento2 .opcao{flex-direction:column;align-items:flex-start;gap:12px;min-height:106px;justify-content:flex-end;font-size:15px;color:var(--ink);border-color:transparent}
+.opcoes.bento2 .opcao:nth-child(4n+1){background:var(--pastel-azul)}
+.opcoes.bento2 .opcao:nth-child(4n+2){background:var(--pastel-teal)}
+.opcoes.bento2 .opcao:nth-child(4n+3){background:var(--pastel-cinza)}
+.opcoes.bento2 .opcao:nth-child(4n+4){background:#cfd9e8}
+.opcoes.bento2 .opcao.larga{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:flex-start;min-height:0;background:rgba(238,242,248,.07);color:var(--text);border-color:var(--line)}
+.opcoes.bento2 .opcao.larga .letra{background:rgba(238,242,248,.12);color:#c3d0e2}
 .opcao:active{transform:scale(.982)}
 .opcao .letra{flex:none;display:inline-flex;align-items:center;justify-content:center;width:33px;height:33px;border-radius:11px;
-  background:rgba(57,198,243,.12);border:1px solid rgba(57,198,243,.35);color:#39c6f3;font-weight:900;font-size:14px}
-.opcao small{display:block;margin-top:3px;font-size:13px;font-weight:500;color:var(--muted);line-height:1.4}
-.opcao.selecionada{border-color:#10c99b;background:linear-gradient(160deg,rgba(16,201,155,.20),rgba(13,23,48,.92));box-shadow:0 14px 30px rgba(16,201,155,.22)}
-.opcao.selecionada .letra{background:var(--grad);color:#04121f;border-color:transparent}
-.opcao:focus-visible,.btn:focus-visible,.voltar:focus-visible{outline:2px solid #39c6f3;outline-offset:2px}
+  background:rgba(238,242,248,.10);color:#c3d0e2;font-weight:800;font-size:14px}
+.opcoes.bento2 .opcao .letra{background:rgba(255,255,255,.62);color:var(--ink)}
+.opcao small{display:block;margin-top:3px;font-size:13px;font-weight:500;color:var(--muted);line-height:1.42}
+.opcoes.bento2 .opcao small{color:var(--ink-mut)}
+.opcao.selecionada{border-color:var(--teal);background:rgba(127,201,184,.16)}
+.opcoes.bento2 .opcao.selecionada{outline:2.5px solid var(--teal);outline-offset:-2.5px}
+.opcao.selecionada .letra{background:var(--teal);color:var(--ink)}
+.opcao:focus-visible,.btn:focus-visible,.voltar:focus-visible{outline:2px solid var(--azul);outline-offset:2px}
 
-/* botões grandes arredondados embaixo (ref finance) */
+/* botões pílula suaves (ref finance) */
 .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:none;cursor:pointer;text-decoration:none;
   font-family:inherit;font-size:16.5px;font-weight:800;border-radius:999px;padding:19px 22px;line-height:1.25;text-align:center;
   transition:transform .12s,filter .18s}
 .btn:active{transform:scale(.982)}
-.btn-grad{background:var(--grad);color:#04121f;margin-top:26px;box-shadow:0 16px 38px rgba(29,152,252,.42),inset 0 1px 0 rgba(255,255,255,.45)}
-.btn-zap{background:linear-gradient(120deg,#1eb856,#25d366);color:#04170b;margin-top:20px;box-shadow:0 16px 38px rgba(37,211,102,.32);font-size:17px}
-.btn-zap svg{flex:none}
-.btn-sec{background:rgba(13,23,48,.55);border:1.5px solid var(--line);color:var(--text);margin-top:12px;font-size:15px;padding:17px 22px}
-.btn-sec b{white-space:nowrap;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.voltar{margin-top:18px;background:none;border:none;cursor:pointer;font-family:inherit;font-size:13.5px;font-weight:700;color:var(--muted);padding:6px 2px}
+.btn-grad{background:var(--grad);color:#12233c;margin-top:28px;box-shadow:0 14px 30px rgba(84,130,180,.28)}
+/* padrão do site oficial: mesma altura/padding/raio do Consultar Rating */
+.btn-zap{background:linear-gradient(90deg,#0da35c,#22d07a);color:#ffffff;margin-top:20px;box-shadow:0 12px 30px rgba(34,208,122,.28);
+  font-size:16px;font-weight:700;line-height:1.2;white-space:nowrap;text-align:center;border-radius:16px;padding:14px 20px;min-height:52px;gap:10px}
+.btn-zap svg{flex:none;width:22px;height:22px}
+.btn-sec{background:rgba(238,242,248,.06);border:1.5px solid var(--line);color:var(--text);margin-top:12px;font-size:15px;padding:17px 22px}
+.btn-sec b{white-space:nowrap;color:var(--azul)}
+.voltar{margin-top:19px;background:none;border:none;cursor:pointer;font-family:inherit;font-size:13.5px;font-weight:600;color:var(--muted);padding:6px 2px}
 .voltar:hover{color:var(--text)}
-.nota{margin-top:14px;font-size:12.5px;line-height:1.55;color:var(--muted);font-weight:500;text-align:center}
+.nota{margin-top:15px;font-size:12.5px;line-height:1.6;color:var(--muted);font-weight:500;text-align:center}
 
-/* resultado premium: segmentado + lista check/cadeado (ref finance) */
-.nivel{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;
-  border-radius:999px;padding:7px 13px;margin-bottom:14px}
-.nivel.bom{color:#5eead4;border:1px solid rgba(16,201,155,.5);background:rgba(16,201,155,.10)}
-.nivel.atencao{color:#ffc46b;border:1px solid rgba(255,196,107,.5);background:rgba(255,196,107,.08)}
-.nivel.trava{color:#ff9a9a;border:1px solid rgba(255,92,92,.5);background:rgba(255,92,92,.08)}
-.insights{margin-top:20px;display:grid;gap:11px}
-.insight{background:linear-gradient(160deg,rgba(24,42,84,.8),rgba(10,17,34,.95));border:1px solid var(--line);border-radius:22px;padding:17px 18px;box-shadow:inset 0 1px 0 rgba(160,210,255,.12)}
-.insight h3{font-size:15px;font-weight:800;line-height:1.35}
-.insight p{margin-top:6px;font-size:13.5px;line-height:1.55;color:var(--muted);font-weight:500}
-.segmentado{margin-top:24px;display:flex;background:rgba(4,10,24,.8);border:1px solid var(--line);border-radius:999px;padding:4px}
-.segmentado span{flex:1;text-align:center;font-size:12.5px;font-weight:800;padding:9px 6px;border-radius:999px;color:var(--muted)}
-.segmentado span.on{background:var(--grad);color:#04121f;box-shadow:0 8px 20px rgba(29,152,252,.4)}
-.premium{margin-top:14px;background:linear-gradient(165deg,rgba(16,28,58,.9),rgba(6,12,26,.97));border:1px solid rgba(120,170,255,.24);border-radius:26px;padding:8px 18px;box-shadow:inset 0 1px 0 rgba(160,210,255,.14)}
-.premium .item{display:flex;align-items:center;gap:13px;padding:14px 0;border-bottom:1px solid rgba(120,170,255,.12)}
+/* resultado premium: segmentado + lista check/cadeado em branco quebrado */
+.nivel{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+  border-radius:999px;padding:8px 14px;margin-bottom:15px;color:var(--ink)}
+.nivel.bom{background:var(--pastel-teal)}
+.nivel.atencao{background:#ecd9b8}
+.nivel.trava{background:#ecc9c4}
+.insights{margin-top:22px;display:grid;gap:11px}
+.insight{background:rgba(238,242,248,.055);border:1px solid var(--line);border-radius:23px;padding:18px 19px}
+.insight h3{font-size:15px;font-weight:800;line-height:1.38}
+.insight p{margin-top:7px;font-size:13.5px;line-height:1.62;color:var(--muted);font-weight:500}
+.segmentado-topo{margin-top:14px}
+.segmentado{margin-top:26px;display:flex;background:rgba(8,15,29,.65);border:1px solid var(--line);border-radius:999px;padding:4px}
+.segmentado span,.segmentado a{flex:1;text-align:center;font-size:12.5px;font-weight:700;padding:10px 6px;border-radius:999px;color:var(--muted);text-decoration:none}
+.segmentado a{transition:color .18s,background .18s}
+.segmentado a:hover,.segmentado a:focus-visible{color:var(--text);background:rgba(238,242,248,.08);outline:none}
+.segmentado span.on{background:var(--offwhite);color:var(--ink)}
+.premium{margin-top:14px;background:var(--offwhite);color:var(--ink);border-radius:27px;padding:8px 19px}
+.premium .item{display:flex;align-items:center;gap:13px;padding:15px 0;border-bottom:1px solid rgba(26,41,66,.09)}
 .premium .item:last-child{border-bottom:none}
 .premium .item .txt{flex:1;min-width:0}
-.premium .item h4{font-size:14.5px;font-weight:800;line-height:1.35}
-.premium .item p{margin-top:2px;font-size:12.5px;line-height:1.45;color:var(--muted);font-weight:500}
+.premium .item h4{font-size:14.5px;font-weight:800;line-height:1.38}
+.premium .item p{margin-top:2px;font-size:12.5px;line-height:1.5;color:var(--ink-mut);font-weight:500}
 .premium .marca{flex:none;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center}
-.premium .marca.check{background:rgba(16,201,155,.16);border:1px solid rgba(16,201,155,.55);color:#2ee6a8}
-.premium .marca.lock{background:rgba(120,170,255,.10);border:1px solid rgba(120,170,255,.35);color:#9db2d6}
+.premium .marca.check{background:#cde7da;color:#2e7d5b}
+.premium .marca.lock{background:#dde3ec;color:#71809a}
 .premium .marca svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.premium .cab{padding:14px 0 4px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#39c6f3}
-label{display:block;margin-top:22px;font-size:11.5px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
-input{width:100%;margin-top:8px;background:rgba(4,10,24,.75);border:1.5px solid var(--line);border-radius:16px;
+.premium .cab{padding:15px 0 4px;font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:#6d84a5}
+label{display:block;margin-top:24px;font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
+input{width:100%;margin-top:9px;background:rgba(8,15,29,.55);border:1.5px solid var(--line);border-radius:17px;
   padding:15px 16px;color:var(--text);font-family:inherit;font-size:16px;font-weight:600}
-input:focus{outline:none;border-color:#39c6f3}
-input::placeholder{color:#5d7196;font-weight:500}
-footer{padding:14px 0 4px;text-align:center;font-size:11.5px;line-height:1.6;color:#5d7196;font-weight:500}
+input:focus{outline:none;border-color:var(--azul)}
+input::placeholder{color:#7186a3;font-weight:500}
+footer{padding:15px 0 4px;text-align:center;font-size:11.5px;line-height:1.65;color:#7186a3;font-weight:500}
 </style>
 </head>
 <body>
@@ -167,6 +184,10 @@ footer{padding:14px 0 4px;text-align:center;font-size:11.5px;line-height:1.6;col
     <img class="logo" src="logo-vrcred.svg" alt="VR CRED">
     <span class="selo">DIAGNÓSTICO GRÁTIS</span>
   </header>
+
+  <p class="gancho">Score alto e o banco negou? <span class="grad">Não é o score que manda.</span></p>
+  <p class="gancho-sub">4 perguntas · menos de 1 minuto · sem CPF nem CNPJ</p>
+  <div class="segmentado segmentado-topo"><span class="on" aria-current="true">Diagnóstico grátis</span><a href="https://vrcredacessoria.com.br/" target="_blank" rel="noopener">Relatório completo →</a></div>
 
   <div class="dots" id="dots" aria-hidden="true"></div>
   <p class="passo-txt" id="passoTxt" hidden></p>
@@ -205,34 +226,12 @@ const PERGUNTAS = [
       {t:"Sei meu rating", s:"Já consultei a nota que o banco usa", pontos:0},
       {t:"Só conheço meu score", s:"Score e rating não são a mesma coisa", pontos:1},
       {t:"Nunca ouvi falar de rating", pontos:2} ] },
-  { id:"limite", rotulo:"Limite atual",
-    titulo:"Teu limite de hoje <span class='grad'>atende</span> a empresa?",
-    opcoes:[
-      {t:"Atende bem", pontos:0},
-      {t:"Aperta todo mês", s:"Falta fôlego no giro", pontos:2},
-      {t:"Quase não tenho limite", pontos:2},
-      {t:"Não tenho conta PJ ativa", pontos:1} ] },
   { id:"socio", rotulo:"Sócios",
     titulo:"Algum sócio está com o <span class='grad'>nome sujo</span> ou restrição no CPF?",
     opcoes:[
       {t:"Sim", s:"CPF sujo trava CNPJ limpo", pontos:2},
       {t:"Não, todos limpos", pontos:0},
       {t:"Não sei dizer", pontos:1} ] },
-  { id:"faturamento", rotulo:"Faturamento mensal", bento:true,
-    titulo:"Qual a faixa de <span class='grad'>faturamento mensal</span> da empresa?",
-    opcoes:[
-      {t:"Até R$ 10 mil", pontos:1},
-      {t:"R$ 10 mil a R$ 50 mil", pontos:0},
-      {t:"R$ 50 mil a R$ 100 mil", pontos:0},
-      {t:"Acima de R$ 100 mil", pontos:0},
-      {t:"Prefiro não dizer", pontos:0} ] },
-  { id:"tempo", rotulo:"Tempo de empresa", bento:true,
-    titulo:"Há quanto tempo a empresa <span class='grad'>existe</span>?",
-    opcoes:[
-      {t:"Menos de 6 meses", pontos:1},
-      {t:"6 meses a 2 anos", pontos:0},
-      {t:"2 a 5 anos", pontos:0},
-      {t:"Mais de 5 anos", pontos:0} ] },
   { id:"objetivo", rotulo:"Objetivo", bento:true,
     titulo:"O que tu quer <span class='grad'>resolver</span> primeiro?",
     opcoes:[
@@ -273,32 +272,6 @@ function mostrar(html, direcao){
   window.scrollTo({top:0, behavior:"smooth"});
 }
 
-function telaIntro(direcao){
-  etapa = -1;
-  mostrar(`
-    <div class="cena" aria-hidden="true">
-      <span class="chip-flutua c1 flutua"><span class="dot"></span><span><small>Rating bancário</small>A nota que o banco usa</span></span>
-      <span class="chip-flutua c2 flutua d3"><span class="dot"></span><span><small>SCR · Bacen</small>O que ele enxerga de ti</span></span>
-      <span class="anel a1 flutua d2"></span>
-      <span class="anel a2 flutua"></span>
-      <span class="esfera e1 flutua d3"></span>
-      <span class="esfera e2 flutua d2"></span>
-    </div>
-    <p class="kicker">Pra empresário que já ouviu um “não” do banco</p>
-    <h1>Score alto e o banco negou? <span class="grad">Não é o score que manda.</span></h1>
-    <p class="sub">Responde <strong>7 perguntas rápidas</strong> e descobre o que pode estar travando o crédito da tua empresa — antes de pedir de novo e ouvir outro não.</p>
-    <div class="bento">
-      <div class="tile largo"><span class="x">✕</span><p>“Teu limite não aumentou” — sem ninguém explicar o porquê</p></div>
-      <div class="tile"><span class="x">✕</span><p>Capital de giro negado com faturamento rodando</p></div>
-      <div class="tile"><span class="x">✕</span><p>Juro alto comendo a margem, sem motivo claro</p></div>
-    </div>
-    <div class="meta"><span>⏱ Menos de 1 minuto</span><span>Sem CPF nem CNPJ</span><span>Sem cadastro</span></div>
-    <button class="btn btn-grad" id="comecar">Começar o diagnóstico →</button>
-    <p class="nota">No final, um consultor da VR CRED te mostra o próximo passo no WhatsApp. Diagnóstico, não promessa de aprovação.</p>
-  `, direcao);
-  document.getElementById("comecar").addEventListener("click", () => telaPergunta(0, "dir"));
-}
-
 function telaPergunta(i, direcao){
   etapa = i;
   const p = PERGUNTAS[i];
@@ -319,7 +292,7 @@ function telaPergunta(i, direcao){
           <span>${o.t}${o.s ? `<small>${o.s}</small>` : ""}</span>
         </button>`).join("")}
     </div>
-    <button class="voltar" id="voltar">← Voltar</button>
+    ${i > 0 ? '<button class="voltar" id="voltar">← Voltar</button>' : ''}
   `, direcao);
 
   card.querySelectorAll(".opcao").forEach(btn => {
@@ -334,19 +307,18 @@ function telaPergunta(i, direcao){
       }, 280);
     });
   });
-  document.getElementById("voltar").addEventListener("click", () => {
-    if(i === 0) telaIntro("esq"); else telaPergunta(i - 1, "esq");
-  });
+  const voltar = document.getElementById("voltar");
+  if(voltar) voltar.addEventListener("click", () => telaPergunta(i - 1, "esq"));
 }
 
 function diagnostico(){
   const pontos = PERGUNTAS.reduce((s, p) => s + (respostas[p.id] ? respostas[p.id].pontos : 0), 0);
   let nivel, classe, titulo, resumo;
-  if(pontos <= 2){
+  if(pontos <= 1){
     nivel = "Base boa"; classe = "bom";
     titulo = "Tua base parece <span class='grad'>boa</span> — falta confirmar a nota.";
     resumo = "Pelas tuas respostas, não aparece trava óbvia. O que decide limite e taxa agora é o rating que o banco já tem de ti — e ele pode estar diferente do que tu imagina.";
-  } else if(pontos <= 5){
+  } else if(pontos <= 3){
     nivel = "Pontos de atenção"; classe = "atencao";
     titulo = "Tem <span class='grad'>ponto de atenção</span> travando teu crédito.";
     resumo = "Pelas tuas respostas, já aparece pelo menos um motivo clássico de negativa ou limite baixo. A boa notícia: ponto identificado é ponto que dá pra trabalhar antes de pedir de novo.";
@@ -384,7 +356,7 @@ function listaPremium(){
   const sabe = [];
   if(respostas.objetivo) sabe.push({h:"Teu objetivo: " + respostas.objetivo.texto.toLowerCase(), p:"É por onde o consultor começa a conversa."});
   if(respostas.negado) sabe.push({h:"Histórico de negativa mapeado", p:respostas.negado.texto + " — já sabemos de onde partir."});
-  if(respostas.limite) sabe.push({h:"Situação do limite atual", p:respostas.limite.texto + "."});
+  if(respostas.socio) sabe.push({h:"Situação dos sócios", p:respostas.socio.texto + "."});
   const travado = [
     {h:"Teu rating bancário exato", p:"A nota (AAA a C-) que o banco usa pra decidir limite e taxa."},
     {h:"SCR do Banco Central", p:"Dívidas, limites e comprometimento que todo banco enxerga."},
@@ -397,7 +369,6 @@ function listaPremium(){
       <span class="marca ${tipo}" aria-hidden="true">${tipo === "check" ? SVG_CHECK : SVG_LOCK}</span>
     </div>`;
   return `
-    <div class="segmentado" aria-hidden="true"><span class="on">Diagnóstico grátis</span><span>Relatório completo</span></div>
     <div class="premium">
       <p class="cab">O que tu já sabe agora</p>
       ${sabe.map(i => item(i, "check")).join("")}
@@ -434,7 +405,7 @@ function telaResultado(direcao){
     <input id="nome" type="text" autocomplete="name" placeholder="Ex.: Carlos">
     <a class="btn btn-zap" id="zap" href="${linkConsultor("")}" target="_blank" rel="noopener">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413"/></svg>
-      Falar com o consultor no WhatsApp
+      <span>Falar com o consultor</span>
     </a>
     <p class="nota">Tuas respostas vão junto na mensagem, pra conversa já começar no ponto. Sem cadastro e sem spam.</p>
     <a class="btn btn-sec" href="https://vrcredacessoria.com.br/" target="_blank" rel="noopener">Já quero consultar meu rating — <b>R$ 79,90</b></a>
@@ -446,11 +417,11 @@ function telaResultado(direcao){
   nome.addEventListener("input", () => { zap.href = linkConsultor(nome.value.trim()); });
   document.getElementById("refazer").addEventListener("click", () => {
     Object.keys(respostas).forEach(k => delete respostas[k]);
-    telaIntro("esq");
+    telaPergunta(0, "esq");
   });
 }
 
-telaIntro("dir");
+telaPergunta(0, "dir");
 </script>
 </body>
 </html>

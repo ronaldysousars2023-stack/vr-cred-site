@@ -2057,6 +2057,11 @@ body.vr-low-power .vr-phone{transform:rotateY(-8deg)}
       scrDetalheHtml = '<div class="decision"><div><strong>Sem registros no SCR/Bacen</strong><br><span style="color:#42597a">Nenhuma operação de crédito encontrada para este documento na database consultada. Não há empréstimos, financiamentos ou limites registrados no Banco Central — por isso não há modalidades nem datas de relacionamento para mostrar aqui.</span></div><span class="pill">✓ Sem registros</span></div>';
     }
 
+    /* Diagnostico separado (2026-12-15): Plano de Melhoria + Leitura
+       tecnica NAO vao mais no relatorio/PDF do cliente; viram PDF
+       proprio do consultor. Flag local permite reativar em teste. */
+    var semDiagnostico = true;
+    try { if (localStorage.getItem('vrcred-com-diagnostico') === '1') semDiagnostico = false; } catch (e) {}
     reportEl.innerHTML =
     '<div class="rep-head"><div class="cover-top"><div class="cover-brand">VR<span>CRED</span></div><div class="cover-badge">DIAGNÓSTICO DE CRÉDITO</div></div>'
     + '<div class="cover-main"><div class="cover-company"><div class="k">DIAGNÓSTICO DE CRÉDITO</div><h2>Rating '+(d.isCnpj?'PJ':'PF')+'</h2><div class="meta">Razão Social: <strong>'+d.razao+'</strong><br>'+(d.isCnpj?'CNPJ':'CPF')+': <strong>'+fmtDoc(d.digits)+'</strong> &nbsp;•&nbsp; Setor: '+d.setor+' &nbsp;•&nbsp; Abertura: '+d.abertura+'<br>Fontes: Bureau (Consulta Completa) + SCR Bacen</div></div>'
@@ -2077,9 +2082,9 @@ body.vr-low-power .vr-phone{transform:rotateY(-8deg)}
 
     + '<div class="rep-sec"><h3>Síntese de Decisão (Tendência)</h3><div class="decision '+decClass+'"><div><strong>'+d.rating.dec+'</strong><br><span style="color:#42597a;font-size:13px">Rating '+d.rating.g+' • Score '+scoreVal+' • Comprometimento de '+compVal+'% • Limite sugerido '+money(d.limite)+' • Capacidade '+money(d.capacidade)+'/mês</span></div><span class="pill">✓ '+d.rating.pill+'</span></div></div>'
 
-    + '<div class="rep-sec"><h3>Plano de Melhoria</h3><p style="margin:0 0 12px;color:#54687f;line-height:1.55;font-size:13.5px">O que fazer, em ordem de prioridade, para melhorar o rating — com base nos dados desta consulta. A assessoria VR CRED acompanha você em cada passo. Nenhuma ação garante aprovação de crédito; a decisão é sempre do concedente.</p>' + planoSteps + '<div class="decision"><div><strong>Plano acompanhado pela assessoria VR CRED</strong><br><span style="color:#42597a">A gente orienta cada passo, acompanha a execução e mede a evolução do rating nas próximas consultas.</span></div><span class="pill">✓ VR CRED</span></div></div>'
+    + (semDiagnostico ? '' : '<div class="rep-sec"><h3>Plano de Melhoria</h3><p style="margin:0 0 12px;color:#54687f;line-height:1.55;font-size:13.5px">O que fazer, em ordem de prioridade, para melhorar o rating — com base nos dados desta consulta. A assessoria VR CRED acompanha você em cada passo. Nenhuma ação garante aprovação de crédito; a decisão é sempre do concedente.</p>' + planoSteps + '<div class="decision"><div><strong>Plano acompanhado pela assessoria VR CRED</strong><br><span style="color:#42597a">A gente orienta cada passo, acompanha a execução e mede a evolução do rating nas próximas consultas.</span></div><span class="pill">✓ VR CRED</span></div></div>')
 
-    + '<div class="rep-sec"><h3>B.1 — Leitura técnica (IA)</h3><div class="ia-box"><strong>ANÁLISE IA — Leitura técnica</strong><br>'+d.iaTexto+'</div></div>'
+    + (semDiagnostico ? '' : '<div class="rep-sec"><h3>B.1 — Leitura técnica (IA)</h3><div class="ia-box"><strong>ANÁLISE IA — Leitura técnica</strong><br>'+d.iaTexto+'</div></div>')
 
     + '<div class="rep-sec"><h3>C.1 — Telefone, e-mail e endereço</h3><div class="cards3">'
     + '<div class="mini"><small>Telefone — '+d.telefones.length+' registro(s)</small>'+telHtml+'</div>'
@@ -2849,8 +2854,7 @@ body.vr-low-power .vr-phone{transform:rotateY(-8deg)}
     setTimeout(function(){ document.body.removeChild(a); URL.revokeObjectURL(url); }, 800);
   }
   function fallbackHtmlDownload(reason){
-    var html = '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>VR CRED — Rating ' + 'Bancário' + '</title><style>body{font-family:Montserrat,sans-serif;margin:24px;color:#14243c}.report{max-width:794px;margin:0 auto}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #ddd;padding:8px;text-align:left}
-</style></head><body><p style="font-family:Montserrat,sans-serif;background:#fdf3d7;border:1px solid #f0dd9a;border-radius:8px;padding:12px 14px;max-width:794px;margin:0 auto 16px">Para salvar como PDF: use o menu do navegador e escolha “Imprimir” → “Salvar como PDF”.</p><div class="report">' + reportEl.innerHTML + '</div></body></html>';
+    var html = '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>VR CRED — Rating ' + 'Bancário' + '</title><style>body{font-family:Montserrat,sans-serif;margin:24px;color:#14243c}.report{max-width:794px;margin:0 auto}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #ddd;padding:8px;text-align:left}</style></head><body><p style="font-family:Montserrat,sans-serif;background:#fdf3d7;border:1px solid #f0dd9a;border-radius:8px;padding:12px 14px;max-width:794px;margin:0 auto 16px">Para salvar como PDF: use o menu do navegador e escolha “Imprimir” → “Salvar como PDF”.</p><div class="report">' + reportEl.innerHTML + '</div></body></html>';
     downloadBlob(new Blob([html], {type:'text/html;charset=utf-8'}), reportFilePrefix() + lastData.digits + '.html');
     setPdfStatus('Não foi possível gerar o PDF direto (' + reason + '). Baixei a versão HTML do relatório — abra o arquivo e use “Imprimir → Salvar como PDF”.', 'err');
   }

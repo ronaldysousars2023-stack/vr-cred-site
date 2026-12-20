@@ -180,6 +180,18 @@ body.pago #card-form{display:none}
 .btn-pix:active{transform:translateY(1px)}
 .btn-pix:disabled{opacity:.55;cursor:wait;box-shadow:none}
 .pix-nota{color:var(--suave);font-size:.87rem;line-height:1.55;margin:14px 0 0;text-align:center}
+.pix-pronto{border:1.5px solid var(--teal);border-radius:16px;padding:14px 16px;margin:14px 0 0;background:rgba(37,211,197,.08);line-height:1.55;font-size:.96rem}
+.pix-pronto b{color:#fff}
+.pix-passos{margin:16px 0 0;padding:0;list-style:none;counter-reset:passo}
+.pix-passos li{padding:8px 0 8px 38px;position:relative;line-height:1.5;font-size:.95rem;border-bottom:1px solid var(--linha)}
+.pix-passos li:last-child{border-bottom:0}
+.pix-passos li::before{counter-increment:passo;content:counter(passo);position:absolute;left:2px;top:7px;width:24px;height:24px;border-radius:50%;background:var(--grad);color:#04121f;font-weight:900;font-size:.82rem;display:flex;align-items:center;justify-content:center}
+.pix-confianca{margin:16px 0 0;padding:14px 16px;border:1.5px solid var(--linha);border-radius:16px;font-size:.9rem;line-height:1.6;color:var(--suave)}
+.pix-confianca b{color:#fff}
+.pix-confianca a{color:var(--teal);font-weight:800}
+.pix-qr-wrap{margin-top:16px;text-align:center}
+.pix-qr-wrap summary{cursor:pointer;color:var(--suave);font-weight:700;font-size:.9rem;padding:8px}
+.hero .microconfianca{margin-top:12px;font-size:.86rem;color:#bfe3ff;font-weight:700}
 .pix-inclui{margin:16px 0 0;padding:0;list-style:none}
 .pix-inclui li{padding:7px 0 7px 32px;position:relative;line-height:1.5;border-bottom:1px solid var(--linha);font-size:.94rem}
 .pix-inclui li:last-child{border-bottom:0}
@@ -330,6 +342,7 @@ footer ul{margin:8px 0 0;padding-left:18px}
   <div class="wrap">
     <h1>MEI Sem Limites.<br><span class="destaque">Receba o seu diagnóstico.</span></h1>
     <p>3 etapas rápidas, Pix de <b>R$ 9,90</b> e o resultado abre na hora: quanto você pagaria como nano, MEI e no Simples — e quanto sobra limpo.</p>
+    <p class="microconfianca">✓ Sem CPF nem CNPJ &nbsp;·&nbsp; ✓ Resultado na hora &nbsp;·&nbsp; ✓ A gente abre teu MEI de graça</p>
   </div>
 </div>
 
@@ -447,7 +460,7 @@ footer ul{margin:8px 0 0;padding-left:18px}
             </div>
           </div>
           <div class="campo">
-            <label for="email">E-mail para o recibo do Pix <span class="dica">(opcional)</span></label>
+            <label for="email">E-mail para recibo e recuperação <span class="dica">(recomendado — é tua garantia se fechar a tela)</span></label>
             <input type="email" id="email" maxlength="120" autocomplete="email" enterkeyhint="done" placeholder="Ex.: voce@email.com">
           </div>
           <div class="wizard-nav">
@@ -460,14 +473,28 @@ footer ul{margin:8px 0 0;padding-left:18px}
 
       <!-- etapa 4: Pix -->
       <div id="pagamento" hidden>
-        <h2>Libere seu diagnóstico</h2>
-        <p class="sub" style="margin-bottom:0">Pague via Pix e o resultado completo abre aqui, automaticamente.</p>
+        <h2>Seu diagnóstico está pronto</h2>
+        <div class="pix-pronto" id="pix-pronto">Calculamos com <b>teus números</b>: teu caminho (nano, MEI ou Simples), imposto linha a linha, quanto sobra limpo e o alerta do teto. <b>Falta só liberar.</b></div>
         <div class="pix-valor grad-text">R$ 9,90</div>
+        <p class="sub" style="margin:0">Pagamento único no Pix. Sem mensalidade, sem cobrança depois.</p>
         <div class="pix-status" id="pix-status" role="status"><span class="ponto"></span><span id="pix-status-texto">Gerando seu Pix…</span></div>
-        <img class="pix-qr" id="pix-qr" alt="QR code do Pix de R$ 9,90" hidden>
-        <textarea class="pix-codigo" id="pix-codigo" rows="3" readonly hidden aria-label="Código Pix copia e cola" placeholder="Gerando seu Pix…"></textarea>
         <button type="button" class="btn-pix" id="pix-copiar" disabled>Gerando seu Pix…</button>
-        <p class="pix-nota" id="pix-nota">Se fechar e voltar, conferimos o pagamento de novo antes de liberar seu diagnóstico.</p>
+        <ol class="pix-passos">
+          <li><b>Copia o código</b> no botão acima.</li>
+          <li>Abre o app do teu banco → <b>Pix → Pix copia e cola</b> → cola e confere: <b>R$ 9,90</b>.</li>
+          <li><b>Volta pra esta tela.</b> O resultado abre sozinho em segundos, sem apertar nada.</li>
+        </ol>
+        <div class="pix-confianca">
+          <b>Pagou e fechou a tela sem querer?</b> Volta neste mesmo link, neste aparelho, que a gente confere o pagamento e libera — não paga duas vezes.<br>
+          <b>Travou em qualquer passo?</b> Chama no WhatsApp <a href="https://wa.me/5585981177870?text=Oi!%20Gerei%20o%20Pix%20do%20diagn%C3%B3stico%20MEI%20Sem%20Limites%20e%20preciso%20de%20ajuda." target="_blank" rel="noopener noreferrer">85 98117-7870</a> que a gente resolve contigo.<br>
+          Pagamento processado pelo <b>Mercado Pago</b>. E lembra: <b>a gente abre teu MEI de graça</b> depois do diagnóstico.
+        </div>
+        <details class="pix-qr-wrap">
+          <summary>Prefere QR code ou ver o código? Toca aqui</summary>
+          <img class="pix-qr" id="pix-qr" alt="QR code do Pix de R$ 9,90" hidden>
+          <textarea class="pix-codigo" id="pix-codigo" rows="3" readonly hidden aria-label="Código Pix copia e cola" placeholder="Gerando seu Pix…"></textarea>
+        </details>
+        <p class="pix-nota" id="pix-nota">Não fecha esta aba depois de pagar: a liberação é automática aqui.</p>
       </div>
     </div>
 
@@ -969,7 +996,7 @@ footer ul{margin:8px 0 0;padding-left:18px}
   var paymentId = null, pollTimer = null, verificando = false, emailAtual = "";
   var pixCodeAtual = "", pixQrBase64Atual = "", gerandoPix = false, pixGeracao = 0, pixRetryTimer = null;
   var STORAGE_KEY = "meiSemLimitesVR";
-  var STATUS_AGUARDANDO = "Aguardando pagamento — copie o código e pague no app do seu banco. Confirmamos automaticamente aqui.";
+  var STATUS_AGUARDANDO = "Pix gerado ✓ Copia o código abaixo e paga no app do teu banco. Confirmamos automaticamente aqui.";
 
   // Mesmo sistema de manter o servidor ativo: acorda o servidor do Pix assim que a
   // página abre (enquanto a pessoa preenche as etapas ele já está de pé na hora de
@@ -991,10 +1018,10 @@ footer ul{margin:8px 0 0;padding-left:18px}
 
 
   function storageLer(){
-    try { return JSON.parse(window.sessionStorage.getItem(STORAGE_KEY) || "null"); } catch(e){ return null; }
+    try { return JSON.parse(window.localStorage.getItem(STORAGE_KEY) || "null"); } catch(e){ return null; }
   }
   function storageGravar(dados){
-    try { window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(dados)); } catch(e){}
+    try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(dados)); } catch(e){}
   }
   function coletarRespostas(){
     var c = document.querySelector('input[name="cliente"]:checked');
@@ -1081,7 +1108,7 @@ footer ul{margin:8px 0 0;padding-left:18px}
     qrBase64 = pixQrBase64Atual;
     var btn = $("pix-copiar");
     btn.disabled = !pixCodeAtual;
-    btn.textContent = pixCodeAtual ? "Copiar Pix" : "Gerando seu Pix…";
+    btn.textContent = pixCodeAtual ? "Copiar código Pix" : "Gerando seu Pix…";
     var campo = $("pix-codigo");
     campo.hidden = !pixCodeAtual;
     campo.value = pixCodeAtual;
@@ -1203,8 +1230,8 @@ footer ul{margin:8px 0 0;padding-left:18px}
     var btn = $("pix-copiar");
     if (!pixCodeAtual) return;
     function feito(){
-      btn.textContent = "Pix copiado ✓";
-      setTimeout(function(){ if (pixCodeAtual && !pagamentoLiberado) btn.textContent = "Copiar Pix"; }, 2500);
+      btn.textContent = "Copiado ✓ — agora cola no app do banco";
+      setTimeout(function(){ if (pixCodeAtual && !pagamentoLiberado) btn.textContent = "Copiar código Pix"; }, 2500);
     }
     function fallback(){
       var campo = document.createElement("textarea");

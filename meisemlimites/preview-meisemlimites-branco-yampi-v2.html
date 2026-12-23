@@ -1,0 +1,2411 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="MEI Sem Limites · VR CRED. Diagnóstico completo por R$ 9,90 via Pix: quanto pagaria por mês como nanoempreendedor, MEI e no Simples Nacional, pró-labore ideal, economia anual e próximos passos.">
+<link rel="icon" href="data:,">
+<title>MEI Sem Limites · VR CRED</title>
+<link rel="preconnect" href="https://vr-cred-pix-server.onrender.com" crossorigin>
+<link rel="dns-prefetch" href="https://vr-cred-pix-server.onrender.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#03070f; --navy2:#071426; --card:#0a1a30; --card2:#0d2140;
+  --azul:#2f8cff; --teal:#19d3c5; --grad:linear-gradient(92deg,#2f8cff 0%,#19d3c5 100%);
+  --texto:#eaf4ff; --suave:#a7c2dc; --linha:#1e3d63; --verde:#1fa855;
+  --alerta:#ffd98a; --alerta-bg:#2b2110; --radius:20px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--texto);
+  background:
+    radial-gradient(900px 480px at 85% -120px, rgba(47,140,255,.22), transparent 60%),
+    radial-gradient(700px 420px at -10% 30%, rgba(25,211,197,.10), transparent 60%),
+    linear-gradient(rgba(47,140,255,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(47,140,255,.045) 1px, transparent 1px),
+    var(--navy);
+  background-size:auto,auto,44px 44px,44px 44px,auto;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---------- topo ---------- */
+.topo{background:rgba(3,7,15,.82);border-bottom:1px solid var(--linha);padding:12px 0;backdrop-filter:blur(8px)}
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.marca{font-weight:900;font-size:1.55rem;letter-spacing:-.02em;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.marca small{display:block;font-weight:800;font-size:.7rem;color:var(--suave);letter-spacing:.18em;text-transform:uppercase;margin-top:4px;-webkit-text-fill-color:var(--suave)}
+.topo .selo{background:var(--grad);color:#04121f;font-weight:900;font-size:.82rem;padding:8px 15px;border-radius:999px;white-space:nowrap}
+
+/* ---------- hero ---------- */
+.hero{color:#fff;padding:30px 0 86px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-130px;top:-160px;width:420px;height:420px;border-radius:50%;
+  background:radial-gradient(circle,rgba(25,211,197,.28),transparent 65%)}
+.hero .wrap{position:relative;z-index:1}
+.hero h1{margin:0 0 10px;font-size:clamp(1.9rem,5.4vw,3.1rem);line-height:1.08;font-weight:900;letter-spacing:-.01em}
+.hero h1 .destaque{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:0;max-width:58ch;font-size:clamp(.98rem,2.6vw,1.1rem);line-height:1.55;color:#d7e9fa}
+.hero .passos{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.hero .passos span{border:1px solid var(--linha);background:rgba(10,26,48,.7);border-radius:999px;padding:7px 13px;font-size:.85rem;font-weight:700}
+.hero .passos b{color:var(--teal)}
+
+/* ---------- calculadora ---------- */
+.calc{margin-top:-72px;position:relative;z-index:2}
+.calc-grid{display:grid;grid-template-columns:1fr;gap:20px}
+@media(min-width:920px){.calc-grid{grid-template-columns:1.05fr .95fr;align-items:start}}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1.5px solid var(--linha);border-radius:var(--radius);
+  padding:26px 22px;box-shadow:0 18px 44px rgba(0,0,0,.5),0 0 0 1px rgba(47,140,255,.06),0 0 42px rgba(47,140,255,.10)}
+.card h2{margin:0 0 6px;font-size:1.45rem;font-weight:900;color:#fff}
+.card .sub{margin:0 0 20px;color:var(--suave);line-height:1.55;font-size:.96rem}
+.campo{margin-bottom:16px}
+.campo label{display:block;font-weight:700;font-size:.92rem;margin-bottom:7px;color:#fff}
+.campo .dica{font-weight:400;color:var(--suave);font-size:.82rem}
+.campo input[type=text],.campo input[type=number],.campo input[type=email],.campo select{
+  width:100%;min-height:52px;padding:12px 14px;border:1.5px solid var(--linha);border-radius:13px;background:#061224;color:var(--texto)}
+.campo input::placeholder{color:#6f8dab}
+.campo input:focus,.campo select:focus{outline:3px solid rgba(47,140,255,.45);border-color:var(--azul)}
+.dupla{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:520px){.dupla{grid-template-columns:1fr}}
+.opcoes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}
+.opcoes.duas{grid-template-columns:1fr 1fr}
+.opcao{position:relative}
+.opcao input{position:absolute;inset:0;width:100%;height:100%;margin:0;appearance:none;-webkit-appearance:none;background:transparent;border:0;cursor:pointer;z-index:1}
+.opcao span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:52px;padding:10px 8px;
+  border:1.5px solid var(--linha);border-radius:13px;background:#061224;font-weight:700;font-size:.92rem;line-height:1.25;cursor:pointer;color:var(--texto)}
+.opcao input:checked+span{background:var(--grad);border-color:transparent;color:#04121f}
+.opcao input:focus-visible+span{outline:3px solid rgba(47,140,255,.55);outline-offset:2px}
+.check{display:flex;gap:11px;align-items:flex-start;background:#061224;border:1.5px solid var(--linha);border-radius:13px;padding:13px 14px;cursor:pointer}
+.check input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--azul);flex:none}
+.check small{display:block;color:var(--suave);margin-top:2px;line-height:1.4}
+.btn-calcular{width:100%;min-height:58px;border:0;border-radius:15px;background:var(--grad);color:#04121f;
+  font-weight:900;font-size:1.06rem;cursor:pointer;box-shadow:0 10px 26px rgba(25,211,197,.28)}
+.btn-calcular:active{transform:translateY(1px)}
+.ajuda{display:block;color:var(--suave);font-size:.82rem;line-height:1.45;margin-top:7px}
+.sugestoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
+.sugestoes button{min-height:40px;padding:8px 14px;border:1.5px solid var(--linha);border-radius:999px;background:#061224;color:var(--texto);font-weight:700;font-size:.88rem;cursor:pointer}
+.sugestoes button:active{border-color:var(--teal);color:var(--teal)}
+.reconhecimento{margin-top:12px;background:#061224;border:1.5px solid var(--linha);border-radius:13px;padding:13px 14px;line-height:1.5;font-size:.93rem}
+.reconhecimento[hidden]{display:none}
+.reconhecimento .rec-ok{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--grad);color:#04121f;font-weight:900;font-size:.8rem;vertical-align:-5px;margin-right:4px}
+.reconhecimento .rec-nota{display:block;color:var(--suave);margin-top:5px;font-size:.88rem}
+.correcao{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
+.correcao button{min-height:44px;padding:9px 15px;border:1.5px solid var(--azul);border-radius:999px;background:transparent;color:var(--texto);font-weight:800;font-size:.9rem;cursor:pointer}
+.correcao button:active{background:var(--grad);color:#04121f}
+.privacidade{margin:14px 0 0;font-size:.84rem;color:var(--suave);line-height:1.5;text-align:center}
+.erro{display:none;background:#3a1420;border:1.5px solid #a33;color:#ffd7d7;border-radius:13px;padding:12px 14px;margin-bottom:16px;font-weight:600;line-height:1.45}
+.erro.mostra{display:block}
+.grupo{margin:24px 0 14px;padding-top:20px;border-top:1.5px solid var(--linha)}
+.grupo:first-of-type{margin-top:2px;padding-top:0;border-top:0}
+.grupo h3{margin:0;font-size:1rem;font-weight:900;color:#fff;display:flex;align-items:center;gap:10px}
+.grupo h3 .n{width:26px;height:26px;flex:none;border-radius:50%;background:var(--grad);color:#04121f;
+  display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:900}
+.grupo p{margin:5px 0 0 36px;color:var(--suave);font-size:.88rem;line-height:1.45}
+.dinheiro{position:relative}
+.dinheiro>span{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-weight:800;color:var(--suave);pointer-events:none}
+.campo .dinheiro input{padding-left:44px;font-weight:700;font-size:1.05rem}
+.campo[hidden]{display:none}
+.campo.invalido>label{color:#ff9d9d}
+.campo.invalido input[type=text],.campo.invalido input[type=number],.campo.invalido input[type=email],.campo.invalido select{border-color:#d9534f;background:#2a1018}
+.campo.invalido .opcao span{border-color:#a33}
+.acao{margin-top:20px}
+@media(max-width:919px){
+  .hero{padding:26px 0 84px}
+  .card{padding:22px 17px}
+  #painel-resultado:has(#resultado:not(.mostra)){display:none}
+  body.rolou .acao{position:sticky;bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 10px);z-index:5}
+  #form{padding-bottom:8px}
+}
+@media(max-width:640px){
+  .topo .wrap{flex-wrap:nowrap}
+  .marca{font-size:1.3rem}
+  .topo .selo{font-size:.72rem;padding:6px 11px}
+  .hero{padding:22px 0 80px}
+  .hero h1{font-size:1.78rem}
+  .hero p{font-size:.96rem}
+  .hero .passos{display:none}
+}
+
+
+/* ---------- checkout em etapas ---------- */
+.progresso{list-style:none;margin:0 0 22px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.progresso li button{width:100%;background:none;border:0;padding:0;cursor:pointer;text-align:left;color:var(--suave);
+  font-weight:800;font-size:.78rem;letter-spacing:.02em;position:relative;padding-top:12px}
+.progresso li button::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;border-radius:999px;background:var(--linha);transition:background .3s ease}
+.progresso li.ativa button{color:#fff}
+.progresso li.ativa button::before,.progresso li.concluida button::before{background:var(--grad)}
+.progresso li.concluida button{color:var(--teal)}
+.progresso li button:disabled{cursor:default}
+.etapa[hidden]{display:none}
+.etapa{animation:etapa-entra .32s ease both}
+@keyframes etapa-entra{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+.etapa-head{margin-bottom:18px}
+.etapa-head h2{margin:0 0 4px;font-size:1.45rem;font-weight:900;color:#fff;outline:none}
+.etapa-head p{margin:0;color:var(--suave);line-height:1.5;font-size:.94rem}
+.wizard-nav{display:flex;gap:10px;margin-top:20px}
+.wizard-nav .btn-calcular{flex:1}
+.btn-voltar{min-height:58px;padding:0 20px;border-radius:15px;background:transparent;border:1.5px solid var(--linha);
+  color:var(--texto);font-weight:800;cursor:pointer;flex:none}
+.btn-voltar:active{border-color:var(--teal);color:var(--teal)}
+body.pago .calc-grid{grid-template-columns:minmax(0,880px);justify-content:center}
+body.pago #card-form{display:none}
+@media(max-width:919px){
+  .wizard-nav .btn-voltar{min-height:54px}
+  .wizard-nav .btn-calcular{min-height:54px}
+}
+@media(max-width:520px){
+  .progresso{gap:6px}
+  .progresso li button{font-size:.7rem}
+}
+@media(prefers-reduced-motion:reduce){.etapa{animation:none}.progresso li button::before{transition:none}}
+
+/* ---------- pagamento Pix ---------- */
+#pagamento[hidden]{display:none}
+.pix-valor{font-size:clamp(2.4rem,9vw,3.4rem);font-weight:900;line-height:1;margin:8px 0 4px}
+.pix-status{display:flex;align-items:flex-start;gap:9px;border:1.5px solid var(--linha);border-radius:16px;
+  padding:13px 15px;font-weight:700;font-size:.94rem;line-height:1.5;margin:14px 0 0;background:#061224}
+.pix-status .ponto{width:11px;height:11px;border-radius:50%;background:var(--teal);flex:none;margin-top:5px;animation:pulso 1.2s ease-in-out infinite}
+.pix-status.aprovado{border-color:var(--teal);color:var(--teal)}
+.pix-status.aprovado .ponto{animation:none}
+.pix-status.erro-status{border-color:#a33;color:#ff9d9d}
+.pix-status.erro-status .ponto{background:#e05555;animation:none}
+@keyframes pulso{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.75)}}
+.pix-qr{display:block;width:min(240px,70vw);height:auto;margin:16px auto 4px;border-radius:16px;background:#fff;padding:10px}
+.pix-qr[hidden],.pix-qr-legenda[hidden]{display:none}
+.pix-codigo{width:100%;margin-top:12px;padding:12px;border:1.5px solid var(--linha);border-radius:14px;background:rgba(255,255,255,.04);color:inherit;font:600 .78rem/1.45 ui-monospace,monospace;word-break:break-all;resize:none}
+.btn-pix{width:100%;min-height:60px;margin-top:16px;border:0;border-radius:15px;background:var(--grad);
+  color:#04121f;font-weight:900;font-size:1.08rem;cursor:pointer;padding:14px;box-shadow:0 10px 26px rgba(25,211,197,.28)}
+.btn-pix:active{transform:translateY(1px)}
+.btn-pix:disabled{opacity:.55;cursor:wait;box-shadow:none}
+.pix-nota{color:var(--suave);font-size:.87rem;line-height:1.55;margin:14px 0 0;text-align:center}
+.pix-pronto{border:1.5px solid var(--teal);border-radius:16px;padding:14px 16px;margin:14px 0 0;background:rgba(37,211,197,.08);line-height:1.55;font-size:.96rem}
+.pix-pronto b{color:#fff}
+.pix-passos{margin:16px 0 0;padding:0;list-style:none;counter-reset:passo}
+.pix-passos li{padding:8px 0 8px 38px;position:relative;line-height:1.5;font-size:.95rem;border-bottom:1px solid var(--linha)}
+.pix-passos li:last-child{border-bottom:0}
+.pix-passos li::before{counter-increment:passo;content:counter(passo);position:absolute;left:2px;top:7px;width:24px;height:24px;border-radius:50%;background:var(--grad);color:#04121f;font-weight:900;font-size:.82rem;display:flex;align-items:center;justify-content:center}
+.pix-confianca{margin:16px 0 0;padding:14px 16px;border:1.5px solid var(--linha);border-radius:16px;font-size:.9rem;line-height:1.6;color:var(--suave)}
+.pix-confianca b{color:#fff}
+.pix-confianca a{color:var(--teal);font-weight:800}
+.pix-codigo-wrap{margin-top:16px;border:1.5px solid var(--teal);border-radius:16px;padding:14px;background:rgba(37,211,197,.06)}
+.pix-codigo-rotulo{display:flex;align-items:center;gap:8px;font-weight:900;font-size:.95rem;color:#fff}
+.pix-codigo-rotulo .check{width:22px;height:22px;border-radius:50%;background:var(--grad);color:#04121f;display:flex;align-items:center;justify-content:center;font-size:.8rem;flex:none}
+.pix-codigo-wrap .pix-codigo{margin-top:10px;background:#04121f}
+.pix-qr-legenda{color:var(--suave);font-size:.87rem;font-weight:700;margin:14px 0 0;text-align:center}
+.hero .microconfianca{margin-top:12px;font-size:.86rem;color:#bfe3ff;font-weight:700}
+.pix-inclui{margin:16px 0 0;padding:0;list-style:none}
+.pix-inclui li{padding:7px 0 7px 32px;position:relative;line-height:1.5;border-bottom:1px solid var(--linha);font-size:.94rem}
+.pix-inclui li:last-child{border-bottom:0}
+.pix-inclui li::before{content:"✓";position:absolute;left:2px;top:7px;width:21px;height:21px;border-radius:50%;
+  background:var(--grad);color:#04121f;font-weight:900;font-size:.78rem;display:flex;align-items:center;justify-content:center}
+
+/* ---------- resultado ---------- */
+.resultado-vazio{color:var(--suave);line-height:1.6}
+.resultado-vazio .regua{margin-top:18px}
+#resultado{display:none}
+#resultado.mostra{display:block}
+.caminho{background:linear-gradient(140deg,#0d2c52,#071a33);border:1.5px solid var(--azul);color:#fff;border-radius:16px;padding:16px;margin-bottom:12px;
+  box-shadow:0 0 34px rgba(47,140,255,.22)}
+.caminho .rotulo{font-size:.76rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--teal)}
+.caminho h3{margin:6px 0 8px;font-size:1.65rem;font-weight:900;line-height:1.15}
+.caminho h3 .destaque{color:var(--teal)}
+.caminho p{margin:0;line-height:1.55;color:#d7e9fa}
+.numeros{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.numero{background:#061224;border:1.5px solid var(--linha);border-radius:14px;padding:11px;min-width:0}
+.numero small{display:block;color:var(--suave);font-weight:700;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.numero b{font-size:1.28rem;color:#fff;overflow-wrap:anywhere}
+.numero span{display:block;font-size:.82rem;color:var(--suave);margin-top:3px;line-height:1.4}
+.regua{position:relative;height:14px;border-radius:999px;background:linear-gradient(90deg,var(--azul) 0 50%,var(--teal) 50% 100%);margin:8px 0 6px}
+.regua .marcador{position:absolute;top:50%;width:24px;height:24px;border-radius:50%;background:#fff;
+  border:5px solid #0d2c52;box-shadow:0 2px 10px rgba(0,0,0,.55);transform:translate(-50%,-50%);transition:left .5s ease}
+.regua-legenda{display:flex;justify-content:space-between;font-size:.74rem;color:var(--suave);font-weight:700;gap:8px}
+.aviso{background:var(--alerta-bg);border:1.5px solid #8a6d2f;color:#ffe9bb;border-radius:14px;padding:14px 16px;line-height:1.55;font-size:.93rem;margin-bottom:16px}
+.aviso b{color:var(--alerta)}
+.lista{margin:0;padding:0;list-style:none}
+.lista li{padding:11px 0 11px 34px;position:relative;line-height:1.55;border-bottom:1px solid var(--linha)}
+.lista li:last-child{border-bottom:0}
+.lista li::before{content:"✓";position:absolute;left:2px;top:11px;width:22px;height:22px;border-radius:50%;
+  background:var(--grad);color:#04121f;font-weight:900;font-size:.8rem;display:flex;align-items:center;justify-content:center}
+.lista.risco li::before{content:"!";background:#8a6d2f;color:#fff2d5}
+.passos-num{margin:0;padding:0;list-style:none;counter-reset:passo}
+.passos-num li{counter-increment:passo;padding:11px 0 11px 42px;position:relative;line-height:1.55;border-bottom:1px solid var(--linha)}
+.passos-num li:last-child{border-bottom:0}
+.passos-num li::before{content:counter(passo);position:absolute;left:0;top:9px;width:28px;height:28px;border-radius:50%;
+  background:var(--grad);color:#04121f;font-weight:900;font-size:.88rem;display:flex;align-items:center;justify-content:center}
+h4.bloco{margin:16px 0 4px;font-size:1.05rem;font-weight:900;color:#fff}
+.leitura{border:1.5px solid var(--linha);border-radius:16px;padding:6px 16px;background:#061224;margin-top:14px}
+.valores{display:grid;grid-template-columns:1fr;gap:11px;margin:12px 0 8px}
+@media(min-width:560px){.valores{grid-template-columns:repeat(3,1fr)}}
+.valor-card{border:2px solid var(--linha);border-radius:15px;padding:15px 13px;background:#061224;min-width:0}
+.valor-card.destaque{border-color:var(--teal)}
+.valor-card h5{margin:0 0 8px;font-size:.8rem;font-weight:900;text-transform:uppercase;letter-spacing:.06em;color:var(--suave);line-height:1.3}
+.valor-grande{font-size:clamp(1.55rem,5vw,2rem);font-weight:900;color:#fff;line-height:1.05;overflow-wrap:anywhere}
+.valor-grande.menor{font-size:clamp(1.2rem,4vw,1.45rem)}
+.valor-card p{margin:7px 0 0;color:var(--suave);font-size:.86rem;line-height:1.45}
+.valor-card p b{color:#fff}
+.nao-enquadra{font-size:1.25rem;font-weight:900;color:var(--suave);line-height:1.2}
+.cenarios-resultado{display:grid;grid-template-columns:1fr;gap:14px;margin:12px 0 8px}
+.cenario-card{border:2px solid var(--linha);border-radius:16px;padding:14px;background:#061224;min-width:0}
+.cenario-card.destaque{border-color:var(--teal);box-shadow:0 0 30px rgba(25,211,197,.18)}
+.cenario-card .cabeca{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:6px}
+.cenario-card h5{margin:0;font-size:1.22rem;font-weight:900;color:#fff;line-height:1.2}
+.cenario-card .selo-caminho{background:var(--grad);color:#04121f;font-weight:900;font-size:.66rem;letter-spacing:.07em;text-transform:uppercase;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.cenario-card .sub-cenario{margin:0 0 10px;color:var(--suave);font-size:.9rem;line-height:1.45}
+.itens{margin:0}
+.item{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:6px 0;line-height:1.4}
+.item span{color:var(--suave)}
+.item b{text-align:right;color:#fff;white-space:nowrap}
+.item b.a-conferir{color:var(--suave);font-weight:700}
+.total-linha{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-top:2px solid var(--linha);margin-top:8px;padding-top:13px}
+.total-linha span{font-weight:900;color:#fff}
+.total-linha b{font-size:clamp(1.55rem,6vw,2.05rem);font-weight:900;color:var(--teal);text-align:right;line-height:1.05;white-space:nowrap}
+.total-linha b.menor{font-size:clamp(1.2rem,5vw,1.55rem)}
+.cenario-card .nota-total{margin:7px 0 0;color:var(--suave);font-size:.84rem;line-height:1.45;text-align:right}
+.prolabore{border:2px solid var(--azul);border-radius:16px;padding:14px;margin-top:12px;background:#061224}
+.prolabore .otimo{font-size:1.28rem;font-weight:900;color:#fff;line-height:1.35;margin:4px 0 0}
+.linhas{margin:12px 0 0}
+.linha{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--linha);line-height:1.45}
+.linha:last-child{border-bottom:0}
+.linha span{color:var(--suave);flex:1;min-width:0}
+.linha b{text-align:right;color:#fff;white-space:normal;overflow-wrap:anywhere}
+.mini{font-size:.88rem;color:var(--suave);line-height:1.55}
+.mini b{color:#fff}
+.alerta-custo{background:var(--alerta-bg);border:1.5px solid #8a6d2f;color:#ffe9bb;border-radius:14px;padding:13px 15px;line-height:1.55;font-size:.93rem;margin-top:14px}
+.alerta-custo b{color:var(--alerta)}
+.btn-whats{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:60px;margin-top:22px;
+  background:var(--verde);color:#fff;text-decoration:none;font-weight:900;font-size:1.05rem;border-radius:15px;
+  box-shadow:0 10px 24px rgba(31,168,85,.3);text-align:center;padding:12px 16px}
+.btn-whats svg{width:26px;height:26px;flex:none}
+.whats-dica{margin:11px 0 0;text-align:center;font-size:.85rem;color:var(--suave);line-height:1.5}
+
+
+/* ---------- resultado v9: linhas sem sobreposicao ---------- */
+.linha{align-items:flex-start}
+.linha span{flex:1 1 44%}
+.linha b{flex:0 1 auto;max-width:56%;line-height:1.4}
+/* ---------- reprecificacao v9 layout (so no resultado pos-Pix) ---------- */
+.rp{border:2px solid rgba(25,211,197,.65);border-radius:24px;padding:24px 18px;margin-top:22px;background:linear-gradient(165deg,#08263a 0%,#04182b 55%,#030f1e 100%);box-shadow:0 24px 50px rgba(0,0,0,.45),0 0 36px rgba(25,211,197,.14)}
+.rp-eyebrow{display:inline-block;background:rgba(25,211,197,.14);border:1px solid rgba(25,211,197,.5);color:var(--teal);font-size:.68rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase;padding:6px 11px;border-radius:999px;margin-bottom:12px}
+.rp h4{margin:0 0 8px;font-size:1.32rem;font-weight:900;color:#fff;line-height:1.22;letter-spacing:-.01em}
+.rp h4 span{color:var(--teal)}
+.rp .rp-sub{color:var(--suave);line-height:1.55;font-size:.92rem;margin:0}
+.rp label{display:block;font-size:.86rem;font-weight:800;color:#fff;margin:18px 0 7px;line-height:1.35}
+.rp label small{display:block;color:var(--suave);font-weight:600;font-size:.78rem;margin-top:2px;line-height:1.35}
+.rp input{width:100%;min-height:54px;padding:13px 14px;border-radius:14px;border:1.5px solid var(--linha);background:rgba(3,15,30,.72);color:#fff;font-family:inherit;font-size:1rem;font-weight:800;box-sizing:border-box}
+.rp input:focus{outline:2px solid var(--teal);border-color:transparent}
+.rp-dupla{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.rp-dupla label{margin-top:16px;min-height:36px;display:flex;align-items:flex-end}
+.rp-chips{display:grid;gap:8px;margin-top:4px}
+.rp-chips-4{grid-template-columns:repeat(4,1fr)}
+.rp-chips-2{grid-template-columns:1fr 1fr}
+.rp-chip{min-width:0;min-height:48px;padding:11px 4px;border-radius:13px;border:1.5px solid var(--linha);background:rgba(3,15,30,.72);color:var(--suave);font-family:inherit;font-weight:800;font-size:.82rem;line-height:1.2;cursor:pointer}
+.rp-chip.ativo{color:#04121f;background:var(--grad);border-color:transparent;box-shadow:0 8px 20px rgba(25,211,197,.25)}
+.rp-oculto{display:none}
+.rp-rec{margin-top:20px;padding:15px 16px;border-radius:16px;background:rgba(25,211,197,.08);border:1.5px solid rgba(25,211,197,.45);border-left:5px solid var(--teal);font-size:.9rem;line-height:1.55;color:#d7e9fa}
+.rp-rec b{color:var(--teal)}
+.rp-saida{margin-top:18px}
+.rp-heroi{border:2px solid var(--teal);border-radius:20px;padding:22px 18px;background:radial-gradient(420px 220px at 90% -40px,rgba(25,211,197,.28),transparent 65%),linear-gradient(150deg,#0a2f52,#04182b);box-shadow:0 18px 38px rgba(0,0,0,.4)}
+.rp-saida .rp-rotulo{display:inline-block;font-size:.68rem;font-weight:900;letter-spacing:.13em;color:#04121f;background:var(--grad);text-transform:uppercase;padding:6px 11px;border-radius:999px;line-height:1.25}
+.rp-grande{font-size:clamp(2.35rem,11vw,3.2rem);font-weight:900;color:#fff;line-height:1.02;margin:14px 0 10px;letter-spacing:-.025em;overflow-wrap:anywhere}
+.rp-resumo{color:#c7dcf2;line-height:1.55;font-size:.95rem;margin:0}
+.rp-metricas{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:12px}
+.rp-metrica{border:1.5px solid var(--linha);border-radius:17px;padding:16px 14px;background:rgba(3,15,30,.72);min-width:0}
+.rp-metrica.larga{grid-column:1/-1}
+.rp-metrica.destaque{border-color:rgba(25,211,197,.65);background:linear-gradient(150deg,rgba(25,211,197,.13),rgba(3,15,30,.72))}
+.rp-metrica small{display:block;color:var(--suave);font-size:.7rem;font-weight:900;letter-spacing:.09em;text-transform:uppercase;line-height:1.35;margin-bottom:8px}
+.rp-metrica b{display:block;color:#fff;font-size:1.28rem;font-weight:900;line-height:1.12;overflow-wrap:anywhere}
+.rp-metrica.destaque b{color:var(--teal)}
+.rp-metrica .rp-metrica-sub{display:block;color:var(--suave);font-size:.8rem;font-weight:600;line-height:1.45;margin-top:7px}
+.rp-metrica .rp-metrica-sub b{display:inline;color:#fff;font-size:.86rem}
+.rp-teto-barra{height:10px;border-radius:999px;background:#123154;margin-top:13px;overflow:hidden}
+.rp-teto-fill{height:100%;width:0;border-radius:999px;background:var(--grad);transition:width .45s ease}
+.rp-teto-fill.perigo{background:linear-gradient(92deg,#f0b429,#ff7a59)}
+.rp-alerta{margin-top:12px;padding:14px 15px;border-radius:15px;background:var(--alerta-bg);border:1.5px solid #8a6d2f;color:#ffe9bb;font-size:.88rem;line-height:1.5;display:none}
+.rp .mini{font-size:.82rem;margin-top:14px;line-height:1.55}
+.rp-cta{display:block;text-align:center;margin-top:16px;padding:16px 14px;border-radius:15px;background:var(--grad);color:#04121f;font-weight:900;text-decoration:none;line-height:1.3;box-shadow:0 12px 26px rgba(25,211,197,.28)}
+@media(max-width:380px){.rp{padding:20px 14px}.rp-metricas{gap:9px}.rp-metrica{padding:14px 11px}.rp-metrica b{font-size:1.12rem}}
+
+
+/* ---------- v10 diagnostico reforma 2027 (so pos-Pix) ---------- */
+.diag{margin-top:18px;border:2px solid rgba(25,211,197,.7);border-radius:22px;overflow:hidden;background:linear-gradient(165deg,#0a2f52,#04182b 60%,#030f1e);box-shadow:0 20px 44px rgba(0,0,0,.42)}
+.diag-topo{padding:20px 18px 16px;background:radial-gradient(420px 220px at 90% -60px,rgba(25,211,197,.32),transparent 65%)}
+.diag-topo .rp-eyebrow{margin-bottom:10px}
+.diag-topo h5{margin:0;font-size:1.55rem;line-height:1.12;font-weight:900;color:#fff;letter-spacing:-.02em}
+.diag-topo h5 span{color:var(--teal)}
+.diag-topo p{margin:8px 0 0;color:#c7dcf2;line-height:1.5;font-size:.9rem}
+.diag-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;padding:0 14px}
+.diag-card{border:1.5px solid var(--linha);border-radius:17px;padding:15px 14px;background:rgba(3,15,30,.72);min-width:0}
+.diag-card small{display:block;color:var(--suave);font-size:.68rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;line-height:1.35;margin-bottom:7px}
+.diag-card b{display:block;color:#fff;font-size:1.42rem;font-weight:900;line-height:1.08;overflow-wrap:anywhere}
+.diag-card .sub{display:block;color:var(--suave);font-size:.8rem;font-weight:600;line-height:1.45;margin-top:6px}
+.diag-card.enq b{color:var(--teal);font-size:1.7rem}
+.diag-bloco{margin:11px 14px 0;border:1.5px solid var(--linha);border-radius:17px;padding:16px 14px;background:rgba(3,15,30,.72)}
+.diag-bloco>small{display:block;color:var(--suave);font-size:.68rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;line-height:1.35}
+.diag-das{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:8px}
+.diag-das b{color:var(--teal);font-size:2rem;font-weight:900;line-height:1;white-space:nowrap}
+.diag-das span{color:var(--suave);font-size:.82rem;font-weight:700;text-align:right;line-height:1.4}
+.diag-doc{margin:10px 0 0;color:#d7e9fa;font-size:.86rem;line-height:1.55}
+.diag-doc b{color:var(--teal)}
+.diag-comp{margin-top:13px;display:grid;gap:11px}
+.diag-comp-linha{display:grid;grid-template-columns:86px 1fr auto;align-items:center;gap:10px}
+.diag-comp-linha span{font-size:.78rem;font-weight:900;color:#fff;line-height:1.25}
+.diag-comp-linha b{font-size:.92rem;font-weight:900;color:#fff;white-space:nowrap}
+.diag-barra{height:13px;border-radius:999px;background:#123154;overflow:hidden}
+.diag-barra i{display:block;height:100%;width:0;border-radius:999px;background:var(--grad);transition:width .45s ease}
+.diag-barra.cpf i{background:linear-gradient(92deg,#f0b429,#ff7a59)}
+.diag-economizou{margin-top:15px;text-align:center;border:2px solid rgba(25,211,197,.65);border-radius:17px;padding:16px 12px;background:linear-gradient(150deg,rgba(25,211,197,.16),rgba(3,15,30,.72))}
+.diag-economizou small{display:block;color:var(--teal);font-size:.72rem;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
+.diag-economizou b{display:block;color:#fff;font-size:clamp(2rem,10vw,2.7rem);font-weight:900;line-height:1.05;margin-top:6px;letter-spacing:-.02em}
+.diag-economizou span{display:block;color:var(--suave);font-size:.82rem;font-weight:700;margin-top:6px;line-height:1.45}
+.diag-teto-txt{margin:9px 0 0;color:#fff;font-size:1.08rem;font-weight:900;line-height:1.35}
+.diag-teto-txt b{color:var(--teal)}
+.diag-teto-sub{margin:6px 0 0;color:var(--suave);font-size:.84rem;line-height:1.5}
+.diag-sugestao{margin:11px 14px 14px;border:2px solid var(--teal);border-radius:19px;padding:18px 15px;background:radial-gradient(380px 200px at 90% -50px,rgba(25,211,197,.3),transparent 65%),linear-gradient(150deg,#0a2f52,#04182b);text-align:center}
+.diag-sugestao small{display:block;color:var(--teal);font-size:.7rem;font-weight:900;letter-spacing:.13em;text-transform:uppercase;line-height:1.4}
+.diag-precos{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:12px;flex-wrap:wrap}
+.diag-precos .de{color:var(--suave);font-size:1.45rem;font-weight:900;text-decoration:line-through;text-decoration-thickness:3px}
+.diag-precos .seta{color:var(--teal);font-size:1.5rem;font-weight:900}
+.diag-precos .para{color:#fff;font-size:clamp(2.1rem,10vw,2.8rem);font-weight:900;line-height:1;letter-spacing:-.02em}
+.diag-sugestao p{margin:11px 0 0;color:#c7dcf2;font-size:.88rem;line-height:1.55}
+.diag-sugestao p b{color:#fff}
+.diag-nota{padding:0 16px 16px;color:var(--suave);font-size:.78rem;line-height:1.55}
+@media(max-width:380px){.diag-grid{gap:9px;padding:0 11px}.diag-bloco{margin:9px 11px 0;padding:14px 12px}.diag-sugestao{margin:9px 11px 11px}.diag-card{padding:13px 11px}.diag-card b{font-size:1.22rem}.diag-comp-linha{grid-template-columns:72px 1fr auto;gap:8px}}
+
+
+/* ---------- v11 PDF oficial pos-Pix + LGPD ---------- */
+.diag-pdf{margin:0 14px 16px;border:1.5px solid rgba(25,211,197,.55);border-radius:17px;padding:16px 14px;background:rgba(25,211,197,.07)}
+.diag-pdf small{display:block;color:var(--teal);font-size:.7rem;font-weight:900;letter-spacing:.13em;text-transform:uppercase}
+.diag-pdf p{margin:8px 0 0;color:#d7e9fa;font-size:.88rem;line-height:1.5}
+.diag-lgpd{display:flex;gap:11px;align-items:flex-start;margin-top:14px;padding:13px 12px;border:1.5px solid var(--linha);border-radius:14px;background:rgba(3,15,30,.72);cursor:pointer}
+.diag-lgpd input{width:22px;height:22px;flex:0 0 22px;margin:1px 0 0;accent-color:#19d3c5}
+.diag-lgpd span{color:#d7e9fa;font-size:.86rem;line-height:1.5;font-weight:600}
+.diag-pdf-btn{display:block;width:100%;margin-top:12px;padding:16px 14px;border:0;border-radius:15px;background:var(--grad);color:#04121f;font-family:inherit;font-size:1rem;font-weight:900;cursor:pointer;box-shadow:0 12px 26px rgba(25,211,197,.28)}
+.diag-pdf-btn:disabled{opacity:.38;cursor:not-allowed;box-shadow:none}
+.diag-pdf-status{margin-top:10px;color:var(--suave);font-size:.8rem;line-height:1.45;text-align:center}
+@media(max-width:380px){.diag-pdf{margin:0 11px 11px;padding:14px 12px}}
+
+/* ---------- comparação ---------- */
+section{padding:52px 0 8px}
+section h2.titulo{margin:0 0 8px;font-size:clamp(1.55rem,4.5vw,2.15rem);font-weight:900;color:#fff;line-height:1.15}
+section p.intro{margin:0 0 26px;color:var(--suave);line-height:1.6;max-width:64ch}
+.cenarios{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:880px){.cenarios{grid-template-columns:repeat(3,1fr)}}
+.cenario{background:linear-gradient(180deg,var(--card2),var(--card));border:2px solid var(--linha);border-radius:var(--radius);padding:22px;position:relative}
+.cenario.destaque{border-color:var(--teal);box-shadow:0 0 34px rgba(25,211,197,.16)}
+.cenario .tag{display:none;position:absolute;top:-14px;left:18px;background:var(--grad);color:#04121f;
+  font-weight:900;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
+.cenario.destaque .tag{display:block}
+.cenario h3{margin:2px 0 4px;font-size:1.25rem;font-weight:900;color:#fff}
+.cenario .faixa{font-weight:800;color:var(--teal);margin-bottom:12px}
+.cenario ul{margin:0;padding:0;list-style:none}
+.cenario li{padding:8px 0;border-bottom:1px solid var(--linha);line-height:1.5;font-size:.94rem;color:#d7e9fa}
+.cenario li:last-child{border-bottom:0}
+.cenario li b{color:#fff}
+
+/* ---------- manual ---------- */
+.manual{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:880px){.manual{grid-template-columns:repeat(3,1fr)}}
+.pagina{background:linear-gradient(180deg,var(--card2),var(--card));border:1.5px solid var(--linha);border-radius:var(--radius);padding:24px 22px;border-top:8px solid var(--azul)}
+.pagina:nth-child(2){border-top-color:var(--teal)}
+.pagina:nth-child(3){border-top-color:#7db8ff}
+.pagina .num{font-size:.78rem;font-weight:900;letter-spacing:.13em;text-transform:uppercase;color:var(--suave)}
+.pagina h3{margin:6px 0 10px;font-size:1.3rem;font-weight:900;color:#fff;line-height:1.2}
+.pagina p{margin:0 0 12px;line-height:1.62;color:#d7e9fa}
+.pagina .exemplo{background:#061224;border:1px solid var(--linha);border-radius:12px;padding:13px 15px;line-height:1.55;font-size:.93rem}
+.pagina .exemplo b{color:var(--teal)}
+
+/* ---------- riscos + campanha ---------- */
+.riscos{background:linear-gradient(150deg,#0d2c52,#071a33);border:1.5px solid var(--linha);color:#fff;border-radius:var(--radius);padding:28px 24px;margin-top:8px}
+.riscos h2{margin:0 0 8px;font-size:clamp(1.4rem,4vw,1.9rem);font-weight:900}
+.riscos p{margin:0 0 8px;color:#d7e9fa;line-height:1.6;max-width:62ch}
+.riscos .grade{display:grid;grid-template-columns:1fr;gap:6px 34px;margin-top:14px}
+@media(min-width:760px){.riscos .grade{grid-template-columns:1fr 1fr}}
+.riscos .lista li{border-bottom-color:rgba(255,255,255,.16)}
+.campanha{margin:34px 0 8px;background:linear-gradient(120deg,#0d2c52,#06303a);border:1.5px solid var(--teal);border-radius:var(--radius);padding:30px 24px;text-align:center;color:#fff;
+  box-shadow:0 0 38px rgba(25,211,197,.16)}
+.campanha h2{margin:0 0 8px;font-size:clamp(1.5rem,4.5vw,2.1rem);font-weight:900;line-height:1.2}
+.campanha p{margin:0 auto;max-width:52ch;line-height:1.6;color:#d7e9fa}
+.campanha .palavra{display:inline-block;margin-top:18px;background:var(--grad);color:#04121f;
+  font-weight:900;font-size:clamp(1.5rem,6vw,2.3rem);letter-spacing:.06em;padding:12px 34px;border-radius:14px}
+
+/* ---------- rodapé ---------- */
+footer{padding:44px 0 54px;color:var(--suave);font-size:.88rem;line-height:1.65}
+footer .fontes{margin-top:16px}
+footer a{color:var(--teal);font-weight:700}
+footer ul{margin:8px 0 0;padding-left:18px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.regua .marcador{transition:none}.pix-status .ponto{animation:none}}
+
+/* ---------- v14 3 topicos (base v12 so resultado: cards, sem textao, UX mobile ---------- */
+.rp{border:0;padding:0;margin-top:0;background:none;box-shadow:none}
+.diag{margin-top:0;border-radius:26px}
+.diag-topo{padding:24px 20px 18px}
+.diag-topo h5{font-size:clamp(1.65rem,7.5vw,2.1rem)}
+.diag-topo p{font-size:.92rem;margin-top:8px}
+.diag-grid{gap:10px;padding:0 14px}
+.diag-card{padding:16px 14px;border-radius:18px;overflow:hidden}
+.diag-card small{font-size:.6rem;letter-spacing:.04em;white-space:normal;min-height:28px}
+.diag-card b{font-size:clamp(1.18rem,6.2vw,1.55rem);white-space:nowrap;overflow-wrap:normal}
+.diag-card.enq b{font-size:clamp(1.5rem,7vw,1.9rem)}
+.diag-card .sub{font-size:.8rem}
+.diag-bloco{margin:10px 14px 0;padding:17px 15px;border-radius:18px}
+.diag-bloco>small{font-size:.64rem;letter-spacing:.06em}
+.diag-das b{font-size:clamp(1.8rem,9vw,2.3rem)}
+.diag-doc{font-size:.88rem;margin-top:9px}
+.diag-economizou{padding:18px 12px;border-radius:18px}
+.diag-economizou b{font-size:clamp(1.9rem,9.5vw,2.6rem);white-space:nowrap}
+.diag-teto-txt{font-size:1.15rem}
+.diag-sugestao{margin:10px 14px 0;padding:20px 15px;border-radius:20px}
+.diag-precos{gap:10px}
+.diag-precos .de{font-size:1.05rem;text-decoration:none;color:#c7dcf2}
+.diag-precos .para{font-size:clamp(2rem,10vw,2.7rem);white-space:nowrap}
+.diag-sugestao p{font-size:.9rem}
+.diag-nota{padding:12px 18px 4px;font-size:.76rem;text-align:center}
+.diag-pdf{margin:12px 14px 16px;padding:17px 15px;border-radius:18px}
+.diag-pdf p{font-size:.88rem}
+.diag-lgpd{min-height:52px;align-items:center}
+.diag-pdf-btn{min-height:56px;font-size:1.02rem}
+@media(max-width:380px){.diag-grid,.diag-bloco,.diag-sugestao,.diag-pdf{margin-left:11px;margin-right:11px}.diag-grid{margin-left:0;margin-right:0;padding:0 11px}.diag-card{padding:14px 11px}.diag-card small{font-size:.56rem}.diag-comp-linha{grid-template-columns:64px 1fr auto;gap:7px}.diag-comp-linha b{font-size:.85rem}}
+.diag-topico{display:flex;align-items:center;gap:10px;margin:20px 16px 11px;color:#fff;font-size:.98rem;font-weight:900;line-height:1.3}
+.diag-topico .num{flex:0 0 28px;width:28px;height:28px;border-radius:50%;background:var(--grad);color:#04121f;display:flex;align-items:center;justify-content:center;font-size:.9rem}
+.diag-topico small{display:block;color:var(--teal);font-size:.62rem;font-weight:900;letter-spacing:.13em;text-transform:uppercase;margin-bottom:2px}
+@media(max-width:380px){.diag-topico{margin-left:13px;margin-right:13px;font-size:.92rem}}
+.lgpd-fluxo{display:flex;gap:11px;align-items:center;margin:16px 0 4px;padding:14px 13px;border:1.5px solid rgba(25,211,197,.55);border-radius:14px;background:rgba(25,211,197,.07);cursor:pointer}
+.lgpd-fluxo input{width:22px;height:22px;flex:0 0 22px;margin:0;accent-color:#19d3c5}
+.lgpd-fluxo span{color:#d7e9fa;font-size:.88rem;line-height:1.5;font-weight:600}
+.lgpd-fluxo b{color:#19d3c5}
+.diag-lgpd input{height:22px;align-self:center}
+/* v14 QC mobile: nada saindo pra fora, nada sobreposto */
+html,body{overflow-x:hidden;max-width:100%}
+img,textarea,select,input{max-width:100%}
+.wrap{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+.card,.diag,.diag-card,.diag-bloco,.diag-sugestao,.diag-pdf,.cenario,.pagina{min-width:0;overflow:hidden}
+h1,h2,h3,h5,p,span,small,label,li{overflow-wrap:break-word}
+.diag-card b,.diag-das b,.diag-economizou b,.diag-precos .para,.diag-comp-linha b{white-space:nowrap}
+.diag-comp-linha{grid-template-columns:minmax(58px,86px) minmax(0,1fr) auto}
+.diag-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.opcoes{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opcoes.duas{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opcao span{overflow-wrap:break-word}
+.wizard-nav{display:flex;gap:10px;flex-wrap:wrap}
+.wizard-nav .btn-calcular{flex:1 1 180px;width:auto}
+.progresso{flex-wrap:wrap}
+@media(max-width:400px){
+  .wrap{padding-left:13px;padding-right:13px}
+  .card{padding:20px 14px}
+  .hero h1{font-size:1.62rem}
+  .card h2{font-size:1.28rem}
+  .topo .selo{white-space:normal;text-align:center;line-height:1.25}
+  .diag-card b{font-size:1.12rem}
+  .diag-card.enq b{font-size:1.45rem}
+  .diag-das b{font-size:1.72rem}
+  .diag-economizou b{font-size:1.85rem}
+  .diag-precos .para{font-size:1.95rem}
+  .opcao span{font-size:.84rem;padding:9px 5px}
+}
+.hero-exemplo{margin-top:20px;max-width:640px;border:1px solid rgba(25,211,197,.45);background:rgba(4,24,43,.72);border-radius:18px;padding:16px 18px;box-shadow:0 18px 38px rgba(0,0,0,.28)}
+.hero-exemplo div{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.hero-exemplo small{flex:1 1 100%;color:#bfe3ff;font-weight:700}
+.hero-exemplo b{font-size:clamp(1.05rem,4vw,1.45rem);white-space:nowrap}
+.hero-exemplo b.ok{color:var(--teal)}
+.hero-exemplo strong{display:block;margin-top:8px;font-size:clamp(1.25rem,5vw,1.8rem);color:#fff}
+
+/* ---------- order bumps etapa 3 (preview) ---------- */
+.bumps{margin:18px 0 4px;border:1.5px dashed rgba(255,217,138,.65);border-radius:16px;padding:14px;background:rgba(255,217,138,.06)}
+.bumps h3{margin:0 0 4px;font-size:1rem;font-weight:900;color:#ffd98a}
+.bumps>p{margin:0 0 12px;color:var(--suave);font-size:.88rem;line-height:1.45}
+.bump{display:flex;gap:11px;align-items:flex-start;border:1.5px solid var(--linha);border-radius:14px;padding:13px;background:#061224;cursor:pointer;margin-top:10px}
+.bump input{width:22px;height:22px;flex:0 0 22px;margin:2px 0 0;accent-color:#19d3c5}
+.bump b{color:#fff;line-height:1.35}
+.bump small{display:block;color:var(--suave);margin-top:3px;line-height:1.45;font-size:.86rem}
+.bump .bump-preco{margin-left:auto;flex:none;font-weight:900;color:var(--teal);white-space:nowrap}
+.bump:has(input:checked){border-color:var(--teal);background:rgba(25,211,197,.08)}
+.bumps-total{display:flex;justify-content:space-between;gap:12px;margin-top:13px;padding-top:12px;border-top:1px solid var(--linha);font-weight:800;color:#fff}
+.bumps-total span:last-child{color:var(--teal);white-space:nowrap}
+.bumps-linhas{margin-top:8px;color:var(--suave);font-size:.86rem;line-height:1.6}
+.bumps-linhas div{display:flex;justify-content:space-between;gap:12px}
+
+/* ===== BRANCO CLEAN CARD ESTILO YAMPI (preview) ===== */
+:root{--navy:#f6f7f9;--navy2:#fff;--card:#fff;--card2:#fff;--texto:#17202b;--suave:#667085;--linha:#e4e7ec;--alerta:#9a6700;--alerta-bg:#fff8e6;--radius:18px}
+body{background:#f6f7f9!important;color:#17202b}
+.topo{background:#fff;border-bottom:1px solid #e4e7ec;backdrop-filter:none}
+.marca small{color:#667085;-webkit-text-fill-color:#667085}
+.topo .selo{color:#fff}
+.hero{color:#17202b;padding:28px 0 78px}
+.hero::after{display:none}
+.hero p{color:#475467}
+.hero .passos span{background:#fff;border-color:#e4e7ec;color:#344054}
+.hero .microconfianca{color:#027a48}
+.hero-exemplo{background:#fff;border:1px solid #e4e7ec;box-shadow:0 8px 24px rgba(16,24,40,.07)}
+.hero-exemplo small{color:#667085}.hero-exemplo strong{color:#027a48}.hero-exemplo b.ok{color:#027a48}
+.card{background:#fff;border:1px solid #e4e7ec;box-shadow:0 12px 32px rgba(16,24,40,.08)}
+.campo input,.campo select,.opcao span,.check,.sugestoes button,.reconhecimento,.pix-status,.pix-codigo,.leitura,.valor-card,.cenario-card,.prolabore,.numero,.pagina .exemplo,.bump{background:#fff!important;color:#17202b;border-color:#d0d5dd}
+.opcao input:checked+span{background:linear-gradient(92deg,#2f8cff,#19d3c5);color:#fff;border-color:transparent}
+.btn-calcular,.btn-pix,.diag-pdf-btn{color:#fff;box-shadow:0 10px 22px rgba(47,140,255,.25)}
+.btn-voltar{background:#fff;color:#344054;border-color:#d0d5dd}
+.erro{background:#fef3f2;border-color:#fecdca;color:#b42318}
+.campo.invalido input,.campo.invalido select{background:#fff;border-color:#f04438}
+.bumps{border:1.5px dashed #f0b429;background:#fffcf0}
+.bumps h3{color:#9a6700}.bumps-total{color:#17202b}.bump b,.bump strong{color:#17202b}.bump span{color:#475467}.bumps h3 span{color:#667085}.bumps-total span:last-child,.bump .bump-preco{color:#027a48}
+.bump:has(input:checked){border-color:#12b76a;background:#ecfdf3!important}
+.lgpd-fluxo,.diag-pdf{background:#ecfdf3;border-color:#a6f4c5}
+.lgpd-fluxo span,.diag-pdf p{color:#344054}.lgpd-fluxo b{color:#027a48}
+.pix-codigo-wrap{background:#f0f9ff;border-color:#7dd3fc}.pix-codigo-wrap .pix-codigo{background:#fff}
+.pix-confianca,.pix-nota,.privacidade{color:#667085}.pix-confianca a{color:#1570ef}
+section h2.titulo,.cenario h3,.pagina h3{color:#17202b}
+.cenario,.pagina{background:#fff;border:1px solid #e4e7ec;box-shadow:0 8px 24px rgba(16,24,40,.06)}
+.cenario li,.pagina p,.riscos p,.campanha p{color:#475467}.cenario li b{color:#17202b}
+.riscos,.campanha{background:#fff;border:1px solid #e4e7ec;color:#17202b;box-shadow:0 8px 24px rgba(16,24,40,.06)}
+.caminho{background:#f0f9ff;border-color:#7dd3fc;color:#17202b}
+.aviso,.alerta-custo{background:#fff8e6;border-color:#fedf89;color:#7a4a00}.aviso b{color:#9a6700}
+.diag{background:#fff;border:1px solid #e4e7ec;box-shadow:0 12px 32px rgba(16,24,40,.08)}
+.diag-topo{background:#f0f9ff}.diag-topo h5{color:#17202b}.diag-topo p{color:#475467}
+.diag-card,.diag-bloco{background:#fff;border-color:#e4e7ec}
+.diag-card b,.diag-teto-txt,.diag-comp-linha span,.diag-comp-linha b,.diag-topico{color:#17202b}
+.diag-doc{color:#475467}.diag-economizou{background:#ecfdf3;border-color:#a6f4c5}.diag-economizou b{color:#027a48}
+.diag-barra{background:#eaecf0}
+.diag-sugestao{background:#ecfdf3;border-color:#12b76a}.diag-sugestao p{color:#475467}.diag-sugestao p b,.diag-precos .para{color:#17202b}
+.diag-lgpd{background:#fff;border-color:#e4e7ec}.diag-lgpd span{color:#344054}
+footer a{color:#1570ef}.campo label,.etapa-head h2,.card h2,.grupo h3{color:#17202b}
+
+/* ===== V2: pouco texto, enquadramento/respiro (preview) ===== */
+html,body{overflow-x:hidden}
+body{background:#f4f6f8!important}
+.wrap{max-width:760px;padding-left:20px;padding-right:20px}
+.topo{padding:14px 0}
+.topo .wrap{flex-wrap:nowrap;gap:16px}
+.marca{font-size:1.45rem}
+.topo .selo{font-size:.8rem;padding:8px 14px;white-space:nowrap}
+.hero{padding:36px 0 26px;text-align:center}
+.hero .wrap{max-width:680px}
+.hero h1{margin:0 auto 14px;max-width:620px;font-size:clamp(2rem,7vw,3.2rem);line-height:1.12;letter-spacing:-.025em;text-wrap:balance}
+.hero-sub{margin:0 auto!important;max-width:520px;font-size:1.02rem!important;line-height:1.55!important;color:#475467!important;text-wrap:balance}
+.hero-exemplo{margin:26px auto 0;max-width:560px;padding:20px;border-radius:20px;text-align:left}
+.hero-exemplo>small{display:block;margin-bottom:14px;color:#667085;font-size:.78rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.hero-exemplo .ex-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hero-exemplo .ex-grid>div{display:block;padding:16px;border:1px solid #eaecf0;border-radius:16px;background:#fcfcfd;min-width:0}
+.ex-grid span{display:block;margin-bottom:6px;color:#667085;font-size:.75rem;font-weight:900;letter-spacing:.1em}
+.ex-grid b{display:block;font-size:clamp(1.08rem,4.6vw,1.35rem);line-height:1.15;white-space:nowrap}
+.ex-grid .ex-mei{background:#ecfdf3;border-color:#a6f4c5}
+.hero-exemplo strong{margin-top:16px;text-align:center;font-size:clamp(1.15rem,5vw,1.45rem)}
+.trust{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:16px}
+.trust span{padding:8px 12px;border:1px solid #e4e7ec;border-radius:999px;background:#fff;color:#027a48;font-size:.8rem;font-weight:800;white-space:nowrap}
+.calc{margin-top:0;padding-bottom:8px}
+.calc-grid{grid-template-columns:minmax(0,640px);justify-content:center;gap:18px}
+.card{padding:26px 24px;border-radius:22px}
+.progresso{margin-bottom:26px;gap:8px}
+.progresso li button{font-size:.74rem;padding-top:14px}
+.etapa-head{margin-bottom:22px}
+.etapa-head h2{font-size:1.5rem;line-height:1.2}
+.etapa-head p{margin-top:6px;font-size:.92rem}
+.campo{margin-bottom:18px}
+.campo label{margin-bottom:8px;font-size:.92rem;line-height:1.35}
+.campo input[type=text],.campo input[type=number],.campo input[type=email],.campo select{min-height:56px;padding:14px 15px;border-radius:14px;font-size:1rem}
+.dupla{gap:14px}
+.opcoes{gap:10px}
+.opcao span{min-height:56px;padding:12px 8px;border-radius:14px}
+.sugestoes{gap:8px;margin-top:12px}
+.sugestoes button{min-height:42px;padding:9px 14px}
+.wizard-nav{margin-top:24px;gap:10px}
+.btn-calcular,.btn-voltar{min-height:58px;border-radius:15px}
+.bumps{margin:22px 0 0;padding:18px;border-radius:18px}
+.bumps h3{margin-bottom:12px}
+.bump{align-items:center;padding:15px;border-radius:15px;margin-top:10px}
+.bump small{margin-top:4px}
+.lgpd-fluxo{margin-top:16px;padding:15px;border-radius:15px}
+.privacidade{margin-top:16px;font-size:.8rem}
+section#comparacao,section#manual,section:has(.riscos){display:none!important}
+footer{max-width:640px;margin:0 auto;padding:28px 0 42px;text-align:center;font-size:.8rem;line-height:1.55}
+footer .fontes{display:none}
+@media(max-width:520px){
+ .wrap{padding-left:18px;padding-right:18px}
+ .hero{padding:30px 0 24px}
+ .hero h1{font-size:2rem}
+ .hero-exemplo{padding:18px}
+ .card{padding:24px 20px}
+ .progresso li button{font-size:.68rem}
+}
+@media(max-width:380px){
+ .wrap{padding-left:16px;padding-right:16px}
+ .topo .selo{font-size:.74rem;padding:7px 11px}
+ .hero h1{font-size:1.82rem}
+ .ex-grid{gap:9px}.ex-grid>div{padding:14px 12px}
+ .card{padding:22px 17px}
+ .opcoes{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .opcao span{font-size:.82rem;padding:10px 4px}
+}
+
+.progresso li.ativa button{color:#17202b}
+.progresso li.concluida button{color:#027a48}
+.opcao input{background:transparent!important}
+
+.hero-exemplo .ex-grid>div.ex-mei{background:#ecfdf3;border-color:#a6f4c5}
+.trust{flex-wrap:nowrap}
+.trust span{padding:8px 10px;font-size:.76rem}
+.bump{display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;column-gap:12px}
+.bump .bump-preco{margin-left:0}
+@media(max-width:380px){.trust span{padding:7px 8px;font-size:.71rem}}
+@media(max-width:520px){.card{padding:24px 18px}.bumps{padding:15px}.bump{padding:14px 13px}}
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="wrap">
+    <div class="marca">vrcred<small>MEI Sem Limites</small></div>
+    <div class="selo">R$ 9,90 no Pix</div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <h1>Sem CNPJ?<br>Descobre teu enquadramento por <span class="destaque">R$ 9,90</span>.</h1>
+    <p class="hero-sub">Resultado + PDF. Se o MEI compensar, a gente abre pra ti.</p>
+    <div class="hero-exemplo" aria-label="Exemplo fictício de economia">
+      <small>Exemplo fictício · R$ 6.000/mês</small><div class="ex-grid"><div><span>CPF</span><b>R$ 1.620/mês</b></div><div class="ex-mei"><span>MEI</span><b>R$ 86/mês</b></div></div>
+      <strong>Economia de R$ 1.534/mês</strong>
+    </div>
+    <div class="trust"><span>✓ Sem CPF/CNPJ</span><span>✓ Resultado + PDF</span><span>✓ Pix único</span></div>
+  </div>
+</div>
+
+<main class="wrap calc">
+  <div class="calc-grid">
+
+    <!-- checkout em etapas -->
+    <div class="card" id="card-form">
+      <ol class="progresso" id="progresso" aria-label="Progresso do diagnóstico">
+        <li class="ativa"><button type="button" data-ir="1">1 · Você</button></li>
+        <li><button type="button" data-ir="2" disabled>2 · Valores</button></li>
+        <li><button type="button" data-ir="3" disabled>3 · Perfil</button></li>
+        <li><button type="button" data-ir="4" disabled>4 · Pix</button></li>
+      </ol>
+      <div class="erro" id="erro" role="alert"></div>
+      <form id="form" novalidate>
+
+        <!-- etapa 1 -->
+        <div class="etapa" data-etapa="1">
+          <div class="etapa-head">
+            <h2 tabindex="-1">Quem é você?</h2>
+            
+          </div>
+          <div class="campo">
+            <label for="nome">Seu nome</label>
+            <input type="text" id="nome" maxlength="60" autocomplete="name" enterkeyhint="next" placeholder="Ex.: Maria Silva">
+          </div>
+          <div class="campo">
+            <label for="empresa">Empresa <span class="dica">(opcional)</span></label>
+            <input type="text" id="empresa" maxlength="60" autocomplete="organization" enterkeyhint="next" placeholder="Ex.: Doces da Maria">
+          </div>
+          <div class="campo">
+            <label for="atividade">Com o que você trabalha?</label>
+            <input type="text" id="atividade" maxlength="80" enterkeyhint="next" autocomplete="off" placeholder="Ex.: manicure">
+            
+            <div class="sugestoes" aria-label="Exemplos rápidos">
+              <button type="button" data-valor="Confeitaria">Confeitaria</button>
+              <button type="button" data-valor="Manicure">Manicure</button>
+              <button type="button" data-valor="Marmitas">Marmitas</button>
+              <button type="button" data-valor="Loja de roupas">Loja de roupas</button>
+              <button type="button" data-valor="Eletricista">Eletricista</button>
+              <button type="button" data-valor="Motorista de app">Motorista de app</button>
+            </div>
+            <div class="reconhecimento" id="reconhecimento" aria-live="polite" hidden></div>
+          </div>
+          <div class="wizard-nav">
+            <button type="button" class="btn-calcular" data-avancar="2">Continuar →</button>
+          </div>
+        </div>
+
+        <!-- etapa 2 -->
+        <div class="etapa" data-etapa="2" hidden>
+          <div class="etapa-head">
+            <h2 tabindex="-1">Teus números</h2>
+            <p>Média do mês. Não precisa ser exato.</p>
+          </div>
+          <div class="dupla">
+            <div class="campo">
+              <label for="faturamento">Faturamento por mês</label>
+              <div class="dinheiro"><span>R$</span><input type="number" id="faturamento" min="0" max="10000000" step="any" inputmode="decimal" enterkeyhint="next" placeholder="4500"></div>
+            </div>
+            <div class="campo">
+              <label for="despesas">Despesas por mês</label>
+              <div class="dinheiro"><span>R$</span><input type="number" id="despesas" min="0" max="10000000" step="any" inputmode="decimal" enterkeyhint="next" placeholder="1800"></div>
+            </div>
+          </div>
+          <div class="campo">
+            <label for="retirada">Tua retirada <span class="dica">(opcional)</span></label>
+            <div class="dinheiro"><span>R$</span><input type="number" id="retirada" min="0" max="10000000" step="any" inputmode="decimal" enterkeyhint="next" placeholder="3000"></div>
+            
+          </div>
+          <div class="wizard-nav">
+            <button type="button" class="btn-voltar" data-voltar="1">← Voltar</button>
+            <button type="button" class="btn-calcular" data-avancar="3">Continuar →</button>
+          </div>
+        </div>
+
+        <!-- etapa 3 -->
+        <div class="etapa" data-etapa="3" hidden>
+          <div class="etapa-head">
+            <h2 tabindex="-1">Pra fechar</h2>
+            
+          </div>
+          <div class="campo">
+            <label>Vende pra quem?</label>
+            <div class="opcoes" role="radiogroup" aria-label="Você vende mais para quem?">
+              <label class="opcao"><input type="radio" name="cliente" value="Cliente final (pessoa física)"><span>Cliente final</span></label>
+              <label class="opcao"><input type="radio" name="cliente" value="Empresas (pessoa jurídica)"><span>Empresas</span></label>
+              <label class="opcao"><input type="radio" name="cliente" value="Cliente final e empresas"><span>Os dois</span></label>
+            </div>
+          </div>
+          <div class="campo">
+            <label>Já tem MEI?</label>
+            <div class="opcoes duas" role="radiogroup" aria-label="Você já tem MEI?">
+              <label class="opcao"><input type="radio" name="mei" value="sim"><span>Sim</span></label>
+              <label class="opcao"><input type="radio" name="mei" value="nao"><span>Não, no CPF</span></label>
+            </div>
+          </div>
+          <div class="dupla">
+            <div class="campo">
+              <label for="cidade">Cidade</label>
+              <input type="text" id="cidade" maxlength="60" autocomplete="address-level2" enterkeyhint="next" placeholder="Ex.: Fortaleza">
+            </div>
+            <div class="campo">
+              <label for="estado">Estado</label>
+              <select id="estado" autocomplete="address-level1">
+                <option value="">Selecione…</option>
+                <option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option>
+                <option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option>
+                <option>MT</option><option>MS</option><option>MG</option><option>PA</option><option>PB</option>
+                <option>PR</option><option>PE</option><option>PI</option><option>RJ</option><option>RN</option>
+                <option>RS</option><option>RO</option><option>RR</option><option>SC</option><option>SP</option>
+                <option>SE</option><option>TO</option>
+              </select>
+            </div>
+          </div>
+          <div class="campo">
+            <label for="email">E-mail <span class="dica">(opcional)</span></label>
+            <input type="email" id="email" maxlength="120" autocomplete="email" enterkeyhint="done" placeholder="Ex.: voce@email.com">
+          </div>
+
+          <div class="bumps" id="order-bumps" aria-label="Adicionais opcionais">
+            <h3>Adicionar? <span>Opcional</span></h3>
+            
+            <label class="bump" for="bump-guia-das">
+              <input type="checkbox" id="bump-guia-das" class="bump-check" value="guia-das-calendario" data-preco-centavos="990" data-rotulo="Guia DAS + calendário fiscal 2027">
+              <span><b>Guia DAS 2027</b><small>DAS, nota e datas.</small></span>
+              <span class="bump-preco">+ R$ 9,90</span>
+            </label>
+            <label class="bump" for="bump-planilha">
+              <input type="checkbox" id="bump-planilha" class="bump-check" value="planilha-precificacao" data-preco-centavos="2990" data-rotulo="Planilha de precificação">
+              <span><b>Planilha de preço</b><small>Quanto cobrar pra sobrar.</small></span>
+              <span class="bump-preco">+ R$ 29,90</span>
+            </label>
+            <div class="bumps-linhas" id="bumps-linhas" aria-live="polite"></div>
+            <div class="bumps-total"><span>Total no Pix</span><span id="bumps-total-valor">R$ 9,90</span></div>
+          </div>
+          <label class="lgpd-fluxo" for="lgpd-fluxo"><input type="checkbox" id="lgpd-fluxo"><span>Autorizo gerar meu <b>PDF</b> após o pagamento (LGPD).</span></label>
+          <div class="wizard-nav">
+            <button type="button" class="btn-voltar" data-voltar="2">← Voltar</button>
+            <button type="submit" class="btn-calcular" id="btn-gerar-pix">Ver meu diagnóstico · Pix de R$ 9,90 →</button>
+          </div>
+          <p class="privacidade">Pix via Mercado Pago · sem mensalidade</p>
+        </div>
+      </form>
+
+      <!-- etapa 4: Pix -->
+      <div id="pagamento" hidden>
+        <h2>Seu diagnóstico está pronto</h2>
+        <div class="pix-pronto" id="pix-pronto">Calculamos com <b>teus números</b>: teu caminho (nano, MEI ou Simples), imposto linha a linha, quanto sobra limpo e o alerta do teto. <b>Falta só liberar.</b></div>
+        <div class="pix-valor grad-text" id="pix-valor-total">R$ 9,90</div><p class="sub" id="pix-itens" style="margin:0 0 6px"></p>
+        <p class="sub" style="margin:0">Pagamento único no Pix. Sem mensalidade, sem cobrança depois.</p>
+        <div class="pix-status" id="pix-status" role="status"><span class="ponto"></span><span id="pix-status-texto">Gerando seu Pix…</span></div>
+        <div class="pix-codigo-wrap">
+          <div class="pix-codigo-rotulo"><span class="check">✓</span><span id="pix-codigo-rotulo">Gerando teu código Pix…</span></div>
+          <textarea class="pix-codigo" id="pix-codigo" rows="3" readonly aria-label="Código Pix copia e cola" placeholder="O código aparece aqui em segundos…"></textarea>
+          <button type="button" class="btn-pix" id="pix-copiar" disabled>Gerando seu Pix…</button>
+          <p class="pix-qr-legenda" id="pix-qr-legenda" hidden>Ou escaneia o QR code com outro aparelho:</p>
+          <img class="pix-qr" id="pix-qr" alt="QR code do Pix" hidden>
+        </div>
+        <ol class="pix-passos">
+          <li><b>Copia o código</b> no botão acima.</li>
+          <li>Abre o app do teu banco → <b>Pix → Pix copia e cola</b> → cola e confere: <b id="pix-confere-valor">R$ 9,90</b>.</li>
+          <li><b>Volta pra esta tela.</b> O resultado abre sozinho em segundos, sem apertar nada.</li>
+        </ol>
+        <div class="pix-confianca">
+          <b>Pagou e fechou a tela sem querer?</b> Volta neste mesmo link, neste aparelho, que a gente confere o pagamento e libera — não paga duas vezes.<br>
+          <b>Travou em qualquer passo?</b> Chama no WhatsApp <a href="https://wa.me/5585981177870?text=Oi!%20Gerei%20o%20Pix%20do%20diagn%C3%B3stico%20MEI%20Sem%20Limites%20e%20preciso%20de%20ajuda." target="_blank" rel="noopener noreferrer">85 98117-7870</a> que a gente resolve contigo.<br>
+          Pagamento processado pelo <b>Mercado Pago</b>. E lembra: <b>a gente abre teu MEI de graça</b> depois do diagnóstico.
+        </div>
+        <p class="pix-nota" id="pix-nota">Não fecha esta aba depois de pagar: a liberação é automática aqui.</p>
+      </div>
+    </div>
+
+    <!-- resultado -->
+    <div class="card" id="painel-resultado" aria-live="polite">
+      <div class="resultado-vazio" id="resultado-vazio">
+        <h2>O que você recebe</h2>
+        <p class="sub" style="margin-bottom:0">Diagnóstico completo por <b>R$ 9,90 via Pix</b>, liberado na hora:</p>
+        <ul class="pix-inclui">
+          <li>Seu caminho provável (nano, MEI ou Simples) e o porquê</li>
+          <li>Quanto pagaria por mês, item a item, em cada caminho</li>
+          <li>Quanto sobra limpo por mês e a economia anual do melhor caminho</li>
+          <li>Pró-labore ideal, INSS, IRRF, lucro isento e Fator R</li>
+          <li>Distância pro teto do MEI e alerta de desenquadramento</li>
+          <li>Reprecificação: quanto cobrar e quanto faturar por mês pra não perder dinheiro na reforma</li>
+          <li>Próximos passos e resumo pronto pro consultor no WhatsApp</li>
+        </ul>
+        <div class="regua"><div class="marcador" style="left:4%"></div></div>
+        <div class="regua-legenda"><span>Nano<br>abaixo de R$ 55.000/ano</span><span style="text-align:center">MEI<br>até R$ 110.000/ano</span><span style="text-align:right">Acima do MEI<br>análise individual</span></div>
+      </div>
+      <div id="resultado"></div>
+    </div>
+
+  </div>
+
+  <!-- comparação -->
+  <section id="comparacao">
+    <h2 class="titulo">Nano, MEI e Simples: quanto paga em cada um</h2>
+    <p class="intro">No seu diagnóstico, cada caminho mostra <b>só o valor de quem se enquadra</b> pelo seu faturamento. Quem não se enquadra aparece sem número. Valores são <b>estimativas de 2026</b>.</p>
+    <div class="cenarios">
+      <article class="cenario" id="cen-nano">
+        <span class="tag">Seu caminho provável</span>
+        <h3>Nanoempreendedor</h3>
+        <div class="faixa">Abaixo de R$ 55.000/ano*</div>
+        <ul>
+          <li><b>Sem DAS e sem IBS/CBS</b> (LC 214/2025, art. 26, IV)</li>
+          <li>CNPJ e nota dispensados até 31/12/2028, se não optar pelo regime regular</li>
+          <li>Imposto de Renda e INSS, se devidos, continuam à parte</li>
+        </ul>
+      </article>
+      <article class="cenario" id="cen-mei">
+        <span class="tag">Seu caminho provável</span>
+        <h3>MEI</h3>
+        <div class="faixa">Até R$ 110.000/ano*</div>
+        <ul>
+          <li><b>Só o DAS fixo:</b> R$ 82,05 (comércio/indústria) ou R$ 86,05 (serviços) em 2026</li>
+          <li>Sem pró-labore obrigatório: sua retirada é lucro</li>
+          <li>CNPJ, nota e INSS incluído no DAS</li>
+        </ul>
+      </article>
+      <article class="cenario" id="cen-simples">
+        <span class="tag">Seu caminho provável</span>
+        <h3>Simples Nacional (ME)</h3>
+        <div class="faixa">Percentual sobre o faturamento</div>
+        <ul>
+          <li><b>DAS = alíquota efetiva × faturamento do mês</b> (anexo conforme a atividade)</li>
+          <li>Pró-labore mínimo de 1 salário mínimo para o sócio que trabalha</li>
+          <li>O resto da retirada pode ser lucro, sem INSS</li>
+        </ul>
+      </article>
+    </div>
+    <p class="intro" style="margin-top:18px">* Diagnóstico calculado na base 2027: teto do MEI de R$ 110.000/ano e nano abaixo de R$ 55.000, pela LC 238/2026, <b>condicionado ao Orçamento da União (LOA 2027)</b>. Em 2026 o teto vigente segue R$ 81.000/ano. A partir de 2028, a lei prevê R$ 140.000.</p>
+  </section>
+
+  <!-- mini manual -->
+  <section id="manual">
+    <h2 class="titulo">Mini manual: entenda em linguagem simples</h2>
+    <p class="intro">Imagine que o imposto novo é uma etiqueta que vai aparecer do lado do preço. A reforma criou dois impostos novos, <b>IBS</b> e <b>CBS</b>, que vão substituindo os antigos aos poucos. Onde você entra nessa história depende de quanto você fatura:</p>
+    <div class="manual">
+      <article class="pagina">
+        <div class="num">Caminho 1</div>
+        <h3>“Faturo pouco, trabalho no CPF”</h3>
+        <p>Se no ano você recebe <b>menos da metade do teto do MEI</b> e não é MEI, a lei te chama de <b>nanoempreendedor</b>. Você fica fora dos impostos novos e, até <b>31/12/2028</b>, está dispensado de CNPJ e de nota fiscal do IBS/CBS.</p>
+        <p>Não existe cadastro de nano: você é nano pela conta. Mas atenção: isso vale só para IBS/CBS — Imposto de Renda e INSS seguem as regras de sempre. E profissão regulamentada (médico, advogado, psicólogo…) não entra aqui, porque nunca pôde ser MEI.</p>
+        <div class="exemplo"><b>Exemplo:</b> Ana faz unhas e recebe R$ 2.800/mês (≈ R$ 33.600/ano). Abaixo de R$ 55.000: nano provável, sem DAS e sem nota obrigatória até 2028.</div>
+      </article>
+      <article class="pagina">
+        <div class="num">Caminho 2</div>
+        <h3>“Quero ser empresa e emitir nota”</h3>
+        <p>O <b>MEI</b> é a porta de entrada: CNPJ, nota para vender para empresas, conta separada da pessoal e um <b>boleto fixo por mês</b> (o DAS), que já inclui INSS.</p>
+        <p>Na reforma, o MEI <b>não passa a calcular imposto por venda</b>: continua no valor fixo. Se você vende para empresa, a nota é o que mantém você no jogo — empresa quer documento para aproveitar crédito dos impostos novos.</p>
+        <div class="exemplo"><b>Exemplo:</b> João vende marmitas, R$ 5.500/mês (≈ R$ 66.000/ano). Dentro do teto 2027 de R$ 110.000: MEI provável, DAS fixo e nota para a empresa que compra todo dia.</div>
+      </article>
+      <article class="pagina">
+        <div class="num">Caminho 3</div>
+        <h3>“Já passei do tamanho do MEI”</h3>
+        <p>Acima do teto, o desenho muda: ou você <b>abre empresa</b> de verdade (por exemplo, ME no Simples Nacional), ou — seguindo como pessoa física contribuinte dos impostos novos — faz o <b>CNPJ técnico (PFAE)</b>, exigido a partir de <b>01/01/2027</b> para apurar IBS/CBS e emitir nota.</p>
+        <p>O CNPJ técnico <b>não transforma você em empresa</b> e não muda seu Imposto de Renda. Qual desenho paga menos depende da atividade e das despesas: é conta individual, feita com o consultor.</p>
+        <div class="exemplo"><b>Exemplo:</b> Carla fatura R$ 11.000/mês (≈ R$ 132.000/ano). Acima do MEI: análise individual para escolher entre empresa e CNPJ técnico.</div>
+      </article>
+    </div>
+  </section>
+
+  <!-- riscos CPF -->
+  <section>
+    <div class="riscos">
+      <h2>E se eu continuar só no CPF?</h2>
+      <p>Continuar informal não é “imposto zero”. É trocar um custo conhecido por riscos que aparecem depois:</p>
+      <div class="grade">
+        <ul class="lista risco">
+          <li><b>Imposto de Renda sem desconto:</b> receita no CPF pode cair na tabela do IRPF (carnê-leão), sem o custo fixo previsível do DAS.</li>
+          <li><b>Sem nota, sem empresa cliente:</b> quem compra de você para revender ou prestar serviço precisa de documento para aproveitar crédito de IBS/CBS.</li>
+          <li><b>Dinheiro misturado:</b> sem separar conta pessoal e do negócio, você não sabe se lucrou ou só girou dinheiro.</li>
+        </ul>
+        <ul class="lista risco">
+          <li><b>Banco não te enxerga:</b> sem CNPJ e faturamento comprovado, crédito para crescer fica mais caro ou nem vem.</li>
+          <li><b>A partir de 2027:</b> pessoa física que vende de forma habitual e é contribuinte do IBS/CBS precisa do CNPJ técnico e de nota — só o nanoempreendedor está dispensado, até 31/12/2028.</li>
+          <li><b>Sem previdência:</b> fora do DAS, ninguém recolhe seu INSS por você.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="campanha">
+      <h2>Diagnóstico completo por menos de um lanche</h2>
+      <p>Preencha seus números, pague R$ 9,90 via Pix e veja na hora seu caminho, quanto pagaria em cada regime e quanto sobra limpo no seu bolso.</p>
+      <span class="palavra">R$ 9,90</span>
+    </div>
+  </section>
+
+  <footer>
+    <p><b>VR CRED · MEI Sem Limites.</b> Este diagnóstico é uma estimativa educativa a partir das informações que você digitou e das regras vigentes em 2026. Não é promessa de imposto exato nem substitui a análise individual da sua atividade, ocupação permitida e impedimentos.</p>
+    <div class="fontes">
+      <b>Base legal consultada:</b>
+      <ul>
+        <li>LC 214/2025, art. 26, IV (nanoempreendedor: receita inferior a 50% do limite do MEI, sem ter aderido ao MEI) e art. 21 (pessoa física contribuinte do IBS/CBS) — <a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">texto no Planalto</a></li>
+        <li>Ato Conjunto RFB/CGIBS nº 6/2026 (dispensa de CNPJ e de documento fiscal do nano até 31/12/2028, exceto quem optar pelo regime regular) — <a href="https://normas.receita.fazenda.gov.br/sijut2consulta/link.action?idAto=153216" target="_blank" rel="noopener noreferrer">norma na Receita Federal</a></li>
+        <li>MEI na reforma: DAS em valor fixo mantido, sem apuração de IBS/CBS por venda — <a href="https://www.serasaexperian.com.br/conteudos/notas-fiscais-creditos-ibs-cbs-mei/" target="_blank" rel="noopener noreferrer">resumo Serasa Experian</a></li>
+        <li>CNPJ técnico (PFAE) a partir de 01/01/2027 para pessoa física contribuinte — <a href="https://conube.com.br/blog/cnpj-tecnico/" target="_blank" rel="noopener noreferrer">guia Conube</a></li>
+        <li>DAS do MEI em 2026: INSS de R$ 81,05 (5% do salário mínimo de R$ 1.621, Decreto nº 12.797/2025), mais R$ 1 de ICMS e/ou R$ 5 de ISS — <a href="https://www8.receita.fazenda.gov.br/simplesnacional/Noticias/NoticiaCompleta.aspx?id=c3b2044c-ff97-432a-b33c-ecf2a3df6dc3" target="_blank" rel="noopener noreferrer">Receita Federal / Simples Nacional</a></li>
+        <li>Simples Nacional: alíquota efetiva, anexos I a V, Fator R de 28% e lucro isento sem escrituração (presunção de 8%, 16% ou 32% da receita) — LC nº 123/2006, art. 14 e art. 18; Lei nº 9.249/1995, art. 15</li>
+        <li>IRRF do pró-labore com a redução da Lei nº 15.270/2025 (imposto zero até R$ 5.000/mês e redução decrescente até R$ 7.350/mês) e retenção de 10% sobre distribuição de lucros acima de R$ 50 mil/mês por empresa — <a href="https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/exemplos-de-aplicacao-da-lei-15-270-2025" target="_blank" rel="noopener noreferrer">exemplos da Receita Federal</a></li>
+      </ul>
+      <p>Regras em regulamentação ou condicionadas (como o teto do MEI de 2027, que depende da LOA) estão sinalizadas no texto. Confira sempre a norma vigente antes de decidir.</p>
+    </div>
+  </footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var TETO_MEI = 110000;         // base do diagnóstico 2027: LC 238/2026, condicionado à LOA 2027 (2026 vigente: 81.000)
+  var CORTE_NANO = TETO_MEI / 2; // 55.000 — metade do teto 2027 (LC 214/2025, art. 26, IV)
+  var SM = 1621;                 // salário mínimo 2026 (Decreto 12.797/2025)
+  var TETO_INSS = 8475.55;       // teto do salário de contribuição (estimativa 2026)
+  var LIMITE_SIMPLES = 4800000;  // teto do Simples Nacional (LC 123/2006)
+  var WHATS = "5585981177870";   // consultor VR CRED (+55 85 8117-7870)
+
+  // Tabelas do Simples Nacional (LC 123/2006, anexos I a V):
+  // [receita bruta em 12 meses até, alíquota nominal, parcela a deduzir]
+  var SIMPLES = {
+    "I":   [[180000,.04,0],[360000,.073,5940],[720000,.095,13860],[1800000,.107,22500],[3600000,.143,87300],[4800000,.19,378000]],
+    "II":  [[180000,.045,0],[360000,.078,5940],[720000,.10,13860],[1800000,.112,22500],[3600000,.147,85500],[4800000,.30,720000]],
+    "III": [[180000,.06,0],[360000,.112,9360],[720000,.135,17640],[1800000,.16,35640],[3600000,.21,125640],[4800000,.33,648000]],
+    "IV":  [[180000,.045,0],[360000,.09,8100],[720000,.102,12420],[1800000,.14,39780],[3600000,.22,183780],[4800000,.33,828000]],
+    "V":   [[180000,.155,0],[360000,.18,4500],[720000,.195,9900],[1800000,.205,17100],[3600000,.23,62100],[4800000,.305,540000]]
+  };
+  // presunção do lucro isento sem escrituração (LC 123 art.14; Lei 9.249 art.15)
+  // DAS MEI 2026: INSS R$ 81,05 + R$ 1 ICMS e/ou R$ 5 ISS (Receita Federal)
+  var TIPOS = {
+    "comercio":               {rotulo:"Comércio", presuncao:.08, dasMei:82.05, dasNota:"INSS + ICMS", anexo:"I"},
+    "industria":              {rotulo:"Indústria", presuncao:.08, dasMei:82.05, dasNota:"INSS + ICMS", anexo:"II"},
+    "servicos":               {rotulo:"Serviços em geral", presuncao:.32, dasMei:86.05, dasNota:"INSS + ISS", anexo:"III"},
+    "servicos-tecnicos":      {rotulo:"Serviços técnicos/intelectuais", presuncao:.32, dasMei:86.05, dasNota:"INSS + ISS", anexo:"III"},
+    "anexo-iv":               {rotulo:"Construção, limpeza, vigilância ou advocacia", presuncao:.32, dasMei:86.05, dasNota:"INSS + ISS", anexo:"IV"},
+    "transporte-carga":       {rotulo:"Transporte de cargas", presuncao:.08, dasMei:195.52, dasNota:"MEI caminhoneiro: INSS especial + ICMS (ISS pode mudar)", anexo:"III"},
+    "transporte-passageiros": {rotulo:"Transporte de passageiros", presuncao:.16, dasMei:86.05, dasNota:"INSS + ISS", anexo:"III"}
+  };
+
+
+  // Reconhecimento automático do nicho: a pessoa escreve livre ("confeitaria",
+  // "padaria", "vendas"...) e o enquadramento da estimativa é vinculado por dentro.
+  // [tipo, nome reconhecido, palavras-chave separadas por |, flags: t=motorista/entregador, r=profissão regulamentada]
+  var NICHOS = [
+    ["industria","Confeitaria","confeitaria|confeiteira|confeiteiro"],
+    ["industria","Padaria","padaria|padeiro|panificadora|panificacao"],
+    ["industria","Bolos e doces (fabricação)","bolo|bolos|doces|brigadeiro|doceria|sobremesas"],
+    ["industria","Salgados (fabricação)","salgados|salgadinhos|coxinha|empadas"],
+    ["industria","Alimentos artesanais (fabricação)","queijos|embutidos|temperos|geleias|conservas|mel"],
+    ["industria","Confecção / costura","costura|costureira|confeccao|atelie|alfaiate"],
+    ["industria","Marcenaria / móveis sob medida","marcenaria|marceneiro|moveis planejados|moveis sob medida"],
+    ["industria","Serralheria / solda","serralheria|serralheiro|soldador|solda"],
+    ["industria","Artesanato (fabricação)","artesanato|artesa|artesao|croche|bordado|macrame|velas artesanais|sabonetes artesanais|cosmeticos artesanais"],
+    ["industria","Gráfica / personalizados","grafica|impressao|personalizados|sublimacao|estamparia|serigrafia"],
+    ["industria","Fabricação em geral","fabrica|fabricacao|fabrico|producao|industria|manufatura|produzo"],
+    ["comercio","Restaurante / alimentação","restaurante|lanchonete|pizzaria|hamburgueria|sorveteria|acai|marmita|marmitas|comida caseira|lanche|lanches|espetinho|churrascaria|bar|boteco|alimentacao"],
+    ["comercio","Mercado / mercearia","mercado|mercearia|supermercado|acougue|hortifruti|feirante|quitanda|sacolao|emporio"],
+    ["comercio","Loja de roupas / moda","roupas|roupa|vestuario|moda|boutique|calcados|sapatos|tenis|bijuteria|semijoias|acessorios"],
+    ["comercio","Cosméticos / perfumaria (venda)","cosmeticos|perfumes|perfumaria"],
+    ["comercio","Eletrônicos / celular (venda)","eletronicos|celular|celulares|smartphone"],
+    ["comercio","Loja / vendas em geral","loja|lojinha|vendas|venda|vendo|revenda|revendedor|revendedora|sacoleira|comercio|varejo|atacado|ecommerce|e commerce|shopee|mercado livre|dropshipping|importados|distribuidora"],
+    ["comercio","Pet shop","pet shop|petshop|racao"],
+    ["comercio","Farmácia / drogaria","farmacia|drogaria"],
+    ["comercio","Material de construção (loja)","material de construcao|materiais de construcao"],
+    ["comercio","Móveis / eletrodomésticos (loja)","moveis|eletrodomesticos|colchoes"],
+    ["comercio","Autopeças / pneus","autopecas|pecas|pneus"],
+    ["comercio","Floricultura","floricultura|flores"],
+    ["comercio","Papelaria / presentes / variedades","papelaria|livraria|brinquedos|presentes|otica|relojoaria|tabacaria|bebidas|adega|variedades|utilidades"],
+    ["servicos","Manicure / unhas","manicure|pedicure|unhas|nail designer|alongamento de unhas"],
+    ["servicos","Cabelo / salão de beleza","cabeleireiro|cabeleireira|cabelo|salao de beleza|salao|escovista|colorista"],
+    ["servicos","Barbearia","barbearia|barbeiro"],
+    ["servicos","Estética / beleza","estetica|esteticista|depilacao|sobrancelhas|sobrancelha|cilios|maquiadora|maquiagem|massagem|massoterapeuta|bronzeamento|beleza|clinica de estetica"],
+    ["servicos","Tatuagem / piercing","tatuagem|tatuador|piercing"],
+    ["servicos","Eletricista","eletricista|eletrica"],
+    ["servicos","Encanador / hidráulica","encanador|bombeiro hidraulico|hidraulica"],
+    ["servicos","Mecânica / oficina","mecanico|mecanica|oficina|borracharia|borracheiro|funilaria|pintura automotiva"],
+    ["servicos","Conserto de roupas","conserto de roupas|ajuste de roupas|ajustes"],
+    ["servicos","Conserto / assistência técnica","conserto|reparo|assistencia tecnica|manutencao|instalador|instalacao|ar condicionado|chaveiro|vidraceiro|tecnico"],
+    ["servicos","Jardinagem","jardinagem|jardineiro"],
+    ["servicos","Limpeza de piscina","piscineiro|limpeza de piscina|piscina"],
+    ["servicos","Cuidador(a) / babá","cuidador|cuidadora|baba|idosos"],
+    ["servicos","Pets (banho, tosa, passeio)","banho e tosa|adestrador|passeador de caes|pet sitter|tosador|pet"],
+    ["servicos","Fotografia / vídeo","fotografo|fotografia|videomaker|filmagem|editor de video|edicao de video"],
+    ["servicos","Aulas / educação","professor|professora|aulas|aula|reforco escolar|escola|curso|cursos|treinamento|instrutor|instrutora"],
+    ["servicos","Personal / academia / bem-estar","personal trainer|personal|academia|pilates|yoga|educador fisico"],
+    ["servicos","Música / festas / eventos","musico|dj|animador|cerimonial|decoracao de festa|decoracao|buffet|eventos|evento|festas|festa"],
+    ["servicos","Lavanderia / lava-jato","lavanderia|lava jato|lavagem de carros|estetica automotiva"],
+    ["servicos","Hospedagem","hotel|pousada|hospedagem|hostel"],
+    ["servicos","Locação / aluguel de equipamentos","locacao|aluguel de equipamentos|aluguel"],
+    ["servicos","Contabilidade","contador|contadora|contabilidade|contabil","r"],
+    ["servicos","Serviços em geral","servico|servicos|prestador|prestacao"],
+    ["anexo-iv","Construção / obra","construcao|pedreiro|empreiteiro|empreiteira|obra|obras|mestre de obras|reforma|gesseiro|gesso|azulejista|carpinteiro|construtora"],
+    ["anexo-iv","Pintura (construção)","pintor|pintura predial|pintura"],
+    ["anexo-iv","Limpeza / faxina","limpeza|faxina|faxineira|diarista|zelador|conservacao"],
+    ["anexo-iv","Vigilância / portaria","vigilancia|vigilante|seguranca patrimonial|portaria|porteiro"],
+    ["anexo-iv","Advocacia","advogado|advogada|advocacia","r"],
+    ["anexo-iv","Paisagismo / decoração de interiores","paisagismo|decoracao de interiores|decoradora de interiores"],
+    ["servicos-tecnicos","Consultoria / gestão","consultoria|consultor|consultora|gestao|administracao|auditoria|pericia|recursos humanos|recrutamento"],
+    ["servicos-tecnicos","Engenharia / arquitetura","engenharia|engenheiro|engenheira|arquitetura|arquiteto|arquiteta|agronomia","r"],
+    ["servicos-tecnicos","TI / programação","programador|programadora|desenvolvedor|desenvolvedora|software|sistemas|analista de sistemas|tecnologia da informacao|informatica|ti"],
+    ["servicos-tecnicos","Marketing / publicidade","marketing|publicidade|propaganda|social media|agencia de marketing|criador de conteudo|influencer|youtuber|streamer|trafego pago"],
+    ["servicos-tecnicos","Design","designer|design"],
+    ["servicos-tecnicos","Saúde","saude|medico|medica|medicina|dentista|odontologia|psicologo|psicologa|psicologia|fisioterapia|fisioterapeuta|nutricionista|nutricao|fonoaudiologia|veterinario|veterinaria|enfermeiro|enfermagem|farmaceutico|clinica|terapeuta","r"],
+    ["servicos-tecnicos","Corretagem / representação","corretor|corretora|imobiliaria|representante comercial|representante|despachante","r"],
+    ["servicos-tecnicos","Jornalismo / tradução / economia","jornalismo|jornalista|traducao|tradutor|economia|estatistica"],
+    ["transporte-carga","Transporte de cargas / caminhão","caminhao|caminhoneiro|carreta|transporte de cargas|transporte de carga|frete|carreto|mudanca|mudancas|motorista de caminhao","t"],
+    ["transporte-passageiros","Transporte de passageiros / motorista de app","motorista de aplicativo|motorista de app|uber|99|taxi|taxista|transporte de passageiros|transporte escolar|van escolar|motorista|transporte","t"],
+    ["servicos","Entregador(a) / motoboy","entregador|entregadora|motoboy|entregas|delivery|entrega","t"]
+  ];
+  var TIPO_NOME = {
+    "comercio":"Comércio (Anexo I do Simples)",
+    "industria":"Indústria / fabricação (Anexo II do Simples)",
+    "servicos":"Serviços (Anexo III do Simples)",
+    "servicos-tecnicos":"Serviços técnicos (Anexo III ou V do Simples, conforme o Fator R)",
+    "anexo-iv":"Serviços do Anexo IV do Simples",
+    "transporte-carga":"Transporte de cargas",
+    "transporte-passageiros":"Transporte de passageiros"
+  };
+  function normalizar(txt){
+    return String(txt == null ? "" : txt).toLowerCase().normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+  }
+  function distancia(a, b){
+    var m = a.length, n = b.length, ant = [], atual = [], i, j;
+    for (j = 0; j <= n; j++) ant[j] = j;
+    for (i = 1; i <= m; i++){
+      atual[0] = i;
+      for (j = 1; j <= n; j++)
+        atual[j] = Math.min(ant[j] + 1, atual[j-1] + 1, ant[j-1] + (a[i-1] === b[j-1] ? 0 : 1));
+      var troca = ant; ant = atual; atual = troca;
+    }
+    return ant[n];
+  }
+  function reconhecer(texto){
+    var desconhecido = {tipo:"servicos", rotulo:"Serviços em geral", reconhecido:false, transporte:false, regulamentada:false};
+    var norm = normalizar(texto);
+    if (!norm) return desconhecido;
+    var tokens = norm.split(" ");
+    var melhor = null, melhorScore = 0;
+    NICHOS.forEach(function(e){
+      e[2].split("|").forEach(function(kwRaw){
+        var kw = normalizar(kwRaw);
+        if (!kw) return;
+        var achou = (" " + norm + " ").indexOf(" " + kw + " ") >= 0;
+        if (!achou && kw.indexOf(" ") < 0 && kw.length >= 5)
+          achou = tokens.some(function(t){ return t.indexOf(kw) === 0 || (t.length >= 5 && kw.indexOf(t) === 0); });
+        if (achou && kw.length > melhorScore){ melhorScore = kw.length; melhor = e; }
+      });
+    });
+    if (!melhor){ // erro de digitação leve: "manicuri", "confeitaria" com letra trocada
+      var melhorDist = 99;
+      tokens.forEach(function(t){
+        if (t.length < 6) return;
+        NICHOS.forEach(function(e){
+          e[2].split("|").forEach(function(kwRaw){
+            var kw = normalizar(kwRaw);
+            if (kw.indexOf(" ") >= 0 || kw.length < 6) return;
+            var d = distancia(t, kw), limite = t.length >= 9 ? 2 : 1;
+            if (d <= limite && d < melhorDist){ melhorDist = d; melhor = e; }
+          });
+        });
+      });
+    }
+    if (!melhor) return desconhecido;
+    var flags = melhor[3] || "";
+    return {tipo:melhor[0], rotulo:melhor[1], reconhecido:true,
+            transporte:flags.indexOf("t") >= 0, regulamentada:flags.indexOf("r") >= 0};
+  }
+
+  function $(id){ return document.getElementById(id); }
+  function limparTexto(v, max){
+    return String(v == null ? "" : v).replace(/[<>"'`\\]/g, "").replace(/\s+/g, " ").trim().slice(0, max || 80);
+  }
+  function numero(v){
+    var t = String(v).replace(/[\sR$]/g, "");
+    // formato brasileiro com milhar: 4.500 ou 4.500,50 → ponto é milhar, não decimal
+    if (/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(t)) t = t.replace(/\./g, "");
+    var n = parseFloat(t.replace(",", "."));
+    if (!isFinite(n) || n < 0) return NaN;
+    return Math.min(n, 10000000);
+  }
+  function brl(n){
+    return n.toLocaleString("pt-BR", {style:"currency", currency:"BRL", maximumFractionDigits:0});
+  }
+  function brlCent(n){
+    return n.toLocaleString("pt-BR", {style:"currency", currency:"BRL", minimumFractionDigits:2, maximumFractionDigits:2});
+  }
+  function pct(n){
+    return (n * 100).toLocaleString("pt-BR", {minimumFractionDigits:2, maximumFractionDigits:2}) + "%";
+  }
+  function calcSimples(anexo, fat){
+    var rbt12 = fat * 12; // estimativa: mantém o faturamento informado por 12 meses
+    if (rbt12 > LIMITE_SIMPLES) return null;
+    var faixas = SIMPLES[anexo], f = faixas[faixas.length - 1], faixa = faixas.length;
+    for (var i = 0; i < faixas.length; i++){
+      if (rbt12 <= faixas[i][0]){ f = faixas[i]; faixa = i + 1; break; }
+    }
+    var efetiva = Math.max(0, (rbt12 * f[1] - f[2]) / rbt12); // LC 123, art. 18, §1º-A
+    return {anexo:anexo, faixa:faixa, nominal:f[1], efetiva:efetiva, das:fat * efetiva};
+  }
+  function inssSocio(prolabore){
+    return Math.min(prolabore, TETO_INSS) * 0.11; // sócio: 11% até o teto
+  }
+  function irrfProlabore(prolabore){
+    if (prolabore <= 5000) return 0; // Lei 15.270/2025: imposto zero até R$ 5.000/mês
+    var base = Math.max(0, prolabore - Math.max(inssSocio(prolabore), 607.20));
+    var tabela = [[2428.80,0,0],[2826.65,.075,182.16],[3751.05,.15,394.16],[4664.68,.225,675.49],[Infinity,.275,908.73]];
+    var imposto = 0;
+    for (var i = 0; i < tabela.length; i++){
+      if (base <= tabela[i][0]){ imposto = Math.max(0, base * tabela[i][1] - tabela[i][2]); break; }
+    }
+    var reducao = prolabore <= 7350 ? Math.max(0, 978.62 - 0.133145 * prolabore) : 0;
+    return Math.max(0, imposto - reducao);
+  }
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+
+  // botão de calcular fixa no rodapé do celular só depois de rolar um pouco
+  window.addEventListener("scroll", function(){
+    document.body.classList.toggle("rolou", window.scrollY > 220);
+  }, {passive:true});
+  // campo livre de ocupação: reconhece o nicho enquanto a pessoa digita
+  var tipoOverride = null; // só quando o nicho não é reconhecido e ela toca numa correção
+  function atualizarReconhecimento(){
+    var box = $("reconhecimento");
+    if (!$("atividade").value.trim()){ box.hidden = true; box.innerHTML = ""; return; }
+    var rec = tipoOverride || reconhecer($("atividade").value);
+    var html;
+    if (rec.reconhecido){
+      html = '<span class="rec-ok">✓</span> Entendi: <b>' + esc(rec.rotulo) + '</b> · enquadramento da estimativa: <b>' + esc(TIPO_NOME[rec.tipo]) + "</b>.";
+      if (rec.transporte) html += '<span class="rec-nota">Como motorista/entregador, no teste do nano conta só 25% do valor bruto.</span>';
+      if (rec.regulamentada) html += '<span class="rec-nota">Profissão regulamentada: MEI e nano podem não se aplicar — o consultor confirma.</span>';
+    } else {
+      html = 'Não reconhecemos esse nicho ainda — usamos <b>Serviços em geral</b> na estimativa e o consultor confirma o enquadramento exato.'
+        + '<span class="rec-nota">Se quiser ajustar, toca no que combina (opcional):</span>'
+        + '<span class="correcao">'
+        + '<button type="button" data-tipo="comercio">Vendo produtos</button>'
+        + '<button type="button" data-tipo="industria">Fabrico produtos</button>'
+        + '<button type="button" data-tipo="servicos">Presto serviço</button>'
+        + "</span>";
+    }
+    box.innerHTML = html;
+    box.hidden = false;
+  }
+  $("atividade").addEventListener("input", function(){
+    tipoOverride = null;
+    atualizarReconhecimento();
+  });
+  document.querySelectorAll(".sugestoes button").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      $("atividade").value = btn.getAttribute("data-valor");
+      tipoOverride = null;
+      atualizarReconhecimento();
+    });
+  });
+  $("reconhecimento").addEventListener("click", function(ev){
+    var btn = ev.target.closest ? ev.target.closest("button[data-tipo]") : null;
+    if (!btn) return;
+    var nomes = {comercio:"Venda de produtos", industria:"Fabricação de produtos", servicos:"Prestação de serviço"};
+    tipoOverride = {tipo:btn.getAttribute("data-tipo"), rotulo:nomes[btn.getAttribute("data-tipo")],
+                    reconhecido:true, transporte:false, regulamentada:false};
+    atualizarReconhecimento();
+  });
+  // corrigiu o campo, sai o destaque de erro
+  $("form").addEventListener("input", function(ev){
+    var campo = ev.target.closest ? ev.target.closest(".campo") : null;
+    if (campo) campo.classList.remove("invalido");
+  });
+  $("form").addEventListener("change", function(ev){
+    var campo = ev.target.closest ? ev.target.closest(".campo") : null;
+    if (campo) campo.classList.remove("invalido");
+  });
+
+
+
+  // ---------- checkout em etapas: 1 você · 2 valores · 3 perfil · 4 Pix ----------
+  var etapaAtual = 1, forcarSubmit = false, pixFingerprint = null;
+  function atualizarProgresso(n){
+    document.querySelectorAll("#progresso li").forEach(function(li, i){
+      var num = i + 1;
+      li.classList.toggle("ativa", num === n);
+      li.classList.toggle("concluida", num < n);
+      li.querySelector("button").disabled = num > n; // só volta pra etapa já feita
+    });
+  }
+  function irParaEtapa(n, focar){
+    etapaAtual = n;
+    $("erro").classList.remove("mostra");
+    if (n < 4){
+      $("form").style.display = "";
+      $("pagamento").hidden = true;
+      document.querySelectorAll(".etapa").forEach(function(el){
+        el.hidden = Number(el.getAttribute("data-etapa")) !== n;
+      });
+    }
+    atualizarProgresso(n);
+    if (focar){
+      var alvo = document.querySelector('.etapa[data-etapa="' + n + '"] h2');
+      $("card-form").scrollIntoView({behavior:"smooth", block:"start"});
+      if (alvo) setTimeout(function(){ try { alvo.focus({preventScroll:true}); } catch(e){} }, 350);
+    }
+  }
+  function validarEtapa(n){
+    var faltas = [], primeiro = null;
+    function falta(rotulo, el){
+      faltas.push(rotulo);
+      var campo = el && el.closest ? el.closest(".campo") : null;
+      if (campo) campo.classList.add("invalido");
+      if (!primeiro && el) primeiro = el;
+    }
+    document.querySelectorAll("#form .campo.invalido").forEach(function(c){ c.classList.remove("invalido"); });
+    if (n === 1){
+      if (!limparTexto($("nome").value, 60)) falta("seu nome", $("nome"));
+      if (!limparTexto($("atividade").value, 80)) falta("com o que você trabalha", $("atividade"));
+    } else if (n === 2){
+      var fat = numero($("faturamento").value), desp = numero($("despesas").value);
+      var retRaw = String($("retirada").value).trim();
+      var ret = retRaw === "" ? NaN : numero(retRaw);
+      if (isNaN(fat) || fat <= 0) falta("o faturamento mensal", $("faturamento"));
+      if (isNaN(desp)) falta("as despesas mensais (pode ser 0)", $("despesas"));
+      if (retRaw !== "" && (isNaN(ret) || ret <= 0)) falta("quanto quer tirar por mês", $("retirada"));
+      if (retRaw === "" && !isNaN(fat) && !isNaN(desp) && fat - desp <= 0)
+        falta("quanto quer tirar por mês (suas despesas já passam do faturamento)", $("retirada"));
+    } else if (n === 3){
+      var estados = ["AC","AL","AP","AM","BA","CE","DF","ES","GO","MA","MT","MS","MG","PA","PB","PR","PE","PI","RJ","RN","RS","RO","RR","SC","SP","SE","TO"];
+      var email = limparTexto($("email").value, 120);
+      if (!document.querySelector('input[name="cliente"]:checked'))
+        falta("para quem você vende", document.querySelector('input[name="cliente"]'));
+      if (!document.querySelector('input[name="mei"]:checked'))
+        falta("se você já tem MEI", document.querySelector('input[name="mei"]'));
+      if (!limparTexto($("cidade").value, 60)) falta("sua cidade", $("cidade"));
+      if (estados.indexOf(limparTexto($("estado").value, 2)) < 0) falta("seu estado", $("estado"));
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) falta("um e-mail válido (ou deixe vazio)", $("email"));
+      if (!$("lgpd-fluxo") || !$("lgpd-fluxo").checked) falta("marcar a autorização LGPD do PDF", $("lgpd-fluxo"));
+    }
+    var erro = $("erro");
+    if (faltas.length){
+      erro.textContent = "Falta preencher: " + faltas.join(", ") + ".";
+      erro.classList.add("mostra");
+      erro.scrollIntoView({behavior:"smooth", block:"center"});
+      if (primeiro) setTimeout(function(){ try { primeiro.focus({preventScroll:true}); } catch(e){} }, 400);
+      return false;
+    }
+    erro.classList.remove("mostra");
+    return true;
+  }
+  document.querySelectorAll("[data-avancar]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      acordarServidorPix();
+      if (validarEtapa(etapaAtual)) irParaEtapa(Number(btn.getAttribute("data-avancar")), true);
+    });
+  });
+  document.querySelectorAll("[data-voltar]").forEach(function(btn){
+    btn.addEventListener("click", function(){ irParaEtapa(Number(btn.getAttribute("data-voltar")), true); });
+  });
+  document.querySelectorAll("#progresso button[data-ir]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var n = Number(btn.getAttribute("data-ir"));
+      if (n < etapaAtual){
+        if (etapaAtual === 4) cancelarPixPendente();
+        irParaEtapa(n, true);
+      }
+    });
+  });
+  // ---------- pagamento Pix R$ 9,90 (servidor VR; chave Mercado Pago só no servidor) ----------
+  var PIX_ORIGIN = "https://vr-cred-pix-server.onrender.com";
+  var PIX_API = PIX_ORIGIN + "/api/mei/pix";
+  var pagamentoLiberado = false, pendingHtml = null, pendingCaminho = null, pendingReprecificacao = null;
+  var paymentId = null, pollTimer = null, verificando = false, emailAtual = "";
+  var pixCodeAtual = "", pixQrBase64Atual = "", gerandoPix = false, pixGeracao = 0, pixRetryTimer = null;
+  var STORAGE_KEY = "meiSemLimitesVR";
+  // Origem do clique (?origem=bio, reel-salao, dm...): só rótulo curto do canal,
+  // sem dado pessoal. Fica salvo no aparelho e vai junto no Pix pra gente saber
+  // de onde veio cada venda — sem isso, os 7 Pix pendentes ficaram sem origem.
+  var ORIGEM_CLIQUE = (function(){
+    try {
+      var q = new URLSearchParams(window.location.search);
+      var bruto = (q.get("origem") || q.get("utm_source") || "").toLowerCase();
+      var limpo = bruto.replace(/[^a-z0-9_-]/g, "").slice(0, 30);
+      if (limpo) {
+        try { window.localStorage.setItem(STORAGE_KEY + ":origem", limpo); } catch(e){}
+        return limpo;
+      }
+      return window.localStorage.getItem(STORAGE_KEY + ":origem") || "direto";
+    } catch(e){ return "direto"; }
+  })();
+  var STATUS_AGUARDANDO = "Pix gerado ✓ Copia o código abaixo e paga no app do teu banco. Confirmamos automaticamente aqui.";
+
+  // Mesmo sistema de manter o servidor ativo: acorda o servidor do Pix assim que a
+  // página abre (enquanto a pessoa preenche as etapas ele já está de pé na hora de
+  // gerar o código) e continua pingando enquanto a página estiver aberta.
+  var ultimoPingPix = 0;
+  function acordarServidorPix(){
+    var agora = Date.now();
+    if (agora - ultimoPingPix < 45000) return;
+    ultimoPingPix = agora;
+    try {
+      fetch(PIX_ORIGIN + "/?warm=" + agora, {method:"GET", mode:"no-cors", cache:"no-store"}).catch(function(){});
+    } catch(e){}
+  }
+  acordarServidorPix();
+  setInterval(acordarServidorPix, 4 * 60 * 1000);
+  document.addEventListener("visibilitychange", function(){
+    if (!document.hidden) acordarServidorPix();
+  });
+
+
+  function storageLer(){
+    try { return JSON.parse(window.localStorage.getItem(STORAGE_KEY) || "null"); } catch(e){ return null; }
+  }
+  function storageGravar(dados){
+    try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(dados)); } catch(e){}
+  }
+  function coletarRespostas(){
+    var c = document.querySelector('input[name="cliente"]:checked');
+    var m = document.querySelector('input[name="mei"]:checked');
+    return {
+      faturamento:$("faturamento").value, despesas:$("despesas").value, retirada:$("retirada").value,
+      atividade:$("atividade").value, cliente:c ? c.value : "", mei:m ? m.value : "",
+      nome:$("nome").value, empresa:$("empresa").value, cidade:$("cidade").value, estado:$("estado").value, email:$("email").value, lgpdPdf:!!($("lgpd-fluxo") && $("lgpd-fluxo").checked), bumps:bumpsSelecionados()
+    };
+  }
+  function restaurarRespostas(r){
+    if (!r) return;
+    ["faturamento","despesas","retirada","atividade","nome","empresa","cidade","estado","email"].forEach(function(id){
+      if (r[id] != null) $(id).value = r[id];
+    });
+    document.querySelectorAll('input[name="cliente"]').forEach(function(el){ el.checked = el.value === r.cliente; });
+    document.querySelectorAll('input[name="mei"]').forEach(function(el){ el.checked = el.value === r.mei; });
+    if ($("lgpd-fluxo")) $("lgpd-fluxo").checked = !!r.lgpdPdf;
+    document.querySelectorAll(".bump-check").forEach(function(el){ el.checked = Array.isArray(r.bumps) && r.bumps.indexOf(el.value) >= 0; });
+    atualizarBumps();
+    tipoOverride = null;
+    atualizarReconhecimento();
+  }
+  function salvarEstado(extra){
+    var atual = storageLer() || {};
+    atual.respostas = coletarRespostas();
+    if (extra) for (var k in extra) atual[k] = extra[k];
+    storageGravar(atual);
+  }
+  function setPixStatus(texto, classe){
+    $("pix-status-texto").textContent = texto;
+    $("pix-status").className = "pix-status" + (classe ? " " + classe : "");
+  }
+  function mostrarPagamento(){
+    etapaAtual = 4;
+    $("erro").classList.remove("mostra");
+    $("form").style.display = "none";
+    $("resultado").classList.remove("mostra");
+    $("pagamento").hidden = false;
+    atualizarProgresso(4);
+    $("card-form").scrollIntoView({behavior:"smooth", block:"start"});
+  }
+  function mostrarResultado(){
+    if (!pendingHtml){ // voltou após pagar: recalcula a partir das respostas salvas neste aparelho
+      pagamentoLiberado = true;
+      forcarSubmit = true;
+      if ($("form").requestSubmit) $("form").requestSubmit();
+      else $("form").dispatchEvent(new Event("submit", {cancelable:true}));
+      return;
+    }
+    $("pagamento").hidden = true;
+    document.body.classList.add("pago");
+    $("resultado-vazio").style.display = "none";
+    var res = $("resultado");
+    res.innerHTML = pendingHtml;
+    res.classList.add("mostra");
+    iniciarReprecificacao();
+    ["nano","mei","simples"].forEach(function(k){
+      $("cen-" + k).classList.toggle("destaque", k === pendingCaminho || (k === "simples" && pendingCaminho === "acima"));
+    });
+    $("painel-resultado").scrollIntoView({behavior:"smooth", block:"start"});
+  }
+  function pararPolling(){
+    if (pollTimer){ clearInterval(pollTimer); pollTimer = null; }
+  }
+  function aprovarPagamento(){
+    pararPolling();
+    cancelarPixPendente();
+    pagamentoLiberado = true;
+    $("pix-copiar").disabled = true;
+    setPixStatus("Pagamento aprovado — liberando seu diagnóstico…", "aprovado");
+    setTimeout(mostrarResultado, 900);
+  }
+
+  // ---------- reprecificacao: modulo SO do resultado pos-Pix ----------
+  // O HTML do modulo nasce dentro do pendingHtml (memoria) e so entra no DOM
+  // em mostrarResultado(), depois do liberado === true do servidor.
+  function montarReprecificacaoHtml(cfg){
+    return '<section class="rp" id="reprecificacao" aria-label="Diagnóstico Reforma 2027 e reprecificação">'
+      + '<div class="diag" aria-live="polite">'
+      + '<div class="diag-topo"><span class="rp-eyebrow">Resultado liberado · estimativa</span>'
+      + '<h5>Diagnóstico <span>Reforma 2027</span></h5>'
+      + '<p id="diag-subtitulo">Com os números de ' + esc(cfg.nomeComercio) + '.</p></div>'
+      + '<div class="diag-topico"><span class="num">1</span><span><small>Tópico 1</small>Faturamento e enquadramento</span></div>'
+      + '<div class="diag-grid">'
+      + '<div class="diag-card"><small>Faturamento por ano</small><b id="diag-fat-ano">—</b><span class="sub" id="diag-fat-mes"></span></div>'
+      + '<div class="diag-card enq"><small>Enquadramento</small><b id="diag-enquadramento">—</b><span class="sub" id="diag-enq-sub"></span></div>'
+      + '</div>'
+      + '<div class="diag-bloco"><small>Teto do MEI 2027 · R$ 110.000/ano</small>'
+      + '<p class="diag-teto-txt" id="diag-teto-txt">—</p>'
+      + '<div class="rp-teto-barra" aria-hidden="true"><div class="rp-teto-fill" id="diag-teto-fill"></div></div>'
+      + '<p class="diag-teto-sub" id="diag-teto-sub"></p></div>'
+      + '<div class="diag-topico"><span class="num">2</span><span><small>Tópico 2</small>Quanto você pode pagar de imposto em 2027 — MEI ou Simples</span></div>'
+      + '<div class="diag-bloco"><small id="diag-das-rotulo">Valor do DAS</small>'
+      + '<div class="diag-das"><b id="diag-das">—</b><span>por mês<br>fixo, sem surpresa</span></div>'
+      + '<p class="diag-doc" id="diag-doc"></p></div>'
+      + '<div class="diag-topico"><span class="num">3</span><span><small>Tópico 3</small>Como economizar mais dinheiro — MEI ou Simples</span></div>'
+      + '<div class="diag-bloco"><small>Economia comparado ao CPF · 27%</small>'
+      + '<div class="diag-comp">'
+      + '<div class="diag-comp-linha"><span id="diag-comp-caminho">DAS</span><div class="diag-barra"><i id="diag-barra-das"></i></div><b id="diag-comp-das">—</b></div>'
+      + '<div class="diag-comp-linha"><span>CPF · 27%</span><div class="diag-barra cpf"><i id="diag-barra-cpf"></i></div><b id="diag-comp-cpf">—</b></div>'
+      + '</div>'
+      + '<div class="diag-economizou"><small id="diag-economizou-rotulo">Economizou</small><b id="diag-economizou">—</b><span id="diag-economizou-sub"></span></div>'
+      + '</div>'
+      + '<div class="diag-sugestao"><small>Sugestão pra o DAS ser pago pelos clientes</small>'
+      + '<div class="diag-precos"><span class="de" id="diag-preco-de">—</span><span class="seta">→</span><span class="para" id="diag-preco-para">—</span></div>'
+      + '<p id="diag-sugestao-txt"></p></div>'
+      + '<div class="diag-nota" id="diag-nota"></div>'
+      + '<div class="diag-pdf"><small>Teu diagnóstico em PDF</small>'
+      + '<p>Mesmas informações, pra guardar. Baixa automático ao liberar.</p>'
+      + '<label class="diag-lgpd" for="diag-lgpd"><input type="checkbox" id="diag-lgpd" checked><span>Autorizo usar meus dados só pra gerar o PDF (LGPD). Sem CPF/CNPJ.</span></label>'
+      + '<button type="button" class="diag-pdf-btn" id="diag-pdf-btn">Baixar meu diagnóstico em PDF</button>'
+      + '<div class="diag-pdf-status" id="diag-pdf-status">Baixando teu PDF automático… se não baixar, toca no botão.</div></div>'
+      + '</div>'
+      + '</section>';
+  }
+  function iniciarReprecificacao(){
+    var cfg = pendingReprecificacao;
+    if (!cfg || !$("reprecificacao")) return;
+    var CAMINHOS = {
+      nano:{nome:"Nano", enq:"Nano", enqSub:"abaixo da metade do teto", dasRotulo:"Valor do DAS", doc:"<b>Sem DAS.</b> Dispensa de CNPJ/nota até 31/12/2028.", aliquota:0, fixoMes:0, impostoTxt:"sem INSS",
+        nota:"Nano: sem DAS/IBS/CBS e sem INSS (benefício não anda).",
+        rec:function(n){ return "Segue no nano. Cresceu, abrimos teu MEI grátis."; }},
+      mei:{nome:"MEI", enq:"MEI", enqSub:"CNPJ com DAS fixo", dasRotulo:"Valor do DAS", doc:"<b>Em 2027, tua declaração anual (DASN) vale como documento fiscal</b> pra cliente pessoa física — sem nota por cliente. Pra empresa, emite nota.", aliquota:0, fixoMes:cfg.dasMei, impostoTxt:"DAS fixo",
+        nota:"MEI: DAS fixo, sem imposto por serviço.",
+        rec:function(n){ return "Fica no MEI, só no DAS. Olho no teto."; }},
+      simples:{nome:"Simples Nacional", enq:"Simples", enqSub:"ME no Simples Nacional", dasRotulo:"Imposto no Simples", doc:"<b>Nota fiscal</b> em cada serviço, pra pessoa física e empresa. DAS + INSS/IR estimados.", aliquota:cfg.simplesAliquota, fixoMes:cfg.simplesFixo,
+        impostoTxt:"DAS " + pct(cfg.simplesAliquota) + " + INSS/IR",
+        nota:"Simples: preço já nasce cobrindo DAS + INSS/IR.",
+        rec:function(n){ return "No Simples, preço cobre imposto + sobra."; }},
+      cpf:{nome:"MEI (abrindo agora)", enq:"MEI", enqSub:"abrindo agora, saindo do CPF", dasRotulo:"Valor do DAS no MEI", doc:"<b>Em 2027, tua declaração anual (DASN) vale como documento fiscal</b> pra cliente pessoa física — sem nota por cliente. Pra empresa, emite nota.", aliquota:0, fixoMes:cfg.dasMei, impostoTxt:"DAS fixo no MEI",
+        nota:"Conta já no MEI indicado. No CPF, a reforma aperta quem recebe tudo no CPF.",
+        rec:function(n){ return "Abre o MEI grátis com a gente e cobra certo."; }}
+    };
+    var situacao = cfg.temMei ? "mei" : (cfg.caminho === "nano" ? "nano" : "cpf");
+    var ultimoDiag = null;
+    function rpNome(){ return cfg.nomeComercio || "teu comércio"; }
+    function calcular(){
+      var c = CAMINHOS[situacao], divisor = Math.max(0.01, 1 - c.aliquota);
+      var fatAtual = cfg.fat || 0, despesas = cfg.desp || 0, sobraMes = cfg.sobraDesejada || 0;
+      var fatMinimo = (despesas + c.fixoMes) / divisor;
+      var fatRec = (despesas + sobraMes + c.fixoMes) / divisor;
+      var sobraLimpaMes = sobraMes, fatAtualMes = fatAtual;
+      var aumentoPct = fatAtual > 0 ? ((fatRec / fatAtual) - 1) * 100 : 0;
+      // ----- Diagnóstico Reforma 2027 (v10): estrutura pedida, valores dinâmicos -----
+      var impostoMes = c.fixoMes + c.aliquota * fatRec;
+      var fatAnoAtual = fatAtualMes * 12;
+      var cpf27 = fatAtualMes * 0.27; // referência IBS/CBS ilustrativa sobre faturamento bruto
+      var economia = cpf27 - impostoMes;
+      var maiorComp = Math.max(cpf27, impostoMes, 1);
+      $("diag-subtitulo").textContent = "Com os números de " + rpNome() + ".";
+      $("diag-fat-ano").textContent = brl(fatAnoAtual);
+      $("diag-fat-mes").textContent = brl(fatAtualMes) + "/mês";
+      $("diag-enquadramento").textContent = c.enq;
+      $("diag-enq-sub").textContent = c.enqSub;
+      $("diag-das-rotulo").textContent = c.dasRotulo;
+      $("diag-das").textContent = brlCent(impostoMes);
+      $("diag-doc").innerHTML = c.doc;
+      $("diag-comp-caminho").textContent = situacao === "simples" ? "Simples" : (situacao === "nano" ? "Nano" : "DAS");
+      $("diag-comp-das").textContent = brlCent(impostoMes);
+      $("diag-comp-cpf").textContent = brlCent(cpf27);
+      $("diag-barra-das").style.width = Math.max(2, (impostoMes / maiorComp) * 100) + "%";
+      $("diag-barra-cpf").style.width = Math.max(2, (cpf27 / maiorComp) * 100) + "%";
+      $("diag-economizou-rotulo").textContent = economia >= 0 ? "Economizou" : "Diferença nessa comparação";
+      $("diag-economizou").textContent = brl(Math.abs(economia));
+      $("diag-economizou-sub").textContent = (economia >= 0 ? "por mês · " + brl(economia * 12) + "/ano" : "por mês a mais que os 27%");
+      var fatAno = fatAnoAtual, pctTeto = (fatAno / TETO_MEI) * 100;
+      $("diag-teto-txt").innerHTML = pctTeto > 100
+        ? "Você <b>passou do teto</b>: " + pctTeto.toFixed(0) + "% dos R$ 110.000"
+        : "Você só bateu <b>" + pctTeto.toFixed(0) + "% do teto</b>";
+      $("diag-teto-sub").textContent = pctTeto > 100
+        ? "Passou " + brl(fatAno - TETO_MEI) + "/ano. Planeja a migração."
+        : "Faltam " + brl(TETO_MEI - fatAno) + "/ano de margem no teto 2027.";
+      var tetoFill = $("diag-teto-fill"); tetoFill.style.width = Math.min(100, Math.max(0, pctTeto)) + "%"; tetoFill.classList.toggle("perigo", pctTeto >= 90);
+      if (aumentoPct > 0.05){
+        $("diag-preco-de").textContent = "teu preço";
+        $("diag-preco-para").textContent = "+" + aumentoPct.toFixed(1).replace(".", ",") + "%";
+        $("diag-sugestao-txt").innerHTML = "DAS pago pelos clientes · faturar <b>" + brl(fatRec) + "/mês</b>";
+      } else {
+        $("diag-preco-de").textContent = "teu preço";
+        $("diag-preco-para").textContent = "manter";
+        $("diag-sugestao-txt").innerHTML = "Já cobre imposto + sobra · <b>" + brl(fatRec) + "/mês</b>";
+      }
+      $("diag-nota").textContent = "Base teto 2027 R$ 110.000 (LC 238/2026, condicionado à LOA). Hoje: R$ 81.000. CPF 27% = referência IBS/CBS, antes de créditos.";
+      ultimoDiag = {
+        nome: rpNome(), situacao: situacao, caminho: c.nome, enquadramento: c.enq, enqSub: c.enqSub,
+        dasRotulo: c.dasRotulo, impostoMes: impostoMes, fatMes: fatAtualMes, fatAno: fatAnoAtual,
+        cpf27: cpf27, economia: economia, pctTeto: pctTeto, fatRec: fatRec, fatMinimo: fatMinimo,
+        mediaAtual: null, precoRec: null, precoMinimo: null, atendimentos: 0, aumentoPct: aumentoPct,
+        sobraLimpaMes: sobraLimpaMes, doc: c.doc.replace(/<[^>]+>/g, ""), recomendacao: c.rec(rpNome()).replace(/<[^>]+>/g, ""),
+        nota: $("diag-nota").textContent
+      };
+    }
+    // ---------- PDF oficial (dados reais informados, gerado no navegador) ----------
+    function pdfEsc(t){ return String(t == null ? "" : t).replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)"); }
+    function gerarPdfDiagnostico(d){
+      var linhas = [];
+      function txt(x, y, tam, fonte, cor, t){ linhas.push(cor + " BT /" + fonte + " " + tam + " Tf " + x + " " + y + " Td (" + pdfEsc(t) + ") Tj ET"); }
+      function ret(x, y, w, h, cor){ linhas.push(cor + " " + x + " " + y + " " + w + " " + h + " re f"); }
+      function card(x, yTop, w, h){
+        var y=yTop-h, r=14;
+        linhas.push("0.039 0.110 0.204 rg 0.145 0.384 0.608 RG 1.2 w " +
+          (x+r)+" "+y+" m "+(x+w-r)+" "+y+" l "+(x+w)+" "+y+" "+(x+w)+" "+y+" "+(x+w)+" "+(y+r)+" c "+
+          (x+w)+" "+(y+h-r)+" l "+(x+w)+" "+(y+h)+" "+(x+w)+" "+(y+h)+" "+(x+w-r)+" "+(y+h)+" c "+
+          (x+r)+" "+(y+h)+" l "+x+" "+(y+h)+" "+x+" "+(y+h)+" "+x+" "+(y+h-r)+" c "+
+          x+" "+(y+r)+" l "+x+" "+y+" "+x+" "+y+" "+(x+r)+" "+y+" c h B");
+      }
+      function barra(x,y,w,pct,cor){ ret(x,y,w,9,"0.071 0.192 0.329 rg"); ret(x,y,Math.max(5,Math.min(w,w*pct/100)),9,cor); }
+      function quebra(t, max){
+        var palavras = String(t).split(/\s+/), out = [], atual = "";
+        palavras.forEach(function(w){
+          if ((atual + " " + w).trim().length > max){ if (atual) out.push(atual); atual = w; }
+          else atual = (atual + " " + w).trim();
+        });
+        if (atual) out.push(atual);
+        return out;
+      }
+      function topico(y,n,titulo){ txt(42,y,10,"F2",TEAL,n+"  ·  "+titulo.toUpperCase()); return y-14; }
+      var NAVY = "0.012 0.027 0.059 rg", TEAL = "0.098 0.827 0.773 rg", BRANCO = "1 1 1 rg",
+          SUAVE = "0.725 0.824 0.918 rg", LARANJA = "0.961 0.620 0.043 rg";
+      ret(0, 0, 595, 842, NAVY);
+      ret(0, 748, 595, 94, "0.020 0.071 0.145 rg");
+      ret(0, 748, 595, 3, TEAL);
+      txt(42, 812, 10, "F2", TEAL, "RESULTADO LIBERADO  ·  ESTIMATIVA  ·  BASE TETO 2027 R$ 110.000");
+      txt(42, 784, 27, "F2", BRANCO, "Diagnóstico Reforma 2027");
+      txt(42, 764, 12, "F1", SUAVE, "Com os números de " + d.nome + "  ·  " + new Date().toLocaleDateString("pt-BR"));
+      var y = topico(728,"1","Faturamento e enquadramento");
+      card(42,y,250,82); card(303,y,250,82);
+      txt(58,y-24,8,"F2",SUAVE,"FATURAMENTO POR ANO");
+      txt(58,y-52,21,"F2",BRANCO,brl(d.fatAno));
+      txt(58,y-69,9,"F1",SUAVE,brl(d.fatMes)+"/mês mantendo o ritmo");
+      txt(319,y-24,8,"F2",SUAVE,"ENQUADRAMENTO");
+      txt(319,y-52,21,"F2",TEAL,d.enquadramento);
+      txt(319,y-69,9,"F1",SUAVE,d.enqSub);
+      y -= 96;
+      card(42,y,511,82);
+      txt(58,y-24,8,"F2",SUAVE,"TETO DO MEI 2027 · R$ 110.000/ANO");
+      txt(58,y-50,16,"F2",BRANCO,d.pctTeto>100?"Você passou do teto: "+d.pctTeto.toFixed(0)+"%":"Você só bateu "+d.pctTeto.toFixed(0)+"% do teto");
+      barra(58,y-68,479,d.pctTeto,d.pctTeto>=90?LARANJA:TEAL);
+      y -= 106;
+      y = topico(y,"2","Quanto você pode pagar de imposto em 2027 — MEI ou Simples");
+      card(42,y,511,100);
+      txt(58,y-24,8,"F2",SUAVE,d.dasRotulo.toUpperCase());
+      txt(58,y-56,26,"F2",TEAL,brlCent(d.impostoMes));
+      txt(430,y-48,10,"F1",SUAVE,"por mês");
+      txt(430,y-62,10,"F1",SUAVE,"fixo, sem surpresa");
+      quebra(d.doc,84).slice(0,2).forEach(function(l,i){ txt(58,y-76-i*12,9,"F1",SUAVE,l); });
+      y -= 112;
+      y = topico(y,"3","Como economizar mais dinheiro — MEI ou Simples");
+      card(42,y,511,142);
+      txt(58,y-24,8,"F2",SUAVE,"ECONOMIA COMPARADO AO CPF · 27% (ESTIMATIVA)");
+      var rotuloComp=(d.situacao==="simples"?"Simples":d.situacao==="nano"?"Nano":"DAS");
+      var maior=Math.max(d.cpf27,d.impostoMes,1);
+      txt(58,y-48,11,"F2",BRANCO,rotuloComp);
+      barra(150,y-52,250,(d.impostoMes/maior)*100,TEAL);
+      txt(455,y-48,11,"F2",BRANCO,brlCent(d.impostoMes));
+      txt(58,y-72,11,"F2",BRANCO,"CPF · 27%");
+      barra(150,y-76,250,(d.cpf27/maior)*100,LARANJA);
+      txt(455,y-72,11,"F2",BRANCO,brlCent(d.cpf27));
+      card(58,y-88,479,44);
+      txt(238,y-104,8,"F2",TEAL,(d.economia>=0?"ECONOMIZOU":"DIFERENÇA"));
+      txt(190,y-124,20,"F2",BRANCO,brl(Math.abs(d.economia))+" /mês");
+      y -= 156;
+      card(42,y,511,104);
+      txt(58,y-24,8,"F2",TEAL,"SUGESTÃO PRA O DAS SER PAGO PELOS CLIENTES");
+      if(d.aumentoPct>0.05){
+        txt(58,y-58,24,"F2",BRANCO,"teu preço  +"+d.aumentoPct.toFixed(1).replace(".",",")+"%");
+        txt(58,y-78,10,"F1",SUAVE,"DAS pago pelos clientes · faturar "+brl(d.fatRec)+"/mês");
+      }else{
+        txt(58,y-58,24,"F2",BRANCO,"manter o preço");
+        txt(58,y-78,10,"F1",SUAVE,"Já cobre imposto + sobra · "+brl(d.fatRec)+"/mês");
+      }
+      quebra(d.recomendacao,82).slice(0,1).forEach(function(l){ txt(58,y-94,10,"F1",SUAVE,l); });
+      y -= 128;
+      quebra("Base teto 2027 R$ 110.000 (LC 238/2026, condicionado à LOA 2027). Em 2026 vale R$ 81.000. CPF 27% = referência IBS/CBS, antes de créditos. Não é IR. Não substitui contador.",96)
+        .slice(0,3).forEach(function(l,i){ txt(42,y-i*12,8.5,"F1",SUAVE,l); });
+      txt(42,34,9,"F2",TEAL,"MEI SEM LIMITES");
+      txt(492,34,9,"F2",TEAL,"VR CRED");
+      var conteudo = linhas.join("\n");
+      var objetos = [
+        "<< /Type /Catalog /Pages 2 0 R >>",
+        "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+        "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>",
+        null,
+        "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>",
+        "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>"
+      ];
+      function bytesLatin1(str){
+        var out = new Uint8Array(str.length);
+        for (var i = 0; i < str.length; i++){
+          var c = str.charCodeAt(i);
+          out[i] = c === 8212 ? 151 : c === 8211 ? 150 : c === 8226 ? 149 : c === 8594 ? 62 : (c < 256 ? c : 63);
+        }
+        return out;
+      }
+      var streamBytes = bytesLatin1(conteudo);
+      objetos[3] = "<< /Length " + streamBytes.length + " >>\nstream\n" + conteudo + "\nendstream";
+      var pdf = "%PDF-1.4\n", offsets = [];
+      objetos.forEach(function(obj, i){
+        offsets.push(bytesLatin1(pdf).length);
+        pdf += (i + 1) + " 0 obj\n" + obj + "\nendobj\n";
+      });
+      var xrefPos = bytesLatin1(pdf).length;
+      pdf += "xref\n0 " + (objetos.length + 1) + "\n0000000000 65535 f \n";
+      offsets.forEach(function(o){ pdf += ("0000000000" + o).slice(-10) + " 00000 n \n"; });
+      pdf += "trailer\n<< /Size " + (objetos.length + 1) + " /Root 1 0 R >>\nstartxref\n" + xrefPos + "\n%%EOF";
+      return new Blob([bytesLatin1(pdf)], {type: "application/pdf"});
+    }
+    var lgpd = $("diag-lgpd"), pdfBtn = $("diag-pdf-btn"), pdfStatus = $("diag-pdf-status");
+    var pdfAutoTentado = false;
+    function baixarPdfDiagnostico(automatico){
+      if (!lgpd || !lgpd.checked || !ultimoDiag) return false;
+      try {
+        var blob = gerarPdfDiagnostico(ultimoDiag);
+        var nomeArq = "diagnostico-reforma-2027-" + ultimoDiag.nome.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40) + ".pdf";
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url; a.download = nomeArq || "diagnostico-reforma-2027.pdf";
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+        pdfStatus.textContent = automatico
+          ? "PDF baixando automático. Se o navegador bloquear, toca no botão acima."
+          : "PDF gerado. Confere nos downloads.";
+        return true;
+      } catch(e){
+        pdfStatus.textContent = "Não baixou automático. Toca no botão pra baixar.";
+        return false;
+      }
+    }
+    if (lgpd && pdfBtn){
+      // consentimento veio da etapa 3; sem ele, nada de auto-download
+      var consentiuNoFluxo = !!($("lgpd-fluxo") && $("lgpd-fluxo").checked);
+      lgpd.checked = consentiuNoFluxo;
+      pdfBtn.disabled = !consentiuNoFluxo;
+      if (!consentiuNoFluxo) pdfStatus.textContent = "Marca a caixinha pra liberar o PDF.";
+      lgpd.addEventListener("change", function(){
+        pdfBtn.disabled = !lgpd.checked;
+        pdfStatus.textContent = lgpd.checked ? "Liberado: toca pra baixar." : "Marca a caixinha pra liberar.";
+      });
+      pdfBtn.addEventListener("click", function(){ baixarPdfDiagnostico(false); });
+    }
+    calcular();
+    // Download automatico pos-Pix (1 tentativa): navegador pode bloquear sem
+    // gesto da pessoa; o botao acima fica como fallback sempre visivel.
+    if (lgpd && lgpd.checked && !pdfAutoTentado){
+      pdfAutoTentado = true;
+      setTimeout(function(){ baixarPdfDiagnostico(true); }, 700);
+    }
+  }
+
+  function fetchComTimeout(url, opcoes, ms){
+    opcoes = opcoes || {};
+    if (window.AbortController){
+      var ctrl = new AbortController();
+      opcoes.signal = ctrl.signal;
+      var t = setTimeout(function(){ ctrl.abort(); }, ms);
+      return fetch(url, opcoes).then(function(r){ clearTimeout(t); return r; },
+                                     function(e){ clearTimeout(t); throw e; });
+    }
+    return fetch(url, opcoes);
+  }
+  function exibirPix(qrCode, qrBase64){
+    pixCodeAtual = qrCode || "";
+    if (qrBase64 !== undefined) pixQrBase64Atual = qrBase64 || "";
+    qrBase64 = pixQrBase64Atual;
+    var btn = $("pix-copiar");
+    btn.disabled = !pixCodeAtual;
+    btn.textContent = pixCodeAtual ? "Copiar código Pix" : "Gerando seu Pix…";
+    var campo = $("pix-codigo");
+    campo.hidden = false;
+    campo.value = pixCodeAtual;
+    $("pix-codigo-rotulo").textContent = pixCodeAtual ? "Teu código Pix está aqui — copia e cola no banco" : "Gerando teu código Pix…";
+    var img = $("pix-qr");
+    if (pixCodeAtual && qrBase64){
+      img.src = "data:image/png;base64," + qrBase64;
+      img.hidden = false;
+      $("pix-qr-legenda").hidden = false;
+    } else { img.hidden = true; img.removeAttribute("src"); $("pix-qr-legenda").hidden = true; }
+  }
+  // Saiu da etapa Pix (ou pagou): cancela geração/retry em andamento e o polling.
+  // Ao voltar pelo envio, o Pix válido é reconferido ou um novo é gerado sozinho.
+  function cancelarPixPendente(){
+    pixGeracao++;
+    gerandoPix = false;
+    if (pixRetryTimer){ clearTimeout(pixRetryTimer); pixRetryTimer = null; }
+    pararPolling();
+  }
+
+  // ---------- order bumps (preview): total = 9,90 + selecionados ----------
+  var BUMP_CATALOGO = {
+    "guia-das-calendario": {rotulo:"Guia DAS + calendário fiscal 2027", centavos:990},
+    "planilha-precificacao": {rotulo:"Planilha de precificação", centavos:2990}
+  };
+  function bumpsSelecionados(){
+    return Array.prototype.slice.call(document.querySelectorAll(".bump-check:checked"))
+      .map(function(el){ return el.value; })
+      .filter(function(id){ return !!BUMP_CATALOGO[id]; });
+  }
+  function totalCentavos(){
+    return 990 + bumpsSelecionados().reduce(function(t,id){ return t + BUMP_CATALOGO[id].centavos; }, 0);
+  }
+  function brlCentavos(c){ return "R$ " + (c/100).toFixed(2).replace(".", ","); }
+  function atualizarBumps(){
+    var ids = bumpsSelecionados(), total = totalCentavos();
+    var linhas = '<div><span>Diagnóstico MEI Sem Limites</span><span>R$ 9,90</span></div>';
+    ids.forEach(function(id){
+      linhas += '<div><span>+ ' + BUMP_CATALOGO[id].rotulo + '</span><span>' + brlCentavos(BUMP_CATALOGO[id].centavos) + '</span></div>';
+    });
+    if ($("bumps-linhas")) $("bumps-linhas").innerHTML = linhas;
+    if ($("bumps-total-valor")) $("bumps-total-valor").textContent = brlCentavos(total);
+    if ($("btn-gerar-pix")) $("btn-gerar-pix").textContent = "Ver meu diagnóstico · Pix de " + brlCentavos(total) + " →";
+    if ($("pix-valor-total")) $("pix-valor-total").textContent = brlCentavos(total);
+    if ($("pix-confere-valor")) $("pix-confere-valor").textContent = brlCentavos(total);
+    if ($("pix-itens")) $("pix-itens").textContent = ids.length
+      ? "Diagnóstico + " + ids.map(function(id){ return BUMP_CATALOGO[id].rotulo; }).join(" + ") + " — um Pix só."
+      : "Pagamento único no Pix. Sem mensalidade, sem cobrança depois.";
+  }
+  document.querySelectorAll(".bump-check").forEach(function(el){
+    el.addEventListener("change", function(){ atualizarBumps(); salvarEstado({}); });
+  });
+  atualizarBumps();
+  function montarPayloadPix(){
+    var clienteEl = document.querySelector('input[name="cliente"]:checked');
+    var meiEl = document.querySelector('input[name="mei"]:checked');
+    var retiradaValor = String($("retirada").value).trim() === "" ? null : numero($("retirada").value);
+    return {
+      email: emailAtual || limparTexto($("email").value, 120),
+      cliente: {
+        nome: limparTexto($("nome").value, 60),
+        empresa: limparTexto($("empresa").value, 60),
+        atividade: limparTexto($("atividade").value, 80),
+        faturamento: numero($("faturamento").value),
+        despesas: numero($("despesas").value),
+        retirada: retiradaValor,
+        cidade: limparTexto($("cidade").value, 60),
+        uf: limparTexto($("estado").value, 2),
+        tipo_cliente: clienteEl ? clienteEl.value : "",
+        ja_mei: meiEl ? meiEl.value === "sim" : false,
+        origem: ORIGEM_CLIQUE,
+        bumps: bumpsSelecionados()
+      }
+    };
+  }
+  // Gera o Pix e, se falhar (servidor acordando, rede), tenta de novo sozinho com
+  // espera crescente — sem botão de retry: o status só informa o que está rolando.
+  function gerarPix(tentativa){
+    if (gerandoPix || pagamentoLiberado) return;
+    tentativa = tentativa || 0;
+    gerandoPix = true;
+    var geracao = pixGeracao;
+    exibirPix("");
+    setPixStatus(tentativa === 0
+      ? "Gerando seu Pix de " + brlCentavos(totalCentavos()) + "…"
+      : "Servidor de pagamento acordando — tentando gerar seu Pix de novo automaticamente. Nada foi cobrado.");
+    var avisoLento = setTimeout(function(){
+      if (geracao === pixGeracao)
+        setPixStatus("Acordando o servidor de pagamento — pode levar até 1 minuto. Aguarde nesta tela, nada foi cobrado.");
+    }, 8000);
+    var payloadPix = montarPayloadPix();
+    pixFingerprint = JSON.stringify(payloadPix.cliente);
+    fetchComTimeout(PIX_API, {
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify(payloadPix)
+    }, 90000).then(function(r){
+      clearTimeout(avisoLento);
+      if (!r.ok) throw new Error("http " + r.status);
+      return r.json();
+    }).then(function(d){
+      if (!d || !d.payment_id || !d.qr_code) throw new Error("resposta incompleta");
+      if (geracao !== pixGeracao) return; // pessoa voltou pra editar: descarta este Pix
+      gerandoPix = false;
+      paymentId = String(d.payment_id);
+      salvarEstado({payment_id:paymentId, qr_code:d.qr_code, qr_code_base64:d.qr_code_base64 || "", pix_fingerprint:pixFingerprint});
+      exibirPix(d.qr_code, d.qr_code_base64);
+      setPixStatus(STATUS_AGUARDANDO);
+      iniciarPolling();
+    }).catch(function(){
+      clearTimeout(avisoLento);
+      if (geracao !== pixGeracao || pagamentoLiberado) return;
+      gerandoPix = false;
+      acordarServidorPix();
+      var espera = Math.min(3000 * Math.pow(1.6, tentativa), 20000);
+      setPixStatus("Servidor de pagamento acordando — tentando gerar seu Pix de novo automaticamente. Nada foi cobrado.");
+      pixRetryTimer = setTimeout(function(){
+        pixRetryTimer = null;
+        if (geracao === pixGeracao && etapaAtual === 4) gerarPix(tentativa + 1);
+      }, espera);
+    });
+  }
+  // Confirmação 100% automática por polling invisível (sem botão "já paguei").
+  function verificarPagamento(){
+    if (!paymentId || verificando || pagamentoLiberado) return;
+    verificando = true;
+    var idConferido = paymentId;
+    fetchComTimeout(PIX_API + "/" + encodeURIComponent(idConferido), {method:"GET"}, 30000)
+      .then(function(r){ if (!r.ok) throw new Error("http " + r.status); return r.json(); })
+      .then(function(d){
+        verificando = false;
+        if (idConferido !== paymentId || pagamentoLiberado) return;
+        if (d && d.liberado === true){ aprovarPagamento(); return; }
+        var st = String((d && d.status) || "").toLowerCase();
+        if (st === "expired" || st === "cancelled" || st === "canceled" || st === "rejected"){
+          // Pix expirou/recusado: gera um novo sozinho, sem botão.
+          pararPolling();
+          paymentId = null;
+          salvarEstado({payment_id:null, qr_code:"", qr_code_base64:""});
+          setPixStatus("Esse Pix expirou — gerando um novo automaticamente…");
+          gerarPix();
+          return;
+        }
+        setPixStatus(STATUS_AGUARDANDO);
+      })
+      .catch(function(){
+        verificando = false;
+        // Falha de rede/servidor acordando: o polling continua e o Pix segue válido.
+        if (idConferido === paymentId && !pagamentoLiberado) setPixStatus(STATUS_AGUARDANDO);
+      });
+  }
+  function iniciarPolling(){
+    pararPolling();
+    pollTimer = setInterval(verificarPagamento, 4000);
+  }
+  $("pix-copiar").addEventListener("click", function(){
+    var btn = $("pix-copiar");
+    if (!pixCodeAtual) return;
+    function feito(){
+      btn.textContent = "Copiado ✓ — agora cola no app do banco";
+      setTimeout(function(){ if (pixCodeAtual && !pagamentoLiberado) btn.textContent = "Copiar código Pix"; }, 2500);
+    }
+    function fallback(){
+      var campo = document.createElement("textarea");
+      campo.value = pixCodeAtual;
+      campo.setAttribute("readonly", "");
+      campo.style.position = "fixed";
+      campo.style.opacity = "0";
+      document.body.appendChild(campo);
+      campo.select();
+      try { document.execCommand("copy"); } catch(e){}
+      document.body.removeChild(campo);
+      feito();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(pixCodeAtual).then(feito, fallback);
+    } else { fallback(); }
+  });
+  // voltou pra página com Pix gerado: restaura respostas e reconfere no servidor antes de liberar
+  (function retomarPagamento(){
+    var salvo = storageLer();
+    if (!salvo || !salvo.payment_id) return;
+    restaurarRespostas(salvo.respostas);
+    emailAtual = (salvo.respostas && salvo.respostas.email) || "";
+    pixFingerprint = salvo.pix_fingerprint || null;
+    mostrarPagamento();
+    if (salvo.qr_code){
+      paymentId = String(salvo.payment_id);
+      exibirPix(salvo.qr_code, salvo.qr_code_base64);
+      setPixStatus("Você já tinha um Pix gerado — conferindo se o pagamento caiu…");
+      verificarPagamento();
+      iniciarPolling();
+    } else {
+      paymentId = null;
+      gerarPix();
+    }
+  })();
+
+  $("form").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    acordarServidorPix();
+    if (!forcarSubmit && etapaAtual < 3){ // Enter nas etapas 1-2 só avança
+      if (validarEtapa(etapaAtual)) irParaEtapa(etapaAtual + 1, true);
+      return;
+    }
+    if (!forcarSubmit && etapaAtual === 3 && !validarEtapa(3)) return;
+    forcarSubmit = false;
+    var erro = $("erro");
+    var nome = limparTexto($("nome").value, 60);
+    var empresa = limparTexto($("empresa").value, 60);
+    var atividade = limparTexto($("atividade").value, 80);
+    var rec = tipoOverride || reconhecer(atividade);
+    var tipo = rec.tipo;
+    var transporte = !!rec.transporte;
+    var fatorR = tipo === "servicos-tecnicos" ? "nao-sei" : "nao"; // automático: o consultor confirma o Fator R
+    var cidade = limparTexto($("cidade").value, 60);
+    var email = limparTexto($("email").value, 120);
+    var estado = limparTexto($("estado").value, 2);
+    var fat = numero($("faturamento").value);
+    var desp = numero($("despesas").value);
+    var retiradaRaw = String($("retirada").value).trim();
+    var retiradaInformada = retiradaRaw === "" ? NaN : numero(retiradaRaw);
+    var clienteEl = document.querySelector('input[name="cliente"]:checked');
+    var meiEl = document.querySelector('input[name="mei"]:checked');
+    var estados = ["AC","AL","AP","AM","BA","CE","DF","ES","GO","MA","MT","MS","MG","PA","PB","PR","PE","PI","RJ","RN","RS","RO","RR","SC","SP","SE","TO"];
+
+    var faltas = [], primeiroFalta = null;
+    function falta(rotulo, el){
+      faltas.push(rotulo);
+      var campo = el && el.closest ? el.closest(".campo") : null;
+      if (campo) campo.classList.add("invalido");
+      if (!primeiroFalta && el) primeiroFalta = el;
+    }
+    document.querySelectorAll("#form .campo.invalido").forEach(function(c){ c.classList.remove("invalido"); });
+    if (isNaN(fat) || fat <= 0) falta("o faturamento mensal", $("faturamento"));
+    if (isNaN(desp)) falta("as despesas mensais (pode ser 0)", $("despesas"));
+    if (retiradaRaw !== "" && (isNaN(retiradaInformada) || retiradaInformada <= 0)) falta("quanto quer tirar por mês", $("retirada"));
+    if (retiradaRaw === "" && !isNaN(fat) && !isNaN(desp) && fat - desp <= 0) falta("quanto quer tirar por mês (suas despesas já passam do faturamento)", $("retirada"));
+    if (!atividade) falta("com o que você trabalha", $("atividade"));
+    if (!clienteEl) falta("para quem você vende", document.querySelector('input[name="cliente"]'));
+    if (!meiEl) falta("se você já tem MEI", document.querySelector('input[name="mei"]'));
+    if (!nome) falta("seu nome", $("nome"));
+    if (!cidade) falta("sua cidade", $("cidade"));
+    if (estados.indexOf(estado) < 0) falta("seu estado", $("estado"));
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) falta("um e-mail válido (ou deixe vazio)", $("email"));
+    if (faltas.length){
+      erro.textContent = "Falta preencher: " + faltas.join(", ") + ".";
+      erro.classList.add("mostra");
+      if (primeiroFalta){
+        primeiroFalta.scrollIntoView({behavior:"smooth", block:"center"});
+        setTimeout(function(){ try { primeiroFalta.focus({preventScroll:true}); } catch(e){} }, 450);
+      } else {
+        erro.scrollIntoView({behavior:"smooth", block:"center"});
+      }
+      return;
+    }
+    erro.classList.remove("mostra");
+
+    var cliente = clienteEl.value;
+    var temMei = meiEl.value === "sim";
+    var info = TIPOS[tipo];
+    var anual = fat * 12;                       // estimativa mantendo o ritmo atual
+    var receitaTeste = transporte ? anual * 0.25 : anual; // art. 26, §10: 25% p/ motorista/entregador
+    var sobra = fat - desp;
+    var margem = fat > 0 ? (sobra / fat) * 100 : 0;
+    var retirada = isNaN(retiradaInformada) ? sobra : retiradaInformada;
+
+    // Quem se enquadra pelo faturamento estimado (atividade permitida e impedimentos o consultor confirma)
+    var nanoEnquadra = !temMei && receitaTeste < CORTE_NANO;
+    var meiEnquadra = anual <= TETO_MEI;
+    var simplesEnquadra = anual <= LIMITE_SIMPLES;
+    var limiteLucroIsentoMes = fat * info.presuncao; // sem escrituração, equivalente mensal
+    var alvoFatorR = Math.ceil((fat * 28) / 100 - 0.001); // pró-labore alvo p/ folha de 28% (só o sócio)
+
+    function anexoSimples(prolabore){
+      if (tipo === "servicos-tecnicos" && fatorR === "sim")
+        return prolabore * 100 >= fat * 28 - 0.01 ? "III" : "V";
+      return info.anexo;
+    }
+    function custoSimples(prolabore){
+      var simples = calcSimples(anexoSimples(prolabore), fat);
+      var lucro = Math.max(0, retirada - prolabore);
+      var inss = inssSocio(prolabore);
+      var irrf = irrfProlabore(prolabore);
+      var retencao = lucro > 50000 ? lucro * 0.10 : 0; // Lei 15.270/2025
+      var patronal = tipo === "anexo-iv" ? prolabore * 0.20 : 0; // CPP fora do DAS só no Anexo IV
+      return {
+        prolabore:prolabore, lucro:lucro, simples:simples, das:simples ? simples.das : 0,
+        inss:inss, irrf:irrf, retencao:retencao, patronal:patronal,
+        total:(simples ? simples.das : 0) + inss + irrf + retencao + patronal,
+        liquido:retirada - inss - irrf - retencao
+      };
+    }
+    var otimo = null, tudoProlabore = null, custoMinimo = null, custoAlvo = null;
+    if (simplesEnquadra){
+      var candidatos = [Math.min(SM, retirada), Math.min(5000, retirada), Math.min(TETO_INSS, retirada), retirada];
+      if (fatorR === "sim") candidatos.push(Math.min(alvoFatorR, retirada));
+      if (retirada > 50000) candidatos.push(retirada - 50000);
+      candidatos.forEach(function(p){
+        if (p <= 0) return;
+        var c = custoSimples(p);
+        if (!otimo || c.total < otimo.total - 0.005 || (Math.abs(c.total - otimo.total) <= 0.005 && p < otimo.prolabore)) otimo = c;
+      });
+      custoMinimo = custoSimples(Math.min(SM, retirada));
+      if (fatorR === "sim" && alvoFatorR <= retirada) custoAlvo = custoSimples(alvoFatorR);
+      tudoProlabore = custoSimples(retirada);
+    }
+    var simplesIII = simplesEnquadra ? calcSimples("III", fat) : null;
+    var simplesV = simplesEnquadra ? calcSimples("V", fat) : null;
+    var fatorIncerto = tipo === "servicos-tecnicos" && fatorR === "nao-sei";
+
+    var caminho, titulo, resumo, passos, aviso = "";
+    if (temMei && anual > TETO_MEI){
+      caminho = "acima";
+      titulo = "Você já passou do teto do MEI";
+      resumo = "Receita estimada de " + brl(anual) + "/ano, acima do teto do MEI. Compare os valores abaixo e planeje a migração antes que vire multa.";
+      passos = [
+        "Conferir quanto já faturou no ano e a receita da mesma atividade no CPF, que também conta no limite.",
+        "Simular com o consultor a migração para ME no Simples Nacional.",
+        "Reprecificar: com imposto por fora na reforma, preço antigo come sua margem."
+      ];
+    } else if (temMei){
+      caminho = "mei";
+      titulo = "Você já está no caminho do MEI";
+      resumo = "Receita estimada de " + brl(anual) + "/ano, dentro do teto do MEI. Veja abaixo seu DAS, o Simples e como tirar seu dinheiro.";
+      passos = [
+        "Manter o DAS de " + brlCent(info.dasMei) + "/mês em dia e a declaração anual.",
+        "Emitir nota para empresas e separar a conta do negócio da pessoal.",
+        "Acompanhar o limite e planejar a migração com o consultor antes de estourar."
+      ];
+      if (anual > TETO_MEI * 0.85) aviso = "<b>Zona de atenção:</b> você já está acima de 85% do teto do MEI. Vale planejar o próximo passo agora, sem esperar estourar o limite.";
+    } else if (receitaTeste < CORTE_NANO){
+      caminho = "nano";
+      titulo = "Seu caminho provável: nanoempreendedor";
+      resumo = "Receita estimada de " + brl(anual) + "/ano" + (transporte ? " (no teste do nano contam 25%: " + brl(receitaTeste) + "/ano)" : "") + ", abaixo da metade do teto do MEI. Compare com MEI e Simples abaixo.";
+      passos = [
+        "Confirmar com o consultor atividade permitida e impedimentos — são condições do nano.",
+        "Separar o dinheiro do negócio e guardar comprovantes (IR e INSS seguem as regras de sempre).",
+        "Se vender para empresas ou crescer, reavaliar o MEI: CNPJ e nota abrem portas."
+      ];
+      if (cliente !== "Cliente final (pessoa física)")
+        aviso = "<b>Você vende para empresas:</b> mesmo dispensado de nota até 2028, empresa cliente pode preferir quem emite documento para aproveitar crédito de IBS/CBS. Vale comparar com o MEI na conversa com o consultor.";
+    } else if (anual <= TETO_MEI){
+      caminho = "mei";
+      titulo = "Seu caminho provável: MEI";
+      resumo = "Receita estimada de " + brl(anual) + "/ano: passou do nano e cabe no MEI. Veja quanto pagaria em cada caminho e como tirar seu dinheiro.";
+      passos = [
+        "Confirmar ocupação permitida e impedimentos com o consultor.",
+        "Abrir o MEI e separar conta, Pix e controle do negócio.",
+        "Emitir nota para empresas e manter o DAS de " + brlCent(info.dasMei) + "/mês em dia."
+      ];
+      if (anual < 55000)
+        aviso = "<b>Base 2027:</b> teto do MEI de R$ 110.000 e corte do nano de R$ 55.000 pela LC 238/2026, condicionados ao Orçamento da União (LOA 2027). Em 2026 vale R$ 81.000.";
+      if (cliente === "Cliente final (pessoa física)" && !aviso)
+        aviso = "<b>Vendendo só para cliente final</b>, o ganho do MEI é organização, custo fixo previsível, previdência e poder comprar de fornecedor como empresa — não é só a reforma.";
+    } else {
+      caminho = "acima";
+      titulo = "Acima do MEI: compare o Simples";
+      resumo = "Receita estimada de " + brl(anual) + "/ano, acima do teto do MEI. Veja o DAS do Simples e o pró-labore ideal abaixo.";
+      passos = [
+        "Levantar com o consultor atividade, despesas reais e para quem você vende.",
+        "Não deixar para 2027: pessoa física contribuinte do IBS/CBS precisará de cadastro e nota.",
+        "Reprecificar com imposto por fora para a reforma não sair da sua margem."
+      ];
+    }
+
+    if (rec.regulamentada)
+      aviso = "<b>Profissão regulamentada:</b> MEI e nanoempreendedor podem não se aplicar à sua atividade. Os valores abaixo são referência de comparação — o consultor confirma o desenho certo para você." + (aviso ? " " + aviso : "");
+    var pctRegua = Math.max(3, Math.min(97, (anual / (TETO_MEI * 1.6)) * 100));
+    var primeiroNome = nome.split(" ")[0];
+
+    // ----- cards por caminho, item a item: só quem se enquadra mostra valor -----
+    function item(rotulo, valor, conferir){
+      return '<div class="item"><span>' + rotulo + '</span><b' + (conferir ? ' class="a-conferir"' : "") + ">" + valor + "</b></div>";
+    }
+    function cabeca(tituloCard, destaque, sub){
+      return '<div class="cabeca"><h5>' + tituloCard + "</h5>"
+        + (destaque ? '<span class="selo-caminho">Seu caminho provável</span>' : "") + "</div>"
+        + (sub ? '<p class="sub-cenario">' + sub + "</p>" : "");
+    }
+    var pfEnquadra = !temMei && !nanoEnquadra; // PF contribuinte do IBS/CBS: CNPJ técnico a partir de 2027
+
+    var cardNano = '<div class="cenario-card' + (caminho === "nano" ? " destaque" : "") + '">'
+      + cabeca("Nanoempreendedor", caminho === "nano", nanoEnquadra ? "Trabalhando no CPF, abaixo da metade do teto do MEI." : "")
+      + (nanoEnquadra
+          ? '<div class="itens">'
+            + item("DAS", "R$ 0,00")
+            + item("CBS + IBS", "R$ 0,00")
+            + item("IR / carnê-leão", "a calcular", true)
+            + item("INSS autônomo", "conforme o plano", true)
+            + "</div>"
+            + '<div class="total-linha"><span>Total / mês</span><b>R$ 0,00</b></div>'
+            + '<p class="nota-total">Só de DAS e CBS/IBS. IR e INSS, se devidos, à parte.</p>'
+          : '<div class="nao-enquadra">Não se enquadra</div>')
+      + "</div>";
+
+    var meiInss = tipo === "transporte-carga" ? 194.52 : 81.05;
+    var meiIcms = (tipo === "comercio" || tipo === "industria" || tipo === "transporte-carga") ? 1 : 0;
+    var meiIss = meiIcms ? 0 : 5;
+    var cardMei = '<div class="cenario-card' + (caminho === "mei" ? " destaque" : "") + '">'
+      + cabeca("MEI", caminho === "mei", meiEnquadra ? "CNPJ com DAS fixo. Sem pró-labore obrigatório: sua retirada é lucro." : "")
+      + (meiEnquadra
+          ? '<div class="itens">'
+            + item(tipo === "transporte-carga" ? "INSS do DAS (MEI caminhoneiro, 12% do salário mínimo)" : "INSS do DAS (5% do salário mínimo)", brlCent(meiInss))
+            + (meiIcms ? item("ICMS do DAS", brlCent(meiIcms)) : "")
+            + (meiIss ? item("ISS do DAS", brlCent(meiIss)) : "")
+            + item("Pró-labore obrigatório", "não tem", true)
+            + item("Retirada como lucro", brlCent(retirada))
+            + item("Lucro isento sem escrituração, até", brlCent(limiteLucroIsentoMes) + "/mês")
+            + "</div>"
+            + '<div class="total-linha"><span>Total / mês</span><b>' + brlCent(info.dasMei) + "</b></div>"
+            + '<p class="nota-total">Só o DAS' + (tipo === "transporte-carga" ? " · ISS pode mudar conforme o trajeto" : "") + ".</p>"
+          : '<div class="nao-enquadra">Não se enquadra</div>')
+      + "</div>";
+
+    var cardSimples = '<div class="cenario-card' + (caminho === "acima" ? " destaque" : "") + '">'
+      + cabeca("Simples Nacional (ME)", caminho === "acima",
+          simplesEnquadra ? "Empresa no Simples, com pró-labore no ponto ótimo estimado." : "");
+    if (!simplesEnquadra){
+      cardSimples += '<div class="nao-enquadra">Não se enquadra</div>';
+    } else if (fatorIncerto){
+      var totalMin = simplesIII.das + otimo.inss + otimo.irrf + otimo.patronal + otimo.retencao;
+      var totalMax = simplesV.das + otimo.inss + otimo.irrf + otimo.patronal + otimo.retencao;
+      cardSimples += '<div class="itens">'
+        + item("DAS (" + pct(simplesIII.efetiva) + " a " + pct(simplesV.efetiva) + " sobre " + brl(fat) + ", Anexo III ou V)",
+               brlCent(simplesIII.das) + " a " + brlCent(simplesV.das))
+        + item("Pró-labore (ponto ótimo estimado)", brlCent(otimo.prolabore))
+        + item("INSS do pró-labore (11%)", brlCent(otimo.inss))
+        + item("IRRF do pró-labore", brlCent(otimo.irrf))
+        + item("Lucro (resto da retirada, sem INSS)", brlCent(otimo.lucro))
+        + item("Lucro isento sem escrituração, até", brlCent(limiteLucroIsentoMes) + "/mês")
+        + "</div>"
+        + '<div class="total-linha"><span>Total / mês</span><b class="menor">' + brlCent(totalMin) + " a " + brlCent(totalMax) + "</b></div>"
+        + '<p class="nota-total">DAS + INSS + IR do pró-labore. Depende do Fator R.</p>';
+    } else {
+      cardSimples += '<div class="itens">'
+        + item("DAS (" + pct(otimo.simples.efetiva) + " sobre " + brl(fat) + ", Anexo " + otimo.simples.anexo + " · " + otimo.simples.faixa + "ª faixa)",
+               brlCent(otimo.das))
+        + item("Pró-labore (ponto ótimo estimado)", brlCent(otimo.prolabore))
+        + item("INSS do pró-labore (11%)", brlCent(otimo.inss))
+        + item("IRRF do pró-labore", brlCent(otimo.irrf))
+        + (otimo.patronal > 0 ? item("CPP patronal fora do DAS (Anexo IV, 20%)", brlCent(otimo.patronal)) : "")
+        + (otimo.retencao > 0 ? item("Retenção sobre o lucro (10%)", brlCent(otimo.retencao)) : "")
+        + item("Lucro (resto da retirada, sem INSS)", brlCent(otimo.lucro))
+        + item("Lucro isento sem escrituração, até", brlCent(limiteLucroIsentoMes) + "/mês")
+        + "</div>"
+        + '<div class="total-linha"><span>Total / mês</span><b>' + brlCent(otimo.total) + "</b></div>"
+        + '<p class="nota-total">DAS + INSS + IR do pró-labore' + (otimo.patronal > 0 ? " + CPP" : "") + (otimo.retencao > 0 ? " + retenção" : "") + ".</p>";
+    }
+    cardSimples += "</div>";
+
+    var cardPf = '<div class="cenario-card">'
+      + cabeca("PF + CNPJ técnico", false,
+          pfEnquadra ? "Seguir como pessoa física contribuinte do IBS/CBS, com CNPJ técnico a partir de 2027. Não é empresa." : "")
+      + (pfEnquadra
+          ? '<div class="itens">'
+            + item("IR / carnê-leão", "a conferir", true)
+            + item("INSS autônomo", "a conferir", true)
+            + item("ISS municipal", "a conferir", true)
+            + item("CBS + IBS", "a conferir", true)
+            + "</div>"
+            + '<div class="total-linha"><span>Total / mês</span><b class="menor">a calcular com o consultor</b></div>'
+            + '<p class="nota-total">Sem total fechado aqui: ISS muda por cidade e CBS/IBS depende da atividade e do redutor. Nada de alíquota chutada.</p>'
+          : '<div class="nao-enquadra">Não se enquadra</div>')
+      + "</div>";
+
+    // ----- módulo pró-labore e retirada -----
+    var alertas = [];
+    var proHtml = '<div class="prolabore"><h4 class="bloco" style="margin-top:0">Pró-labore e retirada: quanto tirar sem pagar imposto a mais</h4>'
+      + '<p class="mini" style="margin:0">Retirada considerada: <b>' + brlCent(retirada) + '/mês</b>'
+      + (isNaN(retiradaInformada) ? " (sua sobra estimada)" : "") + " · estimativa 2026</p>";
+    if (simplesEnquadra && otimo){
+      var lucroRestanteIsento = Math.max(0, limiteLucroIsentoMes - otimo.lucro);
+      var lucroExcesso = Math.max(0, otimo.lucro - limiteLucroIsentoMes);
+      proHtml += '<p class="otimo">No Simples, o ponto ótimo é:<br>pró-labore de ' + brlCent(otimo.prolabore)
+        + " + lucro de " + brlCent(otimo.lucro) + "</p>"
+        + '<div class="linhas">'
+        + '<div class="linha"><span>Pró-labore mínimo (1 salário mínimo)</span><b>' + brlCent(SM) + "</b></div>"
+        + '<div class="linha"><span>Lucro isento sem escrituração: até ' + brlCent(limiteLucroIsentoMes) + "/mês · restante</span><b>" + brlCent(lucroRestanteIsento) + "</b></div>"
+        + '<div class="linha"><span>Retirada líquida estimada no seu bolso</span><b>' + brlCent(otimo.liquido) + "</b></div>"
+        + "</div>"
+        + '<p class="mini" style="margin-top:10px">DAS, INSS de 11% e IRRF do pró-labore estão itemizados no card do Simples acima.</p>';
+      if (lucroExcesso > 0)
+        alertas.push("Seu lucro de <b>" + brlCent(otimo.lucro) + "</b> passa do limite isento sem escrituração (" + brlCent(limiteLucroIsentoMes) + "/mês). O excesso de <b>" + brlCent(lucroExcesso) + "</b> só fica isento com escrituração contábil comprovando o lucro — sem ela, é tributável na pessoa física.");
+      if (retirada < SM)
+        alertas.push("Sua retirada é menor que o pró-labore mínimo de <b>" + brlCent(SM) + "</b> (1 salário mínimo). No Simples, o sócio que trabalha precisa recolher INSS sobre pelo menos esse valor.");
+      if (tudoProlabore && tudoProlabore.total > otimo.total + 0.01)
+        alertas.push("Retirar tudo como pró-labore custaria <b>" + brlCent(tudoProlabore.total - otimo.total) + " a mais por mês</b> (estimativa). Lucro não paga INSS — por isso o ponto ótimo mistura os dois.");
+      if (fatorR === "sim" && tipo === "servicos-tecnicos"){
+        if (alvoFatorR > retirada){
+          alertas.push("<b>Fator R:</b> para bater 28% só com seu pró-labore, ele precisaria ser <b>" + brlCent(alvoFatorR) + "/mês</b> — mais que sua retirada. Sem bater, o DAS fica no Anexo V (" + pct(simplesV.efetiva) + " = " + brlCent(simplesV.das) + "/mês).");
+        } else if (custoAlvo && custoMinimo && custoAlvo.total < custoMinimo.total - 0.01){
+          alertas.push("<b>Fator R:</b> pró-labore alvo de <b>" + brlCent(alvoFatorR) + "/mês</b> (28% do faturamento) leva você ao Anexo III e economiza <b>" + brlCent(custoMinimo.total - custoAlvo.total) + "/mês</b> já descontando o INSS/IR extra (estimativa, sem outros funcionários).");
+        } else if (custoAlvo && custoMinimo){
+          alertas.push("<b>Fator R:</b> o alvo seria pró-labore de <b>" + brlCent(alvoFatorR) + "/mês</b>, mas, nesta estimativa, o INSS/IR extra come a economia do DAS. O consultor confirma com sua folha real antes de mudar qualquer valor.");
+        }
+      }
+      if (fatorIncerto)
+        alertas.push("<b>Fator R não confirmado:</b> se seu serviço for sujeito, o pró-labore alvo para o Anexo III é <b>" + brlCent(alvoFatorR) + "/mês</b> (28% do faturamento). Se não for sujeito, vale o pró-labore mínimo de " + brlCent(SM) + ".");
+      var caixaSimples = retirada + otimo.das + otimo.patronal;
+      if (caixaSimples > sobra + 0.01 && sobra > 0)
+        alertas.push("Caixa: retirada + DAS do Simples somam <b>" + brlCent(caixaSimples) + "</b>, acima da sua sobra de " + brlCent(sobra) + ". Faltariam <b>" + brlCent(caixaSimples - sobra) + "/mês</b> — ajuste a retirada ou as despesas.");
+    }
+    if (meiEnquadra){
+      var meiExcesso = Math.max(0, retirada - limiteLucroIsentoMes);
+      var meiRestante = Math.max(0, limiteLucroIsentoMes - retirada);
+      proHtml += '<p class="mini" style="margin-top:14px"><b>No MEI:</b> sem pró-labore obrigatório. Você tira <b>' + brlCent(retirada)
+        + "</b> como lucro e paga só o DAS de <b>" + brlCent(info.dasMei) + "/mês</b> (INSS já dentro). "
+        + "Lucro isento sem escrituração: até <b>" + brlCent(limiteLucroIsentoMes) + "/mês</b>"
+        + (meiExcesso > 0
+            ? "; o excesso de <b>" + brlCent(meiExcesso) + "</b> só fica isento com escrituração contábil."
+            : "; ainda restam <b>" + brlCent(meiRestante) + "/mês</b> de limite.")
+        + "</p>";
+    }
+    proHtml += '<p class="mini" style="margin-top:10px"><b>No CPF' + (nanoEnquadra ? " (nano)" : "") + ':</b> não existe pró-labore nem lucro isento. O rendimento é tributável no Imposto de Renda e o INSS é de contribuinte individual, conforme o plano escolhido — por isso não mostramos um valor fechado aqui.</p>'
+      + '<p class="mini" style="margin-top:10px">Fontes da estimativa: LC 123/2006 (Simples, Fator R e lucro), LC 214/2025 (nano), Lei 15.270/2025 (IRRF e lucro acima de R$ 50 mil), Decreto 12.797/2025 e Receita Federal (DAS do MEI). Enquadramento final o consultor confirma pela sua atividade.</p>'
+      + "</div>";
+
+
+    // ----- leitura completa: distância do teto, limpo por caminho, economia, desenquadramento -----
+    var pctTeto = (anual / TETO_MEI) * 100;
+    var distanciaTeto = TETO_MEI - anual; // positivo = falta; negativo = passou
+    var sobraAnual = sobra * 12;
+    var custosViaveis = [];
+    if (nanoEnquadra) custosViaveis.push({nome:"Nanoempreendedor", total:0});
+    if (meiEnquadra) custosViaveis.push({nome:"MEI", total:info.dasMei});
+    if (simplesEnquadra && otimo) custosViaveis.push({nome:"Simples Nacional", total:otimo.total});
+    var ordenados = custosViaveis.slice().sort(function(a,b){ return a.total - b.total; });
+    var economiaAnual = ordenados.length >= 2 ? (ordenados[1].total - ordenados[0].total) * 12 : null;
+    var mesesAteTeto = fat > 0 ? TETO_MEI / fat : Infinity;
+    var textoDesenquadra;
+    if (anual > TETO_MEI)
+      textoDesenquadra = "No ritmo atual (" + brl(fat) + "/mês), o acumulado bate o teto do MEI por volta do mês "
+        + Math.max(1, Math.ceil(mesesAteTeto)) + " do ano — desenquadramento precisa ser planejado antes disso.";
+    else if (anual > TETO_MEI * 0.85)
+      textoDesenquadra = "Você está a " + brl(distanciaTeto) + " do teto do MEI neste ano. Um mês forte pode estourar: acompanhe o acumulado todo mês.";
+    else
+      textoDesenquadra = "No ritmo atual você não estoura o teto do MEI neste ano: ainda faltam " + brl(distanciaTeto) + " de margem anual.";
+    var porque = [];
+    if (caminho === "nano"){
+      porque.push("Sua receita estimada (" + brl(anual) + "/ano" + (transporte ? ", contando 25% no teste do nano: " + brl(receitaTeste) + "/ano" : "") + ") fica abaixo da metade do teto do MEI (" + brl(CORTE_NANO) + "/ano).");
+      porque.push("Sem DAS e sem IBS/CBS nesse caminho — IR e INSS, se devidos, seguem à parte.");
+      if (cliente !== "Cliente final (pessoa física)") porque.push("Você vende para empresas: nota pode pesar na decisão, mesmo com a dispensa até 2028.");
+    } else if (caminho === "mei"){
+      porque.push("Sua receita estimada (" + brl(anual) + "/ano) " + (temMei ? "cabe no teto do MEI" : "passou do corte do nano e cabe no teto do MEI") + " (" + brl(TETO_MEI) + "/ano, " + pctTeto.toFixed(0) + "% do teto).");
+      porque.push("Custo fixo e previsível: só o DAS de " + brlCent(info.dasMei) + "/mês, com INSS dentro e retirada como lucro.");
+      if (cliente !== "Cliente final (pessoa física)") porque.push("Com CNPJ e nota, você atende empresas que exigem documento.");
+    } else {
+      porque.push("Sua receita estimada (" + brl(anual) + "/ano) passa do teto do MEI (" + brl(TETO_MEI) + "/ano) em " + brl(-distanciaTeto) + ".");
+      porque.push("No Simples, o imposto vira percentual do faturamento — por isso o pró-labore no ponto ótimo importa tanto.");
+    }
+    porque.push("Sua margem estimada é de " + margem.toFixed(0) + "% (sobra de " + brl(sobra) + "/mês antes de imposto e da sua retirada).");
+    function linhaLeitura(rotulo, valor){
+      return '<div class="linha"><span>' + rotulo + '</span><b>' + valor + "</b></div>";
+    }
+    var leituraHtml = '<h4 class="bloco">Leitura completa dos seus números</h4><div class="leitura"><div class="linhas" style="margin-top:0">'
+      + linhaLeitura("Receita anual projetada", brl(anual) + " (" + pctTeto.toFixed(0) + "% do teto MEI)")
+      + linhaLeitura(distanciaTeto >= 0 ? "Falta para o teto do MEI" : "Passou do teto do MEI", brl(Math.abs(distanciaTeto)) + "/ano")
+      + linhaLeitura("Sobra mensal estimada (margem de " + margem.toFixed(0) + "%)", brl(sobra) + "/mês")
+      + linhaLeitura("Sobra anual estimada", brl(sobraAnual) + "/ano")
+      + custosViaveis.map(function(c){
+          return linhaLeitura("Sobra limpa no " + c.nome + " (faturamento − despesas − impostos)",
+            brlCent(sobra - c.total) + "/mês · " + brl((sobra - c.total) * 12) + "/ano");
+        }).join("")
+      + (economiaAnual !== null && economiaAnual > 0
+          ? linhaLeitura("Economia anual: " + ordenados[0].nome + " vs " + ordenados[1].nome, brl(economiaAnual) + "/ano")
+          : "")
+      + "</div></div>"
+      + '<div class="alerta-custo"><b>Desenquadramento:</b> ' + esc(textoDesenquadra) + "</div>"
+      + '<h4 class="bloco">Por que esse caminho</h4>'
+      + '<ul class="lista">' + porque.map(function(x){ return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>";
+    var resumoExtra = "\nLeitura completa (estimativa):\n"
+      + "• Receita anual projetada: " + brl(anual) + " (" + pctTeto.toFixed(0) + "% do teto MEI)\n"
+      + "• " + (distanciaTeto >= 0 ? "Falta para o teto do MEI: " + brl(distanciaTeto) : "Passou do teto do MEI em: " + brl(-distanciaTeto)) + "\n"
+      + "• Sobra estimada: " + brl(sobra) + "/mês · " + brl(sobraAnual) + "/ano (margem de " + margem.toFixed(0) + "%)\n"
+      + custosViaveis.map(function(c){
+          return "• Sobra limpa no " + c.nome + ": " + brlCent(sobra - c.total) + "/mês\n";
+        }).join("")
+      + (economiaAnual !== null && economiaAnual > 0
+          ? "• Economia anual (" + ordenados[0].nome + " vs " + ordenados[1].nome + "): " + brl(economiaAnual) + "/ano\n" : "")
+      + "• Desenquadramento: " + textoDesenquadra + "\n";
+
+    var linhaEnquadramento = rec.reconhecido
+      ? '<p class="mini" style="margin:0 0 12px">Enquadramento usado: <b>' + esc(rec.rotulo) + '</b> (' + esc(TIPO_NOME[tipo]) + '), a partir de “' + esc(atividade) + '”. O consultor confirma a ocupação permitida.</p>'
+      : '<p class="mini" style="margin:0 0 12px">Não reconhecemos “' + esc(atividade) + '” automaticamente: usamos <b>Serviços em geral</b> na estimativa e o consultor confirma o enquadramento exato.</p>';
+    var html = "";
+    var resumoValores = "• Nanoempreendedor: " + (nanoEnquadra ? "R$ 0 de DAS/IBS/CBS (IR e INSS à parte)" : "não se enquadra") + "\n"
+      + "• MEI: " + (meiEnquadra ? "DAS de " + brlCent(info.dasMei) + "/mês" : "não se enquadra") + "\n"
+      + "• Simples Nacional: " + (!simplesEnquadra ? "não se enquadra"
+          : fatorIncerto ? pct(simplesIII.efetiva) + " a " + pct(simplesV.efetiva) + " (" + brlCent(simplesIII.das) + " a " + brlCent(simplesV.das) + "/mês de DAS, conforme Fator R)"
+          : pct(otimo.simples.efetiva) + " (" + brlCent(otimo.das) + "/mês de DAS, Anexo " + otimo.simples.anexo + "; total com INSS/IR do pró-labore " + brlCent(otimo.total) + "/mês)") + "\n"
+      + "• PF + CNPJ técnico: " + (pfEnquadra ? "enquadra como alternativa, sem total fechado (ISS e CBS/IBS a conferir)" : "não se enquadra") + "\n";
+    var resumoProlabore = "";
+    if (simplesEnquadra && otimo){
+      resumoProlabore = "• Retirada considerada: " + brlCent(retirada) + "/mês\n"
+        + "• Pró-labore mínimo no Simples: " + brlCent(SM) + "/mês\n"
+        + "• Ponto ótimo estimado: pró-labore " + brlCent(otimo.prolabore) + " + lucro " + brlCent(otimo.lucro) + "\n"
+        + "• INSS do sócio: " + brlCent(otimo.inss) + " · IRRF: " + brlCent(otimo.irrf)
+        + (otimo.patronal > 0 ? " · CPP fora do DAS: " + brlCent(otimo.patronal) : "")
+        + (otimo.retencao > 0 ? " · Retenção sobre lucro: " + brlCent(otimo.retencao) : "") + "\n"
+        + "• Lucro isento sem escrituração: até " + brlCent(limiteLucroIsentoMes) + "/mês\n"
+        + "• Retirada líquida estimada: " + brlCent(otimo.liquido) + "/mês\n"
+        + (fatorR === "sim" && tipo === "servicos-tecnicos" ? "• Fator R: pró-labore alvo de " + brlCent(alvoFatorR) + "/mês para bater 28%\n" : "")
+        + (fatorIncerto ? "• Fator R: a confirmar (alvo seria " + brlCent(alvoFatorR) + "/mês para o Anexo III)\n" : "");
+    }
+    var msg = "Olá, sou " + nome + ", paguei o diagnóstico MEI Sem Limites · VR CRED (R$ 9,90 via Pix) e esses são meus resultados!! Quero saber mais\n\n" + ""
+      + (empresa ? "• Empresa: " + empresa + "\n" : "")
+      + "• Atividade: " + atividade + (rec.reconhecido ? " (reconhecido: " + rec.rotulo + " — " + info.rotulo + ")" : " (não reconhecido automaticamente; estimativa como Serviços em geral — confirmar enquadramento)") + "\n"
+      + "• Cidade/UF: " + cidade + "/" + estado + "\n"
+      + "• Faturamento mensal (estimativa): " + brl(fat) + "\n"
+      + "• Despesas mensais (estimativa): " + brl(desp) + "\n"
+      + "• Receita anual estimada: " + brl(anual) + "\n"
+      + "• Sobra mensal estimada: " + brl(sobra) + "\n"
+      + "• Vende para: " + cliente + "\n"
+      + "• Já tem MEI: " + (temMei ? "Sim" : "Não") + (transporte ? "\n• Motorista/entregador: Sim" : "") + "\n"
+      + (tipo === "servicos-tecnicos" ? "• Fator R: a confirmar com o consultor (Anexo III ou V conforme a folha)\n" : "")
+      + "• Caminho provável no diagnóstico: " + titulo + "\n\n"
+      + "Quanto pagaria por mês (estimativa):\n" + resumoValores
+      + (resumoProlabore ? "\nPró-labore e retirada (estimativa):\n" + resumoProlabore : "")
+      + resumoExtra;
+
+    var cfgReprecificacao = {
+      nomeComercio: empresa || nome,
+      fat: fat, desp: desp, sobraDesejada: retirada,
+      temMei: temMei, caminho: caminho,
+      dasMei: info.dasMei,
+      simplesAliquota: (otimo && otimo.simples) ? otimo.simples.efetiva : 0.06,
+      simplesFixo: otimo ? (otimo.inss + otimo.irrf + (otimo.patronal || 0) + (otimo.retencao || 0)) : 178.31
+    };
+    html += montarReprecificacaoHtml(cfgReprecificacao);
+    // resultado fica só na memória até o Pix ser aprovado (liberado === true no servidor)
+    pendingHtml = html;
+    pendingCaminho = caminho;
+    pendingReprecificacao = cfgReprecificacao;
+    emailAtual = email;
+    salvarEstado({});
+    if (pagamentoLiberado){
+      mostrarResultado();
+    } else {
+      mostrarPagamento();
+      if (paymentId && pixFingerprint && pixFingerprint !== JSON.stringify(montarPayloadPix().cliente)){
+        paymentId = null; // dados mudaram: o Pix antigo era de outro diagnóstico
+        salvarEstado({payment_id:null, qr_code:"", qr_code_base64:"", pix_fingerprint:null});
+        gerarPix();
+      } else if (paymentId){
+        exibirPix(pixCodeAtual);
+        setPixStatus(STATUS_AGUARDANDO);
+        verificarPagamento();
+        iniciarPolling();
+      } else {
+        gerarPix();
+      }
+    }
+  });
+})();
+</script>
+</body>
+</html>

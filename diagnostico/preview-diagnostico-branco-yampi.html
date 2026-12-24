@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Diagnóstico grátis — VR CRED</title>
+<meta name="description" content="Descobre em 4 perguntas se tua empresa passa pro consultor de rating bancário. Grátis, sem CPF nem CNPJ.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#0b1b2b;--mut:#5b6b7a;--line:#e3eaf0;--blue:#0b6bff;--teal:#00c2a8;--bg:#f6f9fb;--card:#fff;--bad:#e5484d;--ok:#0a9d6e}
+body{font-family:Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+.wrap{max-width:520px;margin:0 auto;padding:20px 18px 40px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:6px 2px 18px}
+.logo{font-weight:800;font-size:22px;letter-spacing:-.5px}
+.logo b{background:linear-gradient(90deg,var(--blue),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
+.pill{font-size:11px;font-weight:700;color:var(--ok);background:#e6f7f0;border:1px solid #bfe9d8;padding:6px 10px;border-radius:999px}
+h1{font-size:30px;line-height:1.15;letter-spacing:-.5px;font-weight:800}
+h1 .g{background:linear-gradient(90deg,var(--blue),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);font-size:15px;line-height:1.5;margin:12px 0 18px}
+.selos{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.selo{font-size:12px;font-weight:600;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 11px}
+.bar{height:8px;background:#e8eff5;border-radius:999px;overflow:hidden;margin:4px 0 8px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--teal));border-radius:999px;transition:width .45s cubic-bezier(.22,1,.36,1)}
+.step{font-size:12px;font-weight:700;color:var(--mut);letter-spacing:.6px;text-transform:uppercase;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 18px;box-shadow:0 10px 30px rgba(11,27,43,.06);animation:in .4s cubic-bezier(.22,1,.36,1)}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.q{font-size:21px;font-weight:800;line-height:1.3;margin-bottom:6px}
+.hint{color:var(--mut);font-size:13.5px;line-height:1.45;margin-bottom:16px}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:15px 16px;font:inherit;font-size:15.5px;font-weight:600;color:var(--ink);margin-bottom:10px;cursor:pointer;transition:.18s}
+.opt:hover{border-color:var(--blue)}
+.opt:active{transform:scale(.985)}
+.opt.sel{border-color:transparent;background:linear-gradient(90deg,var(--blue),var(--teal));color:#fff}
+.back{background:none;border:0;font:inherit;font-size:13.5px;font-weight:600;color:var(--mut);padding:14px 4px;cursor:pointer}
+.cta{display:block;text-align:center;text-decoration:none;background:linear-gradient(90deg,var(--blue),var(--teal));color:#fff;font-weight:800;font-size:16.5px;padding:17px;border-radius:16px;margin-top:16px;box-shadow:0 12px 24px rgba(11,107,255,.25)}
+.cta:active{transform:scale(.985)}
+.ghost{display:block;text-align:center;text-decoration:none;background:#fff;border:1.5px solid var(--line);color:var(--ink);font-weight:700;font-size:15px;padding:15px;border-radius:16px;margin-top:10px}
+.res-ic{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:28px;margin-bottom:14px}
+.ok .res-ic{background:#e6f7f0}.no .res-ic{background:#fff4e5}
+.res-t{font-size:23px;font-weight:800;line-height:1.25;margin-bottom:8px}
+.res-p{color:var(--mut);font-size:15px;line-height:1.55}
+.resumo{background:#f6f9fb;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:16px;font-size:13.5px;line-height:1.7}
+.resumo b{color:var(--ink)}
+.foot{text-align:center;color:#93a5b5;font-size:11.5px;line-height:1.6;margin-top:22px;padding:0 10px}
+.hidden{display:none}
+@media(max-width:400px){h1{font-size:27px}.q{font-size:19px}.card{padding:19px 15px}}
+</style></head><body>
+<div class="wrap">
+  <div class="top"><div class="logo">vr<b>cred</b></div><div class="pill">DIAGNÓSTICO GRÁTIS</div></div>
+  <div id="intro">
+    <h1>Score alto e o banco negou? <span class="g">Não é o score que manda.</span></h1>
+    <p class="sub">Responde <b>4 perguntas</b> e descobre na hora se tua empresa já passa pro consultor olhar teu <b>rating bancário</b>.</p>
+    <div class="selos"><span class="selo">⏱ Menos de 1 minuto</span><span class="selo">🔒 Sem CPF nem CNPJ</span><span class="selo">💸 Grátis</span></div>
+  </div>
+  <div class="bar"><i id="bar"></i></div>
+  <div class="step" id="step">Pergunta 1 de 4</div>
+  <div id="stage"></div>
+  <button class="back hidden" id="back">← Voltar</button>
+  <p class="foot">VR CRED · Assessoria com “c” de Credibilidade<br>Não somos banco. Diagnóstico não promete aprovação de crédito — quem aprova é o banco.</p>
+</div>
+<script>
+const WA="5585981177870";
+const QS=[
+ {q:"Tua empresa fatura quanto por mês?",hint:"É o faturamento que o banco cruza com o rating. Chuta a faixa mais perto.",
+  opts:[["Ainda não faturo / até R$ 5 mil",0],["R$ 5 mil a R$ 15 mil",1],["R$ 15 mil a R$ 50 mil",2],["Acima de R$ 50 mil",3]]},
+ {q:"Como tá teu CNPJ hoje?",hint:"Tempo de CNPJ e movimento na conta PJ pesam no rating.",
+  opts:[["Não tenho CNPJ ainda",0],["Tenho, mas quase não movimento",1],["Movimento todo mês na conta PJ",2],["Movimento forte e emito nota",3]]},
+ {q:"Quanto de crédito tu quer destravar?",hint:"Sem promessa: é pra saber se faz sentido o consultor olhar agora.",
+  opts:[["Só quero entender meu rating",1],["Até R$ 30 mil",2],["R$ 30 mil a R$ 100 mil",3],["Acima de R$ 100 mil",3]]},
+ {q:"Teu nome / CNPJ tem pendência hoje?",hint:"Pendência não te elimina sozinha — mas muda o caminho.",
+  opts:[["Tenho pendência e não sei o valor",0],["Tenho pendência, mas sei quanto é",1],["Nome limpo, só o banco nega",3],["Não sei como tá meu rating",2]]}
+];
+let i=0,ans=[];
+const stage=document.getElementById('stage'),bar=document.getElementById('bar'),
+step=document.getElementById('step'),back=document.getElementById('back'),intro=document.getElementById('intro');
+function render(){
+  bar.style.width=(i/QS.length*100)+"%";
+  back.classList.toggle('hidden',i===0);
+  if(i<QS.length){
+    step.textContent="Pergunta "+(i+1)+" de 4";
+    const Q=QS[i];
+    stage.innerHTML='<div class="card"><div class="q">'+Q.q+'</div><p class="hint">'+Q.hint+'</p>'+
+      Q.opts.map((o,j)=>'<button class="opt'+(ans[i]&&ans[i].j===j?' sel':'')+'" data-j="'+j+'">'+o[0]+'</button>').join('')+'</div>';
+    stage.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+      const j=+b.dataset.j; ans[i]={j,label:Q.opts[j][0],score:Q.opts[j][1]};
+      b.classList.add('sel'); setTimeout(()=>{i++;render();window.scrollTo({top:0,behavior:'smooth'})},220);
+    });
+  }else result();
+}
+function result(){
+  bar.style.width="100%"; step.textContent="Resultado do diagnóstico"; intro.classList.add('hidden');
+  const total=ans.reduce((s,a)=>s+a.score,0);
+  const passa=total>=6 && ans[0].score>=1 && ans[1].score>=1;
+  const resumo='<div class="resumo">'+ans.map((a,k)=>'<b>'+(k+1)+'.</b> '+a.label).join('<br>')+'</div>';
+  if(passa){
+    const msg=encodeURIComponent("Oi! Fiz o diagnóstico grátis da VR CRED e passei pro consultor olhar meu rating.\n"+
+      ans.map((a,k)=>(k+1)+") "+a.label).join("\n")+"\nPode me mostrar o próximo passo?");
+    stage.innerHTML='<div class="card ok"><div class="res-ic">✅</div>'+
+      '<div class="res-t">Tu passou. Teu caso vai pro consultor.</div>'+
+      '<p class="res-p">Pelo que tu respondeu, faz sentido olhar teu <b>rating bancário</b> agora — é ele, não o score, que o gerente enxerga. Toca abaixo que tuas respostas já vão junto, sem digitar tudo de novo.</p>'+
+      resumo+'<a class="cta" href="https://wa.me/'+WA+'?text='+msg+'" target="_blank" rel="noopener">Falar com o consultor →</a></div>';
+  }else{
+    stage.innerHTML='<div class="card no"><div class="res-ic">🧭</div>'+
+      '<div class="res-t">Ainda não é hora do consultor — e tá tudo bem.</div>'+
+      '<p class="res-p">Pelo que tu respondeu, o rating ainda não é o teu gargalo. Primeiro organiza a base: <b>CNPJ ativo, movimento na conta PJ e faturamento consistente</b>. Quando isso tiver de pé, volta aqui que o diagnóstico te passa direto.</p>'+
+      resumo+'<a class="ghost" href="https://vrcredacessoria.com.br/mei?o=diagnostico">Começar pelo MEI Sem Limites — R$ 9,90</a>'+
+      '<button class="ghost" style="width:100%;font:inherit;cursor:pointer" onclick="i=0;ans=[];intro.classList.remove(\'hidden\');render()">Refazer o diagnóstico</button></div>';
+  }
+}
+back.onclick=()=>{if(i>0){i--;intro.classList.remove('hidden');render()}};
+render();
+</script></body></html>
